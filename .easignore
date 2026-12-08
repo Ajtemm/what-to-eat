@@ -1,0 +1,29 @@
+# Files NOT uploaded to EAS Build. Same as .gitignore, except that .env.local IS uploaded:
+# it holds only the public Supabase URL + publishable key, which are baked into the app.
+# The secret key (tools/.env) and the data tools are never uploaded.
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+*.pem
+*.tsbuildinfo
+example
+/ios
+/android
+tools/
+__pycache__/
+__tests__/
+.claude/
