@@ -1,0 +1,1908 @@
+{
+  "egg": [
+    {
+      "substituteId": "yogurt",
+      "note": {
+        "sr": "U testima za kolače: 60 g jogurta umesto jednog jajeta.",
+        "en": "In cakes and batters: 60 g yogurt per egg."
+      }
+    },
+    {
+      "substituteId": "banana",
+      "note": {
+        "sr": "U slatkim testima: pola zgnječene banane umesto jednog jajeta.",
+        "en": "In sweet batters: half a mashed banana per egg."
+      }
+    }
+  ],
+  "flour": [
+    {
+      "substituteId": "whole-wheat-flour",
+      "note": {
+        "sr": "Integralno brašno u istoj količini; dodajte malo više tečnosti.",
+        "en": "Same amount of whole wheat flour; add a little more liquid."
+      }
+    },
+    {
+      "substituteId": "cornstarch",
+      "note": {
+        "sr": "Za zgušnjavanje sosa: pola količine gustina razmućenog u vodi.",
+        "en": "For thickening sauces: half the amount of cornstarch mixed with water."
+      }
+    }
+  ],
+  "milk": [
+    {
+      "substituteId": "plant-milk",
+      "note": {
+        "sr": "Biljno mleko u istoj količini.",
+        "en": "Plant milk, same amount."
+      }
+    },
+    {
+      "substituteId": "water",
+      "note": {
+        "sr": "Voda sa kašikom putera na 250 ml, za testa i pire.",
+        "en": "Water plus a tablespoon of butter per 250 ml, for doughs and mash."
+      }
+    },
+    {
+      "substituteId": "yogurt",
+      "note": {
+        "sr": "Jogurt razblažen vodom 1:1, u istoj količini.",
+        "en": "Yogurt thinned 1:1 with water, same amount."
+      }
+    }
+  ],
+  "butter": [
+    {
+      "substituteId": "vegetable-oil",
+      "note": {
+        "sr": "Ulje umesto putera, ¾ količine (75 g ulja na 100 g putera).",
+        "en": "Oil instead of butter, ¾ of the amount (75 g oil per 100 g butter)."
+      }
+    },
+    {
+      "substituteId": "margarine",
+      "note": {
+        "sr": "Margarin u istoj količini.",
+        "en": "Margarine, same amount."
+      }
+    },
+    {
+      "substituteId": "lard",
+      "note": {
+        "sr": "Mast u istoj količini, posebno za slana testa.",
+        "en": "Lard, same amount, especially for savoury doughs."
+      }
+    }
+  ],
+  "margarine": [
+    {
+      "substituteId": "butter",
+      "note": {
+        "sr": "Puter u istoj količini.",
+        "en": "Butter, same amount."
+      }
+    }
+  ],
+  "lard": [
+    {
+      "substituteId": "vegetable-oil",
+      "note": {
+        "sr": "Ulje umesto masti, oko ¾ količine.",
+        "en": "Oil instead of lard, about ¾ of the amount."
+      }
+    },
+    {
+      "substituteId": "butter",
+      "note": {
+        "sr": "Puter u istoj količini.",
+        "en": "Butter, same amount."
+      }
+    }
+  ],
+  "sour-cream": [
+    {
+      "substituteId": "yogurt",
+      "note": {
+        "sr": "Gust jogurt umesto pavlake, u istoj količini.",
+        "en": "Thick yogurt instead of sour cream, same amount."
+      }
+    },
+    {
+      "substituteId": "sour-milk",
+      "note": {
+        "sr": "Kiselo mleko u istoj količini; rezultat je ređi.",
+        "en": "Sour milk, same amount; the result is thinner."
+      }
+    },
+    {
+      "substituteId": "cream-cheese",
+      "note": {
+        "sr": "Krem sir razmućen sa malo mleka.",
+        "en": "Cream cheese loosened with a little milk."
+      }
+    }
+  ],
+  "heavy-cream": [
+    {
+      "substituteId": "milk",
+      "note": {
+        "sr": "200 ml mleka + 50 g otopljenog putera umesto 250 ml pavlake (ne može se umutiti).",
+        "en": "200 ml milk + 50 g melted butter per 250 ml cream (will not whip)."
+      }
+    },
+    {
+      "substituteId": "sour-cream",
+      "note": {
+        "sr": "Kisela pavlaka u istoj količini, za sosove; dodajte na kraju.",
+        "en": "Sour cream, same amount, for sauces; stir in at the end."
+      }
+    },
+    {
+      "substituteId": "coconut-milk",
+      "note": {
+        "sr": "Kokosovo mleko u istoj količini, za sosove i kari.",
+        "en": "Coconut milk, same amount, for sauces and curries."
+      }
+    }
+  ],
+  "yogurt": [
+    {
+      "substituteId": "sour-milk",
+      "note": {
+        "sr": "Kiselo mleko u istoj količini.",
+        "en": "Sour milk, same amount."
+      }
+    },
+    {
+      "substituteId": "sour-cream",
+      "note": {
+        "sr": "Kisela pavlaka u istoj količini.",
+        "en": "Sour cream, same amount."
+      }
+    }
+  ],
+  "sour-milk": [
+    {
+      "substituteId": "yogurt",
+      "note": {
+        "sr": "Jogurt u istoj količini.",
+        "en": "Yogurt, same amount."
+      }
+    }
+  ],
+  "buttermilk": [
+    {
+      "substituteId": "yogurt",
+      "note": {
+        "sr": "Jogurt razblažen sa malo mleka, u istoj količini.",
+        "en": "Yogurt thinned with a little milk, same amount."
+      }
+    },
+    {
+      "substituteId": "milk",
+      "note": {
+        "sr": "Mleko sa kašikom sirćeta ili limuna na 250 ml; odstoji 10 minuta.",
+        "en": "Milk plus a tablespoon of vinegar or lemon juice per 250 ml; rest 10 minutes."
+      }
+    }
+  ],
+  "kajmak": [
+    {
+      "substituteId": "cream-cheese",
+      "note": {
+        "sr": "Krem sir pomešan sa malo putera umesto kajmaka.",
+        "en": "Cream cheese mixed with a little butter instead of kajmak."
+      }
+    },
+    {
+      "substituteId": "butter",
+      "note": {
+        "sr": "Puter za premazivanje ili topljenje preko jela, manje količine.",
+        "en": "Butter for spreading or melting over food, smaller amount."
+      }
+    }
+  ],
+  "white-cheese": [
+    {
+      "substituteId": "feta",
+      "note": {
+        "sr": "Feta u istoj količini; slanija je, pa smanjite so.",
+        "en": "Feta, same amount; it is saltier, so reduce salt."
+      }
+    },
+    {
+      "substituteId": "cottage-cheese",
+      "note": {
+        "sr": "Mladi sir u istoj količini, za pite i gibanicu (posolite malo više).",
+        "en": "Cottage cheese, same amount, for pies (season a bit more)."
+      }
+    }
+  ],
+  "feta": [
+    {
+      "substituteId": "white-cheese",
+      "note": {
+        "sr": "Beli sir u istoj količini.",
+        "en": "Serbian white cheese, same amount."
+      }
+    }
+  ],
+  "cottage-cheese": [
+    {
+      "substituteId": "white-cheese",
+      "note": {
+        "sr": "Izmrvljen beli sir u istoj količini.",
+        "en": "Crumbled white cheese, same amount."
+      }
+    },
+    {
+      "substituteId": "cream-cheese",
+      "note": {
+        "sr": "Krem sir u istoj količini, za fil i kolače.",
+        "en": "Cream cheese, same amount, for fillings and cakes."
+      }
+    }
+  ],
+  "cream-cheese": [
+    {
+      "substituteId": "cottage-cheese",
+      "note": {
+        "sr": "Mladi sir izmiksovan sa malo pavlake.",
+        "en": "Cottage cheese blended with a little sour cream."
+      }
+    },
+    {
+      "substituteId": "mascarpone",
+      "note": {
+        "sr": "Maskarpone u istoj količini.",
+        "en": "Mascarpone, same amount."
+      }
+    }
+  ],
+  "mascarpone": [
+    {
+      "substituteId": "cream-cheese",
+      "note": {
+        "sr": "Krem sir + malo slatke pavlake, u istoj količini.",
+        "en": "Cream cheese plus a splash of cream, same amount."
+      }
+    }
+  ],
+  "cheese": [
+    {
+      "substituteId": "mozzarella",
+      "note": {
+        "sr": "Mocarela za zapečena jela, u istoj količini.",
+        "en": "Mozzarella for baked dishes, same amount."
+      }
+    },
+    {
+      "substituteId": "parmesan",
+      "note": {
+        "sr": "Parmezan, upola manje jer je jačeg ukusa.",
+        "en": "Parmesan, half the amount as it is stronger."
+      }
+    }
+  ],
+  "mozzarella": [
+    {
+      "substituteId": "cheese",
+      "note": {
+        "sr": "Kačkavalj u istoj količini.",
+        "en": "Yellow cheese, same amount."
+      }
+    }
+  ],
+  "parmesan": [
+    {
+      "substituteId": "cheese",
+      "note": {
+        "sr": "Rendani tvrdi kačkavalj, malo više.",
+        "en": "Grated hard yellow cheese, a little more."
+      }
+    }
+  ],
+  "goat-cheese": [
+    {
+      "substituteId": "feta",
+      "note": {
+        "sr": "Feta u istoj količini.",
+        "en": "Feta, same amount."
+      }
+    }
+  ],
+  "blue-cheese": [
+    {
+      "substituteId": "feta",
+      "note": {
+        "sr": "Feta za salate, u istoj količini (blažeg ukusa).",
+        "en": "Feta for salads, same amount (milder)."
+      }
+    }
+  ],
+  "condensed-milk": [
+    {
+      "substituteId": "milk",
+      "note": {
+        "sr": "250 ml mleka prokuvanog sa 100 g šećera dok se ne zgusne.",
+        "en": "250 ml milk simmered with 100 g sugar until thick."
+      }
+    }
+  ],
+  "minced-meat": [
+    {
+      "substituteId": "beef",
+      "note": {
+        "sr": "Junetina iseckana sitno ili samlevena, u istoj količini.",
+        "en": "Finely chopped or ground beef, same amount."
+      }
+    },
+    {
+      "substituteId": "lentils",
+      "note": {
+        "sr": "Kuvano sočivo za posnu verziju, ista zapremina.",
+        "en": "Cooked lentils for a meatless version, same volume."
+      }
+    }
+  ],
+  "pork": [
+    {
+      "substituteId": "chicken",
+      "note": {
+        "sr": "Piletina u istoj količini; kraće kuvanje.",
+        "en": "Chicken, same amount; shorter cooking time."
+      }
+    }
+  ],
+  "beef": [
+    {
+      "substituteId": "pork",
+      "note": {
+        "sr": "Svinjetina u istoj količini.",
+        "en": "Pork, same amount."
+      }
+    }
+  ],
+  "veal": [
+    {
+      "substituteId": "beef",
+      "note": {
+        "sr": "Mlada junetina u istoj količini; duže kuvanje.",
+        "en": "Young beef, same amount; longer cooking."
+      }
+    },
+    {
+      "substituteId": "pork",
+      "note": {
+        "sr": "Svinjski file ili but u istoj količini.",
+        "en": "Pork loin or leg, same amount."
+      }
+    }
+  ],
+  "lamb": [
+    {
+      "substituteId": "beef",
+      "note": {
+        "sr": "Junetina u istoj količini.",
+        "en": "Beef, same amount."
+      }
+    }
+  ],
+  "chicken": [
+    {
+      "substituteId": "turkey",
+      "note": {
+        "sr": "Ćuretina u istoj količini.",
+        "en": "Turkey, same amount."
+      }
+    }
+  ],
+  "turkey": [
+    {
+      "substituteId": "chicken",
+      "note": {
+        "sr": "Piletina u istoj količini.",
+        "en": "Chicken, same amount."
+      }
+    }
+  ],
+  "bacon": [
+    {
+      "substituteId": "smoked-meat",
+      "note": {
+        "sr": "Iseckano suvo meso u istoj količini.",
+        "en": "Chopped smoked meat, same amount."
+      }
+    },
+    {
+      "substituteId": "ham",
+      "note": {
+        "sr": "Šunka u istoj količini; dodajte malo ulja za prženje.",
+        "en": "Ham, same amount; add a little oil for frying."
+      }
+    }
+  ],
+  "smoked-meat": [
+    {
+      "substituteId": "bacon",
+      "note": {
+        "sr": "Dimljena slanina u istoj količini.",
+        "en": "Smoked bacon, same amount."
+      }
+    },
+    {
+      "substituteId": "sausage",
+      "note": {
+        "sr": "Dimljena kobasica u istoj količini, za pasulj i kupus.",
+        "en": "Smoked sausage, same amount, for beans and cabbage dishes."
+      }
+    }
+  ],
+  "ham": [
+    {
+      "substituteId": "bacon",
+      "note": {
+        "sr": "Slanina u manjoj količini.",
+        "en": "Bacon, smaller amount."
+      }
+    }
+  ],
+  "prosciutto": [
+    {
+      "substituteId": "ham",
+      "note": {
+        "sr": "Šunka u istoj količini.",
+        "en": "Ham, same amount."
+      }
+    }
+  ],
+  "sausage": [
+    {
+      "substituteId": "smoked-meat",
+      "note": {
+        "sr": "Suvo meso u istoj količini.",
+        "en": "Smoked meat, same amount."
+      }
+    }
+  ],
+  "salami": [
+    {
+      "substituteId": "ham",
+      "note": {
+        "sr": "Šunka u istoj količini.",
+        "en": "Ham, same amount."
+      }
+    }
+  ],
+  "tuna": [
+    {
+      "substituteId": "fish",
+      "note": {
+        "sr": "Kuvana bela riba, izmrvljena.",
+        "en": "Cooked flaked white fish."
+      }
+    }
+  ],
+  "salmon": [
+    {
+      "substituteId": "trout",
+      "note": {
+        "sr": "Pastrmka u istoj količini.",
+        "en": "Trout, same amount."
+      }
+    }
+  ],
+  "trout": [
+    {
+      "substituteId": "fish",
+      "note": {
+        "sr": "Bilo koja bela riba u istoj količini.",
+        "en": "Any white fish, same amount."
+      }
+    }
+  ],
+  "shrimp": [
+    {
+      "substituteId": "seafood-mix",
+      "note": {
+        "sr": "Mešani morski plodovi u istoj količini.",
+        "en": "Mixed seafood, same amount."
+      }
+    }
+  ],
+  "anchovy": [
+    {
+      "substituteId": "olives",
+      "note": {
+        "sr": "Iseckane masline sa prstohvatom soli.",
+        "en": "Chopped olives with a pinch of salt."
+      }
+    }
+  ],
+  "onion": [
+    {
+      "substituteId": "leek",
+      "note": {
+        "sr": "Praziluk u istoj količini; blažeg je ukusa.",
+        "en": "Leek, same amount; milder flavour."
+      }
+    },
+    {
+      "substituteId": "spring-onion",
+      "note": {
+        "sr": "Mladi luk, oko dvostruka zapremina.",
+        "en": "Spring onion, about double the volume."
+      }
+    }
+  ],
+  "spring-onion": [
+    {
+      "substituteId": "onion",
+      "note": {
+        "sr": "Sitno seckan crni luk, upola manje.",
+        "en": "Finely chopped onion, half the amount."
+      }
+    },
+    {
+      "substituteId": "chives",
+      "note": {
+        "sr": "Vlašac u istoj količini, za salate.",
+        "en": "Chives, same amount, for salads."
+      }
+    }
+  ],
+  "leek": [
+    {
+      "substituteId": "onion",
+      "note": {
+        "sr": "Crni luk, upola manje.",
+        "en": "Onion, half the amount."
+      }
+    }
+  ],
+  "garlic": [
+    {
+      "substituteId": "wild-garlic",
+      "note": {
+        "sr": "Sremuš, 3-4 lista umesto jednog čena.",
+        "en": "Wild garlic, 3-4 leaves per clove."
+      }
+    }
+  ],
+  "wild-garlic": [
+    {
+      "substituteId": "garlic",
+      "note": {
+        "sr": "Jedan čen belog luka umesto 3-4 lista.",
+        "en": "One garlic clove per 3-4 leaves."
+      }
+    },
+    {
+      "substituteId": "spinach",
+      "note": {
+        "sr": "Spanać sa malo belog luka, za pite i čorbe.",
+        "en": "Spinach with a little garlic, for pies and soups."
+      }
+    }
+  ],
+  "tomato": [
+    {
+      "substituteId": "canned-tomatoes",
+      "note": {
+        "sr": "Pelat u istoj količini, za kuvana jela.",
+        "en": "Canned tomatoes, same amount, for cooked dishes."
+      }
+    }
+  ],
+  "canned-tomatoes": [
+    {
+      "substituteId": "tomato",
+      "note": {
+        "sr": "Sveži paradajz, oljušten i iseckan, u istoj količini.",
+        "en": "Fresh tomatoes, peeled and chopped, same amount."
+      }
+    },
+    {
+      "substituteId": "tomato-paste",
+      "note": {
+        "sr": "1 kašika paradajz pirea + 100 ml vode na 125 g pelata.",
+        "en": "1 tbsp tomato paste + 100 ml water per 125 g canned tomatoes."
+      }
+    }
+  ],
+  "tomato-paste": [
+    {
+      "substituteId": "ketchup",
+      "note": {
+        "sr": "Kečap, malo više; slađi je.",
+        "en": "Ketchup, a bit more; it is sweeter."
+      }
+    },
+    {
+      "substituteId": "canned-tomatoes",
+      "note": {
+        "sr": "Pelat prokuvan dok se ne zgusne, oko 3x više.",
+        "en": "Canned tomatoes reduced until thick, about 3x the amount."
+      }
+    }
+  ],
+  "ajvar": [
+    {
+      "substituteId": "bell-pepper",
+      "note": {
+        "sr": "Pečena i oljuštena paprika izmiksovana sa malo ulja i belog luka.",
+        "en": "Roasted, peeled peppers blended with a little oil and garlic."
+      }
+    },
+    {
+      "substituteId": "tomato-paste",
+      "note": {
+        "sr": "Paradajz pire sa alevom paprikom, upola manje.",
+        "en": "Tomato paste with paprika, half the amount."
+      }
+    }
+  ],
+  "bell-pepper": [
+    {
+      "substituteId": "ajvar",
+      "note": {
+        "sr": "Kašika-dve ajvara za ukus u kuvanim jelima.",
+        "en": "A spoon or two of ajvar for flavour in cooked dishes."
+      }
+    }
+  ],
+  "chili-pepper": [
+    {
+      "substituteId": "chili-powder",
+      "note": {
+        "sr": "Pola kašičice ljute aleve paprike umesto jedne papričice.",
+        "en": "Half a teaspoon of chili powder per fresh chili."
+      }
+    },
+    {
+      "substituteId": "hot-sauce",
+      "note": {
+        "sr": "Nekoliko kapi ljutog sosa.",
+        "en": "A few drops of hot sauce."
+      }
+    }
+  ],
+  "chili-powder": [
+    {
+      "substituteId": "chili-pepper",
+      "note": {
+        "sr": "Jedna sitno seckana ljuta papričica na pola kašičice.",
+        "en": "One finely chopped fresh chili per half teaspoon."
+      }
+    },
+    {
+      "substituteId": "paprika-powder",
+      "note": {
+        "sr": "Aleva paprika sa prstohvatom bibera; blaže.",
+        "en": "Paprika with a pinch of black pepper; milder."
+      }
+    }
+  ],
+  "paprika-powder": [
+    {
+      "substituteId": "chili-powder",
+      "note": {
+        "sr": "Ljuta aleva paprika, upola manje.",
+        "en": "Chili powder, half the amount."
+      }
+    }
+  ],
+  "cabbage": [
+    {
+      "substituteId": "savoy-cabbage",
+      "note": {
+        "sr": "Kelj u istoj količini.",
+        "en": "Savoy cabbage, same amount."
+      }
+    },
+    {
+      "substituteId": "chinese-cabbage",
+      "note": {
+        "sr": "Kineski kupus u istoj količini; kraće kuvanje.",
+        "en": "Chinese cabbage, same amount; shorter cooking."
+      }
+    }
+  ],
+  "sauerkraut": [
+    {
+      "substituteId": "cabbage",
+      "note": {
+        "sr": "Svež kupus sa malo sirćeta; za sarmu prokuvajte listove.",
+        "en": "Fresh cabbage with a splash of vinegar; for sarma blanch the leaves."
+      }
+    }
+  ],
+  "eggplant": [
+    {
+      "substituteId": "zucchini",
+      "note": {
+        "sr": "Tikvice u istoj količini.",
+        "en": "Zucchini, same amount."
+      }
+    }
+  ],
+  "zucchini": [
+    {
+      "substituteId": "eggplant",
+      "note": {
+        "sr": "Plavi patlidžan u istoj količini.",
+        "en": "Eggplant, same amount."
+      }
+    },
+    {
+      "substituteId": "pumpkin",
+      "note": {
+        "sr": "Bundeva u istoj količini, za pite i čorbe.",
+        "en": "Pumpkin, same amount, for pies and soups."
+      }
+    }
+  ],
+  "potato": [
+    {
+      "substituteId": "sweet-potato",
+      "note": {
+        "sr": "Batat u istoj količini; slađeg je ukusa.",
+        "en": "Sweet potato, same amount; sweeter."
+      }
+    }
+  ],
+  "sweet-potato": [
+    {
+      "substituteId": "potato",
+      "note": {
+        "sr": "Krompir u istoj količini.",
+        "en": "Potato, same amount."
+      }
+    },
+    {
+      "substituteId": "pumpkin",
+      "note": {
+        "sr": "Bundeva u istoj količini.",
+        "en": "Pumpkin, same amount."
+      }
+    }
+  ],
+  "spinach": [
+    {
+      "substituteId": "nettle",
+      "note": {
+        "sr": "Mlada kopriva u istoj količini (blanširajte je).",
+        "en": "Young nettles, same amount (blanch first)."
+      }
+    }
+  ],
+  "nettle": [
+    {
+      "substituteId": "spinach",
+      "note": {
+        "sr": "Spanać u istoj količini.",
+        "en": "Spinach, same amount."
+      }
+    }
+  ],
+  "green-beans": [
+    {
+      "substituteId": "peas",
+      "note": {
+        "sr": "Grašak u istoj količini.",
+        "en": "Peas, same amount."
+      }
+    }
+  ],
+  "peas": [
+    {
+      "substituteId": "green-beans",
+      "note": {
+        "sr": "Boranija u istoj količini.",
+        "en": "Green beans, same amount."
+      }
+    }
+  ],
+  "celery": [
+    {
+      "substituteId": "parsley-root",
+      "note": {
+        "sr": "Koren peršuna u istoj količini, za supe.",
+        "en": "Parsley root, same amount, for soups."
+      }
+    }
+  ],
+  "parsley-root": [
+    {
+      "substituteId": "celery",
+      "note": {
+        "sr": "Koren celera u istoj količini.",
+        "en": "Celery root, same amount."
+      }
+    },
+    {
+      "substituteId": "parsnip",
+      "note": {
+        "sr": "Paškanat u istoj količini.",
+        "en": "Parsnip, same amount."
+      }
+    }
+  ],
+  "lettuce": [
+    {
+      "substituteId": "arugula",
+      "note": {
+        "sr": "Rukola u istoj količini.",
+        "en": "Arugula, same amount."
+      }
+    }
+  ],
+  "arugula": [
+    {
+      "substituteId": "lettuce",
+      "note": {
+        "sr": "Zelena salata u istoj količini.",
+        "en": "Lettuce, same amount."
+      }
+    }
+  ],
+  "mushroom": [
+    {
+      "substituteId": "eggplant",
+      "note": {
+        "sr": "Plavi patlidžan iseckan na kockice, za posna jela.",
+        "en": "Diced eggplant, for meatless dishes."
+      }
+    }
+  ],
+  "beans": [
+    {
+      "substituteId": "chickpeas",
+      "note": {
+        "sr": "Leblebija u istoj količini.",
+        "en": "Chickpeas, same amount."
+      }
+    },
+    {
+      "substituteId": "lentils",
+      "note": {
+        "sr": "Sočivo u istoj količini; kuva se kraće.",
+        "en": "Lentils, same amount; cooks faster."
+      }
+    }
+  ],
+  "lentils": [
+    {
+      "substituteId": "beans",
+      "note": {
+        "sr": "Kuvani pasulj u istoj količini.",
+        "en": "Cooked beans, same amount."
+      }
+    }
+  ],
+  "chickpeas": [
+    {
+      "substituteId": "beans",
+      "note": {
+        "sr": "Beli pasulj u istoj količini.",
+        "en": "White beans, same amount."
+      }
+    }
+  ],
+  "rice": [
+    {
+      "substituteId": "bulgur",
+      "note": {
+        "sr": "Bulgur u istoj količini; kraće kuvanje.",
+        "en": "Bulgur, same amount; shorter cooking."
+      }
+    },
+    {
+      "substituteId": "couscous",
+      "note": {
+        "sr": "Kus-kus u istoj količini.",
+        "en": "Couscous, same amount."
+      }
+    },
+    {
+      "substituteId": "buckwheat",
+      "note": {
+        "sr": "Heljda u istoj količini.",
+        "en": "Buckwheat, same amount."
+      }
+    }
+  ],
+  "bulgur": [
+    {
+      "substituteId": "couscous",
+      "note": {
+        "sr": "Kus-kus u istoj količini.",
+        "en": "Couscous, same amount."
+      }
+    }
+  ],
+  "couscous": [
+    {
+      "substituteId": "bulgur",
+      "note": {
+        "sr": "Bulgur u istoj količini.",
+        "en": "Bulgur, same amount."
+      }
+    }
+  ],
+  "quinoa": [
+    {
+      "substituteId": "bulgur",
+      "note": {
+        "sr": "Bulgur u istoj količini.",
+        "en": "Bulgur, same amount."
+      }
+    }
+  ],
+  "pasta": [
+    {
+      "substituteId": "noodles",
+      "note": {
+        "sr": "Rezanci u istoj količini.",
+        "en": "Noodles, same amount."
+      }
+    }
+  ],
+  "noodles": [
+    {
+      "substituteId": "pasta",
+      "note": {
+        "sr": "Tanke špagete u istoj količini.",
+        "en": "Thin spaghetti, same amount."
+      }
+    }
+  ],
+  "phyllo-dough": [
+    {
+      "substituteId": "puff-pastry",
+      "note": {
+        "sr": "Lisnato testo razvučeno tanko; rezultat je masniji.",
+        "en": "Puff pastry rolled thin; the result is richer."
+      }
+    }
+  ],
+  "puff-pastry": [
+    {
+      "substituteId": "phyllo-dough",
+      "note": {
+        "sr": "Kore za pitu, nekoliko slojeva premazanih uljem.",
+        "en": "Phyllo sheets, several layers brushed with oil."
+      }
+    }
+  ],
+  "tortilla": [
+    {
+      "substituteId": "pita-bread",
+      "note": {
+        "sr": "Lepinja ili tanki somun.",
+        "en": "Pita or flatbread."
+      }
+    }
+  ],
+  "pita-bread": [
+    {
+      "substituteId": "tortilla",
+      "note": {
+        "sr": "Tortilja zagrejana na tiganju.",
+        "en": "Tortilla warmed in a pan."
+      }
+    },
+    {
+      "substituteId": "bread",
+      "note": {
+        "sr": "Obični hleb.",
+        "en": "Regular bread."
+      }
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "substituteId": "flour",
+      "note": {
+        "sr": "Brašno u istoj količini, za pohovanje.",
+        "en": "Flour, same amount, for coating."
+      }
+    },
+    {
+      "substituteId": "semolina",
+      "note": {
+        "sr": "Griz u istoj količini, za pohovanje i posipanje pleha.",
+        "en": "Semolina, same amount, for coating and dusting the tray."
+      }
+    },
+    {
+      "substituteId": "oats",
+      "note": {
+        "sr": "Usitnjene ovsene pahuljice u istoj količini.",
+        "en": "Blitzed oats, same amount."
+      }
+    },
+    {
+      "substituteId": "bread",
+      "note": {
+        "sr": "Bajat hleb osušen i izmrvljen.",
+        "en": "Stale bread dried and crumbled."
+      }
+    }
+  ],
+  "semolina": [
+    {
+      "substituteId": "cornmeal",
+      "note": {
+        "sr": "Kukuruzno brašno u istoj količini.",
+        "en": "Cornmeal, same amount."
+      }
+    }
+  ],
+  "cornmeal": [
+    {
+      "substituteId": "semolina",
+      "note": {
+        "sr": "Griz u istoj količini; drugačija tekstura.",
+        "en": "Semolina, same amount; different texture."
+      }
+    }
+  ],
+  "cornstarch": [
+    {
+      "substituteId": "flour",
+      "note": {
+        "sr": "Duplo više brašna za zgušnjavanje.",
+        "en": "Twice as much flour for thickening."
+      }
+    },
+    {
+      "substituteId": "pudding-powder",
+      "note": {
+        "sr": "Puding u prahu za slatke filove, ista količina.",
+        "en": "Pudding powder for sweet fillings, same amount."
+      }
+    }
+  ],
+  "pudding-powder": [
+    {
+      "substituteId": "cornstarch",
+      "note": {
+        "sr": "40 g gustina + vanilin šećer + šećer po ukusu na 500 ml mleka.",
+        "en": "40 g cornstarch + vanilla sugar + sugar to taste per 500 ml milk."
+      }
+    }
+  ],
+  "biscuits": [
+    {
+      "substituteId": "breadcrumbs",
+      "note": {
+        "sr": "Za podlogu torte: prezle sa malo šećera i putera.",
+        "en": "For a cake base: breadcrumbs with a little sugar and butter."
+      }
+    }
+  ],
+  "bread": [
+    {
+      "substituteId": "tortilla",
+      "note": {
+        "sr": "Tortilja za sendviče i rolnice.",
+        "en": "Tortilla for sandwiches and wraps."
+      }
+    }
+  ],
+  "yeast": [
+    {
+      "substituteId": "baking-powder",
+      "note": {
+        "sr": "Prašak za pecivo (1 kesica na 500 g brašna) za brza testa, bez narastanja.",
+        "en": "Baking powder (1 sachet per 500 g flour) for quick doughs, no proving."
+      }
+    }
+  ],
+  "baking-powder": [
+    {
+      "substituteId": "baking-soda",
+      "note": {
+        "sr": "¼ kašičice sode + ½ kašičice limunovog soka umesto 1 kašičice praška.",
+        "en": "¼ tsp baking soda + ½ tsp lemon juice per 1 tsp baking powder."
+      }
+    }
+  ],
+  "baking-soda": [
+    {
+      "substituteId": "baking-powder",
+      "note": {
+        "sr": "Trostruko više praška za pecivo.",
+        "en": "Three times as much baking powder."
+      }
+    }
+  ],
+  "sugar": [
+    {
+      "substituteId": "honey",
+      "note": {
+        "sr": "Med, ¾ količine; smanjite tečnost u receptu.",
+        "en": "Honey, ¾ of the amount; reduce liquid in the recipe."
+      }
+    },
+    {
+      "substituteId": "brown-sugar",
+      "note": {
+        "sr": "Smeđi šećer u istoj količini.",
+        "en": "Brown sugar, same amount."
+      }
+    }
+  ],
+  "brown-sugar": [
+    {
+      "substituteId": "sugar",
+      "note": {
+        "sr": "Beli šećer sa malo meda, u istoj količini.",
+        "en": "White sugar plus a little honey, same amount."
+      }
+    }
+  ],
+  "powdered-sugar": [
+    {
+      "substituteId": "sugar",
+      "note": {
+        "sr": "Beli šećer samleven u blenderu.",
+        "en": "White sugar ground in a blender."
+      }
+    }
+  ],
+  "honey": [
+    {
+      "substituteId": "sugar",
+      "note": {
+        "sr": "Šećer, 1¼ količine, uz malo vode.",
+        "en": "Sugar, 1¼ the amount, plus a little water."
+      }
+    },
+    {
+      "substituteId": "syrup",
+      "note": {
+        "sr": "Sirup u istoj količini.",
+        "en": "Syrup, same amount."
+      }
+    }
+  ],
+  "syrup": [
+    {
+      "substituteId": "honey",
+      "note": {
+        "sr": "Med u istoj količini.",
+        "en": "Honey, same amount."
+      }
+    }
+  ],
+  "vanilla-sugar": [
+    {
+      "substituteId": "vanilla",
+      "note": {
+        "sr": "Nekoliko kapi ekstrakta vanile + kašika šećera umesto kesice.",
+        "en": "A few drops of vanilla extract + a tablespoon of sugar per sachet."
+      }
+    }
+  ],
+  "vanilla": [
+    {
+      "substituteId": "vanilla-sugar",
+      "note": {
+        "sr": "Kesica vanilin šećera umesto kašičice ekstrakta.",
+        "en": "One sachet of vanilla sugar per teaspoon of extract."
+      }
+    }
+  ],
+  "cocoa": [
+    {
+      "substituteId": "chocolate",
+      "note": {
+        "sr": "Otopljena crna čokolada: 30 g umesto 3 kašike kakaa (smanjite masnoću).",
+        "en": "Melted dark chocolate: 30 g per 3 tbsp cocoa (reduce fat)."
+      }
+    }
+  ],
+  "chocolate": [
+    {
+      "substituteId": "cocoa",
+      "note": {
+        "sr": "3 kašike kakaa + 1 kašika putera umesto 30 g čokolade.",
+        "en": "3 tbsp cocoa + 1 tbsp butter per 30 g chocolate."
+      }
+    }
+  ],
+  "chocolate-spread": [
+    {
+      "substituteId": "chocolate",
+      "note": {
+        "sr": "Čokolada otopljena sa malo mleka i mlevenih lešnika.",
+        "en": "Chocolate melted with a little milk and ground hazelnuts."
+      }
+    }
+  ],
+  "jam": [
+    {
+      "substituteId": "honey",
+      "note": {
+        "sr": "Med umesto džema za fil, upola manje.",
+        "en": "Honey instead of jam for fillings, half the amount."
+      }
+    }
+  ],
+  "walnut": [
+    {
+      "substituteId": "hazelnut",
+      "note": {
+        "sr": "Lešnici u istoj količini.",
+        "en": "Hazelnuts, same amount."
+      }
+    },
+    {
+      "substituteId": "almond",
+      "note": {
+        "sr": "Bademi u istoj količini.",
+        "en": "Almonds, same amount."
+      }
+    }
+  ],
+  "hazelnut": [
+    {
+      "substituteId": "walnut",
+      "note": {
+        "sr": "Orasi u istoj količini.",
+        "en": "Walnuts, same amount."
+      }
+    }
+  ],
+  "almond": [
+    {
+      "substituteId": "walnut",
+      "note": {
+        "sr": "Orasi u istoj količini.",
+        "en": "Walnuts, same amount."
+      }
+    }
+  ],
+  "pine-nuts": [
+    {
+      "substituteId": "walnut",
+      "note": {
+        "sr": "Iseckani orasi u istoj količini.",
+        "en": "Chopped walnuts, same amount."
+      }
+    }
+  ],
+  "peanut-butter": [
+    {
+      "substituteId": "sesame",
+      "note": {
+        "sr": "Tahini (susamova pasta) u istoj količini.",
+        "en": "Tahini, same amount."
+      }
+    }
+  ],
+  "vegetable-oil": [
+    {
+      "substituteId": "olive-oil",
+      "note": {
+        "sr": "Maslinovo ulje u istoj količini (ne za duboko prženje).",
+        "en": "Olive oil, same amount (not for deep frying)."
+      }
+    },
+    {
+      "substituteId": "lard",
+      "note": {
+        "sr": "Mast u istoj količini.",
+        "en": "Lard, same amount."
+      }
+    }
+  ],
+  "olive-oil": [
+    {
+      "substituteId": "vegetable-oil",
+      "note": {
+        "sr": "Suncokretovo ulje u istoj količini.",
+        "en": "Sunflower oil, same amount."
+      }
+    }
+  ],
+  "sesame-oil": [
+    {
+      "substituteId": "vegetable-oil",
+      "note": {
+        "sr": "Ulje sa malo prženog susama.",
+        "en": "Oil with a few toasted sesame seeds."
+      }
+    }
+  ],
+  "vinegar": [
+    {
+      "substituteId": "lemon",
+      "note": {
+        "sr": "Limunov sok u istoj količini.",
+        "en": "Lemon juice, same amount."
+      }
+    }
+  ],
+  "balsamic-vinegar": [
+    {
+      "substituteId": "vinegar",
+      "note": {
+        "sr": "Vinsko sirće sa malo meda.",
+        "en": "Wine vinegar with a little honey."
+      }
+    }
+  ],
+  "lemon": [
+    {
+      "substituteId": "vinegar",
+      "note": {
+        "sr": "Sirće, upola manje (za salate i marinade).",
+        "en": "Vinegar, half the amount (for salads and marinades)."
+      }
+    },
+    {
+      "substituteId": "lime",
+      "note": {
+        "sr": "Limeta u istoj količini.",
+        "en": "Lime, same amount."
+      }
+    }
+  ],
+  "lime": [
+    {
+      "substituteId": "lemon",
+      "note": {
+        "sr": "Limun u istoj količini.",
+        "en": "Lemon, same amount."
+      }
+    }
+  ],
+  "orange": [
+    {
+      "substituteId": "lemon",
+      "note": {
+        "sr": "Limun sa malo šećera, za koricu i sok.",
+        "en": "Lemon with a little sugar, for zest and juice."
+      }
+    }
+  ],
+  "mayonnaise": [
+    {
+      "substituteId": "yogurt",
+      "note": {
+        "sr": "Gust jogurt sa kašičicom senfa, u istoj količini.",
+        "en": "Thick yogurt with a teaspoon of mustard, same amount."
+      }
+    },
+    {
+      "substituteId": "sour-cream",
+      "note": {
+        "sr": "Kisela pavlaka u istoj količini, za salate.",
+        "en": "Sour cream, same amount, for salads."
+      }
+    }
+  ],
+  "ketchup": [
+    {
+      "substituteId": "tomato-paste",
+      "note": {
+        "sr": "Paradajz pire sa malo šećera i sirćeta.",
+        "en": "Tomato paste with a little sugar and vinegar."
+      }
+    }
+  ],
+  "mustard": [
+    {
+      "substituteId": "horseradish",
+      "note": {
+        "sr": "Ren, upola manje.",
+        "en": "Horseradish, half the amount."
+      }
+    }
+  ],
+  "soy-sauce": [
+    {
+      "substituteId": "worcestershire-sauce",
+      "note": {
+        "sr": "Vorčester sos, upola manje, uz prstohvat soli.",
+        "en": "Worcestershire sauce, half the amount, with a pinch of salt."
+      }
+    },
+    {
+      "substituteId": "vegeta",
+      "note": {
+        "sr": "Kašičica Vegete razmućena u malo vode.",
+        "en": "A teaspoon of Vegeta dissolved in a little water."
+      }
+    }
+  ],
+  "worcestershire-sauce": [
+    {
+      "substituteId": "soy-sauce",
+      "note": {
+        "sr": "Soja sos sa kapljicom sirćeta.",
+        "en": "Soy sauce with a dash of vinegar."
+      }
+    }
+  ],
+  "fish-sauce": [
+    {
+      "substituteId": "soy-sauce",
+      "note": {
+        "sr": "Soja sos u istoj količini.",
+        "en": "Soy sauce, same amount."
+      }
+    }
+  ],
+  "oyster-sauce": [
+    {
+      "substituteId": "soy-sauce",
+      "note": {
+        "sr": "Soja sos sa malo šećera.",
+        "en": "Soy sauce with a little sugar."
+      }
+    }
+  ],
+  "hot-sauce": [
+    {
+      "substituteId": "chili-powder",
+      "note": {
+        "sr": "Prstohvat ljute aleve paprike.",
+        "en": "A pinch of chili powder."
+      }
+    }
+  ],
+  "chili-paste": [
+    {
+      "substituteId": "chili-powder",
+      "note": {
+        "sr": "Ljuta aleva paprika sa malo ulja i paradajz pirea.",
+        "en": "Chili powder with a little oil and tomato paste."
+      }
+    }
+  ],
+  "curry-paste": [
+    {
+      "substituteId": "curry-powder",
+      "note": {
+        "sr": "Kari prah sa malo ulja, belog luka i đumbira.",
+        "en": "Curry powder with a little oil, garlic and ginger."
+      }
+    }
+  ],
+  "curry-powder": [
+    {
+      "substituteId": "cumin",
+      "note": {
+        "sr": "Kim + kurkuma + malo ljute paprike.",
+        "en": "Cumin + turmeric + a little chili."
+      }
+    }
+  ],
+  "stock": [
+    {
+      "substituteId": "vegeta",
+      "note": {
+        "sr": "Kašičica Vegete na 500 ml vode.",
+        "en": "A teaspoon of Vegeta per 500 ml water."
+      }
+    },
+    {
+      "substituteId": "water",
+      "note": {
+        "sr": "Voda sa više povrća i začina.",
+        "en": "Water with extra vegetables and seasoning."
+      }
+    }
+  ],
+  "vegeta": [
+    {
+      "substituteId": "salt",
+      "note": {
+        "sr": "So sa prstohvatom bibera i suvog peršuna.",
+        "en": "Salt with a pinch of pepper and dried parsley."
+      }
+    }
+  ],
+  "coconut-milk": [
+    {
+      "substituteId": "heavy-cream",
+      "note": {
+        "sr": "Slatka pavlaka u istoj količini.",
+        "en": "Heavy cream, same amount."
+      }
+    },
+    {
+      "substituteId": "milk",
+      "note": {
+        "sr": "Mleko sa malo rendanog kokosa.",
+        "en": "Milk with a little desiccated coconut."
+      }
+    }
+  ],
+  "wine": [
+    {
+      "substituteId": "vinegar",
+      "note": {
+        "sr": "Voda ili supa sa kašikom sirćeta umesto 250 ml vina.",
+        "en": "Water or stock with a tablespoon of vinegar per 250 ml wine."
+      }
+    },
+    {
+      "substituteId": "stock",
+      "note": {
+        "sr": "Supa u istoj količini.",
+        "en": "Stock, same amount."
+      }
+    }
+  ],
+  "beer": [
+    {
+      "substituteId": "stock",
+      "note": {
+        "sr": "Supa u istoj količini.",
+        "en": "Stock, same amount."
+      }
+    }
+  ],
+  "rum": [
+    {
+      "substituteId": "vanilla",
+      "note": {
+        "sr": "Kašičica ekstrakta vanile umesto kašike ruma.",
+        "en": "A teaspoon of vanilla extract per tablespoon of rum."
+      }
+    }
+  ],
+  "parsley": [
+    {
+      "substituteId": "dill",
+      "note": {
+        "sr": "Mirođija u istoj količini.",
+        "en": "Dill, same amount."
+      }
+    },
+    {
+      "substituteId": "celery-leaf",
+      "note": {
+        "sr": "List celera, upola manje.",
+        "en": "Celery leaves, half the amount."
+      }
+    }
+  ],
+  "dill": [
+    {
+      "substituteId": "parsley",
+      "note": {
+        "sr": "Peršun u istoj količini.",
+        "en": "Parsley, same amount."
+      }
+    }
+  ],
+  "basil": [
+    {
+      "substituteId": "oregano",
+      "note": {
+        "sr": "Suvi origano, trećina količine svežeg bosiljka.",
+        "en": "Dried oregano, a third of the fresh basil amount."
+      }
+    }
+  ],
+  "oregano": [
+    {
+      "substituteId": "basil",
+      "note": {
+        "sr": "Bosiljak u istoj količini (suvi).",
+        "en": "Basil, same amount (dried)."
+      }
+    },
+    {
+      "substituteId": "thyme",
+      "note": {
+        "sr": "Majčina dušica u istoj količini.",
+        "en": "Thyme, same amount."
+      }
+    }
+  ],
+  "thyme": [
+    {
+      "substituteId": "oregano",
+      "note": {
+        "sr": "Origano u istoj količini.",
+        "en": "Oregano, same amount."
+      }
+    }
+  ],
+  "rosemary": [
+    {
+      "substituteId": "thyme",
+      "note": {
+        "sr": "Majčina dušica u istoj količini.",
+        "en": "Thyme, same amount."
+      }
+    }
+  ],
+  "savory": [
+    {
+      "substituteId": "thyme",
+      "note": {
+        "sr": "Majčina dušica u istoj količini, za pasulj.",
+        "en": "Thyme, same amount, for beans."
+      }
+    }
+  ],
+  "coriander": [
+    {
+      "substituteId": "parsley",
+      "note": {
+        "sr": "Peršun u istoj količini (drugačiji ukus).",
+        "en": "Parsley, same amount (different flavour)."
+      }
+    }
+  ],
+  "mint": [
+    {
+      "substituteId": "basil",
+      "note": {
+        "sr": "Bosiljak u istoj količini.",
+        "en": "Basil, same amount."
+      }
+    }
+  ],
+  "chives": [
+    {
+      "substituteId": "spring-onion",
+      "note": {
+        "sr": "Zeleni deo mladog luka u istoj količini.",
+        "en": "Green part of spring onion, same amount."
+      }
+    }
+  ],
+  "bay-leaf": [
+    {
+      "substituteId": "thyme",
+      "note": {
+        "sr": "Prstohvat majčine dušice umesto lovorovog lista.",
+        "en": "A pinch of thyme per bay leaf."
+      }
+    }
+  ],
+  "cumin": [
+    {
+      "substituteId": "caraway",
+      "note": {
+        "sr": "Kim u zrnu, upola manje.",
+        "en": "Caraway seeds, half the amount."
+      }
+    }
+  ],
+  "caraway": [
+    {
+      "substituteId": "cumin",
+      "note": {
+        "sr": "Mleveni kumin, upola manje.",
+        "en": "Ground cumin, half the amount."
+      }
+    }
+  ],
+  "cinnamon": [
+    {
+      "substituteId": "nutmeg",
+      "note": {
+        "sr": "Muskatni oraščić, četvrtina količine.",
+        "en": "Nutmeg, a quarter of the amount."
+      }
+    }
+  ],
+  "nutmeg": [
+    {
+      "substituteId": "cinnamon",
+      "note": {
+        "sr": "Cimet, upola manje.",
+        "en": "Cinnamon, half the amount."
+      }
+    }
+  ],
+  "cloves": [
+    {
+      "substituteId": "allspice",
+      "note": {
+        "sr": "Piment u istoj količini.",
+        "en": "Allspice, same amount."
+      }
+    }
+  ],
+  "allspice": [
+    {
+      "substituteId": "cloves",
+      "note": {
+        "sr": "Karanfilić, upola manje.",
+        "en": "Cloves, half the amount."
+      }
+    }
+  ],
+  "ginger": [
+    {
+      "substituteId": "cinnamon",
+      "note": {
+        "sr": "Za slatko: prstohvat cimeta.",
+        "en": "For sweets: a pinch of cinnamon."
+      }
+    }
+  ],
+  "turmeric": [
+    {
+      "substituteId": "paprika-powder",
+      "note": {
+        "sr": "Aleva paprika za boju (drugačiji ukus).",
+        "en": "Paprika for colour (different flavour)."
+      }
+    }
+  ],
+  "saffron": [
+    {
+      "substituteId": "turmeric",
+      "note": {
+        "sr": "Prstohvat kurkume za boju.",
+        "en": "A pinch of turmeric for colour."
+      }
+    }
+  ],
+  "raisins": [
+    {
+      "substituteId": "dried-fruit",
+      "note": {
+        "sr": "Iseckano suvo voće u istoj količini.",
+        "en": "Chopped dried fruit, same amount."
+      }
+    }
+  ],
+  "dried-fruit": [
+    {
+      "substituteId": "raisins",
+      "note": {
+        "sr": "Suvo grožđe u istoj količini.",
+        "en": "Raisins, same amount."
+      }
+    }
+  ],
+  "sour-cherry": [
+    {
+      "substituteId": "cherry",
+      "note": {
+        "sr": "Trešnje sa malo limunovog soka.",
+        "en": "Sweet cherries with a little lemon juice."
+      }
+    }
+  ],
+  "cherry": [
+    {
+      "substituteId": "sour-cherry",
+      "note": {
+        "sr": "Višnje sa malo više šećera.",
+        "en": "Sour cherries with a little more sugar."
+      }
+    }
+  ],
+  "plum": [
+    {
+      "substituteId": "apricot",
+      "note": {
+        "sr": "Kajsije u istoj količini.",
+        "en": "Apricots, same amount."
+      }
+    }
+  ],
+  "apricot": [
+    {
+      "substituteId": "peach",
+      "note": {
+        "sr": "Breskve u istoj količini.",
+        "en": "Peaches, same amount."
+      }
+    }
+  ],
+  "peach": [
+    {
+      "substituteId": "apricot",
+      "note": {
+        "sr": "Kajsije u istoj količini.",
+        "en": "Apricots, same amount."
+      }
+    }
+  ],
+  "apple": [
+    {
+      "substituteId": "pear",
+      "note": {
+        "sr": "Kruške u istoj količini.",
+        "en": "Pears, same amount."
+      }
+    }
+  ],
+  "pear": [
+    {
+      "substituteId": "apple",
+      "note": {
+        "sr": "Jabuke u istoj količini.",
+        "en": "Apples, same amount."
+      }
+    }
+  ],
+  "quince": [
+    {
+      "substituteId": "apple",
+      "note": {
+        "sr": "Kisele jabuke u istoj količini.",
+        "en": "Tart apples, same amount."
+      }
+    }
+  ],
+  "raspberry": [
+    {
+      "substituteId": "strawberry",
+      "note": {
+        "sr": "Jagode u istoj količini.",
+        "en": "Strawberries, same amount."
+      }
+    }
+  ],
+  "strawberry": [
+    {
+      "substituteId": "raspberry",
+      "note": {
+        "sr": "Maline u istoj količini.",
+        "en": "Raspberries, same amount."
+      }
+    }
+  ],
+  "blueberry": [
+    {
+      "substituteId": "raspberry",
+      "note": {
+        "sr": "Maline u istoj količini.",
+        "en": "Raspberries, same amount."
+      }
+    }
+  ],
+  "poppy-seeds": [
+    {
+      "substituteId": "walnut",
+      "note": {
+        "sr": "Mleveni orasi u istoj količini.",
+        "en": "Ground walnuts, same amount."
+      }
+    }
+  ],
+  "gelatin": [
+    {
+      "substituteId": "cornstarch",
+      "note": {
+        "sr": "Gustin za kremove (kuvati), 2 kašike na 500 ml.",
+        "en": "Cornstarch for creams (cook it), 2 tbsp per 500 ml."
+      }
+    }
+  ],
+  "grape-leaves": [
+    {
+      "substituteId": "sauerkraut",
+      "note": {
+        "sr": "Listovi kiselog kupusa za sarmu.",
+        "en": "Sauerkraut leaves for sarma."
+      }
+    },
+    {
+      "substituteId": "cabbage",
+      "note": {
+        "sr": "Blanširani listovi kupusa.",
+        "en": "Blanched cabbage leaves."
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "what-to-eat",
+    "name": "Šta da jedem?",
     "slug": "what-to-eat",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -20,7 +20,7 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "server",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
@@ -31,6 +31,13 @@
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
+        }
+      ],
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Aplikacija koristi galeriju da dodaš sliku svog recepta."
         }
       ]
     ],

@@ -1,0 +1,3865 @@
+[
+  {
+    "id": "domace-sarma",
+    "source": "domace",
+    "title": {
+      "sr": "Sarma",
+      "en": "Sarma (Stuffed Cabbage Rolls)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Sarma_-_cabbage_rolls.jpg/960px-Sarma_-_cabbage_rolls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Gvjekoslav / CC0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 210,
+    "difficulty": 3,
+    "servings": 8,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "sauerkraut",
+        "amount": {
+          "sr": "1 glavica (oko 2 kg)",
+          "en": "1 head (about 2 kg)"
+        }
+      },
+      {
+        "ingredientId": "minced-meat",
+        "amount": {
+          "sr": "700 g (mešano)",
+          "en": "700 g (mixed)"
+        }
+      },
+      {
+        "ingredientId": "rice",
+        "amount": {
+          "sr": "100 g",
+          "en": "100 g"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "2 glavice",
+          "en": "2 onions"
+        }
+      },
+      {
+        "ingredientId": "smoked-meat",
+        "amount": {
+          "sr": "300 g (suva rebarca)",
+          "en": "300 g (smoked ribs)"
+        }
+      },
+      {
+        "ingredientId": "bacon",
+        "amount": {
+          "sr": "150 g",
+          "en": "150 g"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "2 kašičice",
+          "en": "2 tsp"
+        }
+      },
+      {
+        "ingredientId": "bay-leaf",
+        "amount": {
+          "sr": "2 lista",
+          "en": "2 leaves"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "4 kašike",
+          "en": "4 tbsp"
+        }
+      },
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "oko 1,5 l",
+          "en": "about 1.5 l"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Odvojte listove kiselog kupusa, isecite im deblji deo nerva, a ostatak glavice iseckajte na rezance.",
+        "Iseckajte crni luk sitno i propržite ga na 2 kašike ulja dok ne omekša.",
+        "Pomešajte mleveno meso, oprani pirinač, prženi luk, 1 kašičicu aleve paprike, biber i malo soli.",
+        "Na svaki list stavite kašiku fila, podvijte krajeve i čvrsto urolajte sarmu.",
+        "Na dno šerpe stavite polovinu seckanog kupusa, pa ređajte sarme gusto jednu do druge, a između njih suva rebarca i slaninu.",
+        "Pokrijte ostatkom kupusa, dodajte lovorov list i nalijte vodu tako da sarme budu skoro prekrivene.",
+        "Kuvajte poklopljeno na tihoj vatri oko 3 sata, povremeno protresajući šerpu.",
+        "Na kraju napravite zapršku od 2 kašike ulja, brašna i preostale aleve paprike, prelijte preko sarme i kuvajte još 10 minuta."
+      ],
+      "en": [
+        "Separate the sauerkraut leaves, trim the thick part of the rib and shred the rest of the head.",
+        "Finely chop the onion and fry it in 2 tbsp of oil until soft.",
+        "Mix the minced meat, rinsed rice, fried onion, 1 tsp of paprika, pepper and a little salt.",
+        "Put a spoonful of filling on each leaf, fold in the sides and roll it up tightly.",
+        "Spread half of the shredded cabbage on the bottom of a pot, then pack the rolls tightly, tucking the smoked ribs and bacon between them.",
+        "Cover with the remaining cabbage, add the bay leaves and pour in water until the rolls are almost covered.",
+        "Simmer covered on low heat for about 3 hours, shaking the pot from time to time.",
+        "Finally make a roux from 2 tbsp of oil, the flour and the rest of the paprika, pour it over the sarma and cook for 10 more minutes."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-posna-sarma",
+    "source": "domace",
+    "title": {
+      "sr": "Posna sarma",
+      "en": "Lenten Sarma (Vegan Cabbage Rolls)"
+    },
+    "imageUrl": null,
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 150,
+    "difficulty": 3,
+    "servings": 6,
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "posno"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "sauerkraut",
+        "amount": {
+          "sr": "1 glavica (oko 1,5 kg)",
+          "en": "1 head (about 1.5 kg)"
+        }
+      },
+      {
+        "ingredientId": "rice",
+        "amount": {
+          "sr": "300 g",
+          "en": "300 g"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "3 glavice",
+          "en": "3 onions"
+        }
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "mushroom",
+        "amount": {
+          "sr": "200 g",
+          "en": "200 g"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "2 kašičice",
+          "en": "2 tsp"
+        }
+      },
+      {
+        "ingredientId": "tomato-paste",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "bay-leaf",
+        "amount": {
+          "sr": "2 lista",
+          "en": "2 leaves"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "100 ml",
+          "en": "100 ml"
+        }
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "1 veza",
+          "en": "1 bunch"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "oko 1 l",
+          "en": "about 1 l"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Odvojte listove kupusa, a ostatak glavice iseckajte na rezance.",
+        "Iseckajte crni luk i izrendajte šargarepu, pa ih dinstajte na ulju oko 10 minuta.",
+        "Dodajte seckane pečurke ako ih koristite i dinstajte još 5 minuta.",
+        "Umešajte opran pirinač, alevu papriku, biber, so i seckan peršun, pa sklonite sa vatre.",
+        "Filujte listove kupusa i čvrsto ih urolajte.",
+        "U šerpu stavite pola seckanog kupusa, poređajte sarme, pokrijte ostatkom kupusa i dodajte lovor.",
+        "Razmutite paradajz pire u vodi, nalijte preko sarmi i kuvajte poklopljeno na tihoj vatri oko 2 sata."
+      ],
+      "en": [
+        "Separate the cabbage leaves and shred the rest of the head.",
+        "Chop the onion and grate the carrot, then sauté them in the oil for about 10 minutes.",
+        "Add the chopped mushrooms if using and sauté for 5 more minutes.",
+        "Stir in the rinsed rice, paprika, pepper, salt and chopped parsley, then take off the heat.",
+        "Fill the cabbage leaves and roll them up tightly.",
+        "Put half of the shredded cabbage in a pot, arrange the rolls, cover with the rest of the cabbage and add the bay leaves.",
+        "Dissolve the tomato paste in the water, pour it over the rolls and simmer covered on low heat for about 2 hours."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-pasulj",
+    "source": "domace",
+    "title": {
+      "sr": "Pasulj sa suvim mesom",
+      "en": "Serbian Bean Stew with Smoked Meat"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Pasulj_%2810291319804%29.jpg/960px-Pasulj_%2810291319804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Ivana Sokolović / CC BY 2.0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 180,
+    "difficulty": 2,
+    "servings": 6,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "beans",
+        "amount": {
+          "sr": "500 g",
+          "en": "500 g"
+        }
+      },
+      {
+        "ingredientId": "smoked-meat",
+        "amount": {
+          "sr": "500 g (suva rebra ili kolenica)",
+          "en": "500 g (smoked ribs or hock)"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "2 glavice",
+          "en": "2 onions"
+        }
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": {
+          "sr": "3 čena",
+          "en": "3 cloves"
+        }
+      },
+      {
+        "ingredientId": "bay-leaf",
+        "amount": {
+          "sr": "2 lista",
+          "en": "2 leaves"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "3 kašike",
+          "en": "3 tbsp"
+        }
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "1 veza",
+          "en": "1 bunch"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "oko 3 l",
+          "en": "about 3 l"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Potopite pasulj u hladnu vodu preko noći.",
+        "Ocedite pasulj, nalijte svežu vodu, prokuvajte ga 5 minuta i prospite prvu vodu.",
+        "Nalijte novu vodu, dodajte suvo meso, celu glavicu luka, šargarepu i lovor, pa kuvajte na tihoj vatri oko 2 sata.",
+        "Izvadite meso, odvojite ga od kostiju, iseckajte i vratite u šerpu.",
+        "Na ulju propržite drugi sitno seckan luk i beli luk, dodajte brašno i alevu papriku i brzo promešajte.",
+        "Umešajte zapršku u pasulj, posolite, pobiberite i kuvajte još 15 minuta.",
+        "Pospite seckanim peršunom i služite toplo."
+      ],
+      "en": [
+        "Soak the beans in cold water overnight.",
+        "Drain the beans, cover with fresh water, boil for 5 minutes and discard the first water.",
+        "Add fresh water, the smoked meat, a whole onion, the carrot and bay leaves, and simmer for about 2 hours.",
+        "Take out the meat, pull it off the bone, chop it and return it to the pot.",
+        "In the oil, fry the second finely chopped onion and the garlic, then add the flour and paprika and stir quickly.",
+        "Stir the roux into the beans, season with salt and pepper and cook for 15 more minutes.",
+        "Sprinkle with chopped parsley and serve warm."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-prebranac",
+    "source": "domace",
+    "title": {
+      "sr": "Prebranac",
+      "en": "Prebranac (Baked Beans with Onion)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Grav%C4%8De_na_tav%C4%8De.jpg/960px-Grav%C4%8De_na_tav%C4%8De.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: August Dominus / CC0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 180,
+    "difficulty": 2,
+    "servings": 6,
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "posno"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "beans",
+        "amount": {
+          "sr": "500 g (beli tetovac)",
+          "en": "500 g (large white beans)"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1 kg",
+          "en": "1 kg"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "150 ml",
+          "en": "150 ml"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "2 kašike",
+          "en": "2 tbsp"
+        }
+      },
+      {
+        "ingredientId": "bay-leaf",
+        "amount": {
+          "sr": "3 lista",
+          "en": "3 leaves"
+        }
+      },
+      {
+        "ingredientId": "chili-pepper",
+        "amount": {
+          "sr": "1 komad (suva)",
+          "en": "1 piece (dried)"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "po potrebi",
+          "en": "as needed"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Potopite pasulj preko noći, pa ga skuvajte u svežoj vodi dok ne omekša, ali da se ne raspada.",
+        "Iseckajte luk na rebarca i dinstajte ga na ulju oko 20 minuta dok ne postane mek i zlatan.",
+        "Sklonite luk sa vatre i umešajte alevu papriku, so i biber.",
+        "Ocedite pasulj, a sačuvajte malo vode od kuvanja.",
+        "U zemljanu ili vatrostalnu posudu ređajte red pasulja, pa red luka, uz po koji lovorov list, i završite lukom.",
+        "Nalijte toliko vode od kuvanja da se pasulj tek vidi.",
+        "Pecite na 200 °C oko 50 minuta, dok se gornji sloj ne zapeče i voda ne upije."
+      ],
+      "en": [
+        "Soak the beans overnight, then cook them in fresh water until tender but not falling apart.",
+        "Slice the onions and sauté them in the oil for about 20 minutes until soft and golden.",
+        "Take the onions off the heat and stir in the paprika, salt and pepper.",
+        "Drain the beans, keeping some of the cooking water.",
+        "In a clay or ovenproof dish, layer beans and onion, adding a bay leaf here and there, and finish with onion.",
+        "Pour in enough cooking water to just reach the top of the beans.",
+        "Bake at 200 °C for about 50 minutes, until the top is browned and the liquid is absorbed."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-gibanica",
+    "source": "domace",
+    "title": {
+      "sr": "Gibanica",
+      "en": "Gibanica (Serbian Cheese Pie)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Gibanica_single_slice_with_full_pie_in_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "imageCredit": "Foto: Arousing Appetites / CC BY-SA 3.0, Wikimedia Commons",
+    "category": "breakfast",
+    "cuisine": "serbian",
+    "timeMin": 70,
+    "difficulty": 2,
+    "servings": 8,
+    "tags": [
+      "vegetarian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "phyllo-dough",
+        "amount": {
+          "sr": "500 g",
+          "en": "500 g"
+        }
+      },
+      {
+        "ingredientId": "white-cheese",
+        "amount": {
+          "sr": "400 g",
+          "en": "400 g"
+        }
+      },
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "4 komada",
+          "en": "4 pieces"
+        }
+      },
+      {
+        "ingredientId": "yogurt",
+        "amount": {
+          "sr": "250 ml",
+          "en": "250 ml"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "100 ml",
+          "en": "100 ml"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "200 ml kisele vode",
+          "en": "200 ml sparkling water"
+        }
+      },
+      {
+        "ingredientId": "baking-powder",
+        "amount": {
+          "sr": "1/2 kesice",
+          "en": "1/2 sachet"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Uključite rernu na 200 °C i nauljite pleh.",
+        "Umutite jaja, pa dodajte izmrvljen sir, jogurt, polovinu ulja, kiselu vodu, prašak za pecivo i so.",
+        "Na dno pleha stavite dve kore i poprskajte ih uljem.",
+        "Ostale kore jednu po jednu umačite u fil, lagano ih izgužvajte i ređajte u pleh.",
+        "Preostali fil i ulje prelijte preko gibanice.",
+        "Pecite oko 40 minuta dok ne porumeni, pa ostavite da odstoji 10 minuta pre sečenja."
+      ],
+      "en": [
+        "Preheat the oven to 200 °C and oil a baking tin.",
+        "Beat the eggs, then add the crumbled cheese, yogurt, half of the oil, sparkling water, baking powder and salt.",
+        "Lay two phyllo sheets on the bottom of the tin and sprinkle them with oil.",
+        "Dip the remaining sheets one by one in the filling, scrunch them loosely and arrange them in the tin.",
+        "Pour the remaining filling and oil over the pie.",
+        "Bake for about 40 minutes until golden, then let it rest for 10 minutes before cutting."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-punjene-paprike",
+    "source": "domace",
+    "title": {
+      "sr": "Punjene paprike",
+      "en": "Stuffed Peppers"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Punjene_paprike_%28stuffed_paprikas%29_%282%29.JPG/960px-Punjene_paprike_%28stuffed_paprikas%29_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: BiHVolim / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 110,
+    "difficulty": 2,
+    "servings": 5,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "bell-pepper",
+        "amount": {
+          "sr": "10 komada (babure)",
+          "en": "10 pieces (bell peppers)"
+        }
+      },
+      {
+        "ingredientId": "minced-meat",
+        "amount": {
+          "sr": "500 g",
+          "en": "500 g"
+        }
+      },
+      {
+        "ingredientId": "rice",
+        "amount": {
+          "sr": "100 g",
+          "en": "100 g"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1 glavica",
+          "en": "1 onion"
+        }
+      },
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": {
+          "sr": "500 ml paradajz soka",
+          "en": "500 ml tomato passata"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "3 kašike",
+          "en": "3 tbsp"
+        }
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "pola veze",
+          "en": "half a bunch"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "sour-cream",
+        "amount": {
+          "sr": "po želji",
+          "en": "for serving"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Paprikama isecite vrh i očistite semenke.",
+        "Iseckajte luk sitno i propržite ga na kašiki ulja.",
+        "Pomešajte meso, pirinač, luk, jaje, alevu papriku, seckan peršun, so i biber.",
+        "Napunite paprike filom do tri četvrtine i zatvorite ih odsečenim vrhom.",
+        "Poređajte paprike u šerpu, nalijte paradajz sok i toliko vode da budu skoro prekrivene.",
+        "Kuvajte poklopljeno na tihoj vatri oko 1 sat.",
+        "Napravite zapršku od preostalog ulja i brašna, umešajte je u sos i kuvajte još 10 minuta.",
+        "Služite sa kiselom pavlakom."
+      ],
+      "en": [
+        "Cut the tops off the peppers and remove the seeds.",
+        "Finely chop the onion and fry it in a tablespoon of oil.",
+        "Mix the meat, rice, onion, egg, paprika, chopped parsley, salt and pepper.",
+        "Fill the peppers three-quarters full and cover them with the cut-off tops.",
+        "Arrange the peppers in a pot, pour in the passata and enough water to almost cover them.",
+        "Simmer covered on low heat for about 1 hour.",
+        "Make a roux from the remaining oil and the flour, stir it into the sauce and cook for 10 more minutes.",
+        "Serve with sour cream."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-musaka-od-krompira",
+    "source": "domace",
+    "title": {
+      "sr": "Musaka od krompira",
+      "en": "Potato Moussaka"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/%D0%9C%D1%83%D1%81%D0%B0%D0%BA%D0%B0_%D0%BE%D0%B4_%D0%BA%D0%BE%D0%BC%D0%BF%D0%B8%D1%80%D0%B8.jpg/960px-%D0%9C%D1%83%D1%81%D0%B0%D0%BA%D0%B0_%D0%BE%D0%B4_%D0%BA%D0%BE%D0%BC%D0%BF%D0%B8%D1%80%D0%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Cuklev / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 90,
+    "difficulty": 2,
+    "servings": 6,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "potato",
+        "amount": {
+          "sr": "1,5 kg",
+          "en": "1.5 kg"
+        }
+      },
+      {
+        "ingredientId": "minced-meat",
+        "amount": {
+          "sr": "500 g",
+          "en": "500 g"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "2 glavice",
+          "en": "2 onions"
+        }
+      },
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "3 komada",
+          "en": "3 pieces"
+        }
+      },
+      {
+        "ingredientId": "milk",
+        "amount": {
+          "sr": "300 ml",
+          "en": "300 ml"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "4 kašike",
+          "en": "4 tbsp"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "sour-cream",
+        "amount": {
+          "sr": "po želji",
+          "en": "for serving"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Oljuštite krompir i isecite ga na tanke kolutove, pa ga posolite.",
+        "Iseckajte luk i dinstajte ga na ulju, pa dodajte meso i pržite dok ne promeni boju.",
+        "Začinite meso alevom paprikom, solju i biberom.",
+        "U nauljenu vatrostalnu posudu ređajte red krompira, pa red mesa, i završite krompirom.",
+        "Nalijte oko 200 ml vode i pecite poklopljeno folijom na 200 °C oko 45 minuta.",
+        "Umutite jaja sa mlekom i malo soli, prelijte preko musake i pecite nepoklopljeno još 15 do 20 minuta dok ne porumeni.",
+        "Ostavite da odstoji 10 minuta i služite sa kiselim mlekom ili pavlakom."
+      ],
+      "en": [
+        "Peel the potatoes, cut them into thin slices and salt them.",
+        "Chop the onion and sauté it in the oil, then add the meat and fry until it changes colour.",
+        "Season the meat with paprika, salt and pepper.",
+        "In an oiled ovenproof dish, layer potatoes and meat, finishing with potatoes.",
+        "Pour in about 200 ml of water, cover with foil and bake at 200 °C for about 45 minutes.",
+        "Beat the eggs with the milk and a pinch of salt, pour over the moussaka and bake uncovered for another 15 to 20 minutes until golden.",
+        "Let it rest for 10 minutes and serve with yogurt or sour cream."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-djuvec",
+    "source": "domace",
+    "title": {
+      "sr": "Đuveč sa povrćem",
+      "en": "Đuveč (Vegetable Rice Bake)"
+    },
+    "imageUrl": null,
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 80,
+    "difficulty": 2,
+    "servings": 4,
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "posno"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "rice",
+        "amount": {
+          "sr": "200 g",
+          "en": "200 g"
+        }
+      },
+      {
+        "ingredientId": "bell-pepper",
+        "amount": {
+          "sr": "3 komada",
+          "en": "3 pieces"
+        }
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": {
+          "sr": "4 komada",
+          "en": "4 pieces"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "2 glavice",
+          "en": "2 onions"
+        }
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "zucchini",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "peas",
+        "amount": {
+          "sr": "100 g",
+          "en": "100 g"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "100 ml",
+          "en": "100 ml"
+        }
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "pola veze",
+          "en": "half a bunch"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "500 ml",
+          "en": "500 ml"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Iseckajte luk, paprike, šargarepu i tikvicu na kockice, a paradajz na kolutove.",
+        "Na ulju dinstajte luk i šargarepu 5 minuta, pa dodajte paprike i tikvicu i dinstajte još 10 minuta.",
+        "Umešajte opran pirinač, grašak, alevu papriku, so i biber i pržite uz mešanje 2 minuta.",
+        "Prebacite sve u vatrostalnu posudu, nalijte vodu i odozgo poređajte kolutove paradajza.",
+        "Pecite na 200 °C oko 45 minuta, dok pirinač ne upije tečnost.",
+        "Pospite seckanim peršunom i služite toplo."
+      ],
+      "en": [
+        "Dice the onion, peppers, carrot and zucchini, and slice the tomatoes.",
+        "Sauté the onion and carrot in the oil for 5 minutes, then add the peppers and zucchini and cook for 10 more minutes.",
+        "Stir in the rinsed rice, peas, paprika, salt and pepper and fry for 2 minutes, stirring.",
+        "Transfer everything to an ovenproof dish, pour in the water and arrange the tomato slices on top.",
+        "Bake at 200 °C for about 45 minutes, until the rice has absorbed the liquid.",
+        "Sprinkle with chopped parsley and serve warm."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-proja",
+    "source": "domace",
+    "title": {
+      "sr": "Proja",
+      "en": "Proja (Serbian Cornbread)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Zlatna_proja_%289040748578%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "imageCredit": "Foto: amnezic / CC BY 2.0, Wikimedia Commons",
+    "category": "bread",
+    "cuisine": "serbian",
+    "timeMin": 45,
+    "difficulty": 1,
+    "servings": 6,
+    "tags": [
+      "vegetarian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "cornmeal",
+        "amount": {
+          "sr": "300 g",
+          "en": "300 g"
+        }
+      },
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "3 komada",
+          "en": "3 pieces"
+        }
+      },
+      {
+        "ingredientId": "yogurt",
+        "amount": {
+          "sr": "250 ml",
+          "en": "250 ml"
+        }
+      },
+      {
+        "ingredientId": "white-cheese",
+        "amount": {
+          "sr": "200 g",
+          "en": "200 g"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "100 ml",
+          "en": "100 ml"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "200 ml kisele vode",
+          "en": "200 ml sparkling water"
+        }
+      },
+      {
+        "ingredientId": "baking-powder",
+        "amount": {
+          "sr": "1 kesica",
+          "en": "1 sachet"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Uključite rernu na 200 °C i nauljite manji pleh.",
+        "Umutite jaja, pa dodajte jogurt, ulje, kiselu vodu i so.",
+        "Umešajte kukuruzno brašno pomešano sa praškom za pecivo, pa izmrvljen sir.",
+        "Sipajte smesu u pleh i poravnajte.",
+        "Pecite oko 30 minuta dok proja ne porumeni i čačkalica ne izađe suva."
+      ],
+      "en": [
+        "Preheat the oven to 200 °C and oil a small baking tin.",
+        "Beat the eggs, then add the yogurt, oil, sparkling water and salt.",
+        "Stir in the cornmeal mixed with the baking powder, then the crumbled cheese.",
+        "Pour the batter into the tin and level it.",
+        "Bake for about 30 minutes until golden and a toothpick comes out dry."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-cevapi",
+    "source": "domace",
+    "title": {
+      "sr": "Ćevapi",
+      "en": "Ćevapi (Grilled Minced Meat Rolls)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Cevapi_s_kajmakom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "imageCredit": "Foto: Christian Paul from Vancouver, Canada / CC BY-SA 2.0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 45,
+    "difficulty": 2,
+    "servings": 4,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "minced-meat",
+        "amount": {
+          "sr": "1 kg (junetina i jagnjetina)",
+          "en": "1 kg (beef and lamb)"
+        }
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": {
+          "sr": "3 čena",
+          "en": "3 cloves"
+        }
+      },
+      {
+        "ingredientId": "baking-soda",
+        "amount": {
+          "sr": "1/2 kašičice",
+          "en": "1/2 tsp"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "100 ml kisele vode",
+          "en": "100 ml sparkling water"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "2 kašičice",
+          "en": "2 tsp"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1 glavica",
+          "en": "1 onion"
+        }
+      },
+      {
+        "ingredientId": "bread",
+        "amount": {
+          "sr": "4 lepinje",
+          "en": "4 flatbreads"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "kajmak",
+        "amount": {
+          "sr": "150 g",
+          "en": "150 g"
+        },
+        "optional": true
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Pomešajte meso sa sitno seckanim belim lukom, solju, biberom i sodom bikarbonom.",
+        "Postepeno dodajte kiselu vodu i dobro izmesite dok smesa ne postane lepljiva.",
+        "Pokrijte i ostavite u frižideru najmanje 1 sat, a najbolje preko noći.",
+        "Navlaženim rukama oblikujte valjčiće dugačke oko 7 cm.",
+        "Pecite na vrelom roštilju ili gril tiganju oko 8 do 10 minuta, okrećući ih.",
+        "Služite u lepinji sa seckanim crnim lukom i kajmakom."
+      ],
+      "en": [
+        "Mix the meat with finely chopped garlic, salt, pepper and baking soda.",
+        "Gradually add the sparkling water and knead well until the mixture is sticky.",
+        "Cover and refrigerate for at least 1 hour, ideally overnight.",
+        "With wet hands, shape the mixture into rolls about 7 cm long.",
+        "Grill on a hot grill or grill pan for about 8 to 10 minutes, turning them.",
+        "Serve in flatbread with chopped onion and kajmak."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-pljeskavica",
+    "source": "domace",
+    "title": {
+      "sr": "Pljeskavica",
+      "en": "Pljeskavica (Serbian Burger)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Pljeskavica_at_Znak_Pitanja.jpg/960px-Pljeskavica_at_Znak_Pitanja.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Fred Cherrygarden / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 35,
+    "difficulty": 1,
+    "servings": 4,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "minced-meat",
+        "amount": {
+          "sr": "800 g",
+          "en": "800 g"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "2 glavice",
+          "en": "2 onions"
+        }
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": {
+          "sr": "2 čena",
+          "en": "2 cloves"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "50 ml kisele vode",
+          "en": "50 ml sparkling water"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "1,5 kašičica",
+          "en": "1.5 tsp"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "bread",
+        "amount": {
+          "sr": "4 lepinje",
+          "en": "4 flatbreads"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "kajmak",
+        "amount": {
+          "sr": "100 g",
+          "en": "100 g"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "ajvar",
+        "amount": {
+          "sr": "4 kašike",
+          "en": "4 tbsp"
+        },
+        "optional": true
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Jednu glavicu luka i beli luk iseckajte veoma sitno.",
+        "Pomešajte meso sa lukom, belim lukom, alevom paprikom, solju, biberom i kiselom vodom i dobro izmesite.",
+        "Podelite smesu na 4 dela i oblikujte tanke, široke pljeskavice.",
+        "Pecite na vrelom roštilju ili tiganju po 4 do 5 minuta sa svake strane.",
+        "Služite u lepinji sa seckanim crnim lukom, kajmakom i ajvarom."
+      ],
+      "en": [
+        "Chop one onion and the garlic very finely.",
+        "Mix the meat with the onion, garlic, paprika, salt, pepper and sparkling water and knead well.",
+        "Divide into 4 portions and shape thin, wide patties.",
+        "Cook on a hot grill or pan for 4 to 5 minutes per side.",
+        "Serve in flatbread with chopped onion, kajmak and ajvar."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-karadjordjeva-snicla",
+    "source": "domace",
+    "title": {
+      "sr": "Karađorđeva šnicla",
+      "en": "Karađorđe's Schnitzel"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Kara%C4%91or%C4%91eva_%C5%A1nicla%2C_Belgrade%2C_November_2024.jpg/960px-Kara%C4%91or%C4%91eva_%C5%A1nicla%2C_Belgrade%2C_November_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Bdx / CC0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 60,
+    "difficulty": 3,
+    "servings": 4,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "pork",
+        "amount": {
+          "sr": "4 šnicle (oko 800 g)",
+          "en": "4 cutlets (about 800 g)"
+        }
+      },
+      {
+        "ingredientId": "kajmak",
+        "amount": {
+          "sr": "200 g",
+          "en": "200 g"
+        }
+      },
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "100 g",
+          "en": "100 g"
+        }
+      },
+      {
+        "ingredientId": "breadcrumbs",
+        "amount": {
+          "sr": "150 g",
+          "en": "150 g"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "500 ml za prženje",
+          "en": "500 ml for frying"
+        }
+      },
+      {
+        "ingredientId": "lemon",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Istucite šnicle čekićem što tanje, pazeći da ne pocepate meso, pa ih posolite i pobiberite.",
+        "Na svaku šniclu namažite kajmak uz jednu ivicu i čvrsto je urolajte, uvlačeći krajeve.",
+        "Uvaljajte rolnice u brašno, pa u umućena jaja, pa u prezle.",
+        "Ponovo ih umočite u jaja i prezle da pohovanje bude deblje.",
+        "Pržite u dosta zagrejanog ulja na srednjoj vatri oko 12 do 15 minuta, okrećući ih da porumene sa svih strana.",
+        "Ocedite na papirnom ubrusu i služite sa kriškom limuna, pomfritom i tartar sosom."
+      ],
+      "en": [
+        "Pound the cutlets as thin as possible without tearing them, then season with salt and pepper.",
+        "Spread kajmak along one edge of each cutlet and roll it up tightly, tucking in the ends.",
+        "Coat the rolls in flour, then beaten egg, then breadcrumbs.",
+        "Dip them again in egg and breadcrumbs for a thicker crust.",
+        "Fry in plenty of hot oil over medium heat for about 12 to 15 minutes, turning to brown all sides.",
+        "Drain on paper towels and serve with a lemon wedge, fries and tartar sauce."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-podvarak",
+    "source": "domace",
+    "title": {
+      "sr": "Podvarak",
+      "en": "Podvarak (Baked Sauerkraut with Meat)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Doma%C4%87i_podvarak_01.jpg/960px-Doma%C4%87i_podvarak_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Ljiljana Sundać / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 150,
+    "difficulty": 2,
+    "servings": 6,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "sauerkraut",
+        "amount": {
+          "sr": "1,5 kg",
+          "en": "1.5 kg"
+        }
+      },
+      {
+        "ingredientId": "smoked-meat",
+        "amount": {
+          "sr": "500 g (suva rebra ili vrat)",
+          "en": "500 g (smoked ribs or neck)"
+        }
+      },
+      {
+        "ingredientId": "pork",
+        "amount": {
+          "sr": "500 g",
+          "en": "500 g"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "2 glavice",
+          "en": "2 onions"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "bay-leaf",
+        "amount": {
+          "sr": "2 lista",
+          "en": "2 leaves"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "4 kašike",
+          "en": "4 tbsp"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "300 ml",
+          "en": "300 ml"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu (u zrnu)",
+          "en": "to taste (whole)"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Iseckajte kiseli kupus na tanke rezance; ako je previše kiseo, kratko ga isperite.",
+        "Na ulju dinstajte seckan luk dok ne omekša, pa dodajte kupus i dinstajte oko 15 minuta.",
+        "Umešajte alevu papriku, biber i lovor.",
+        "Prebacite kupus u vatrostalnu posudu i u njega uvucite komade suvog mesa i svinjetine.",
+        "Nalijte vodu, pokrijte folijom i pecite na 180 °C oko 1,5 sat.",
+        "Skinite foliju i pecite još 20 minuta da se meso i kupus lepo zapeku."
+      ],
+      "en": [
+        "Shred the sauerkraut finely; if it is very sour, rinse it briefly.",
+        "Sauté the chopped onion in the oil until soft, then add the sauerkraut and cook for about 15 minutes.",
+        "Stir in the paprika, peppercorns and bay leaves.",
+        "Transfer the cabbage to an ovenproof dish and tuck the pieces of smoked meat and pork into it.",
+        "Pour in the water, cover with foil and bake at 180 °C for about 1.5 hours.",
+        "Remove the foil and bake for 20 more minutes so the meat and cabbage brown nicely."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-sataras",
+    "source": "domace",
+    "title": {
+      "sr": "Sataraš",
+      "en": "Sataraš (Pepper and Tomato Stew)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Satara%C5%A1.JPG/960px-Satara%C5%A1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Maduixa at Serbian Wikipedia / Public domain, Wikimedia Commons",
+    "category": "side",
+    "cuisine": "serbian",
+    "timeMin": 35,
+    "difficulty": 1,
+    "servings": 4,
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "posno"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "bell-pepper",
+        "amount": {
+          "sr": "6 komada",
+          "en": "6 pieces"
+        }
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": {
+          "sr": "4 komada",
+          "en": "4 pieces"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "2 glavice",
+          "en": "2 onions"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "4 kašike",
+          "en": "4 tbsp"
+        }
+      },
+      {
+        "ingredientId": "sugar",
+        "amount": {
+          "sr": "prstohvat",
+          "en": "a pinch"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "nekoliko grančica",
+          "en": "a few sprigs"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Iseckajte luk na rebarca, paprike na trake, a paradajz oljuštite i iseckajte na kockice.",
+        "Na ulju dinstajte luk dok ne postane staklast.",
+        "Dodajte paprike i dinstajte oko 10 minuta, uz povremeno mešanje.",
+        "Dodajte paradajz, so, biber i prstohvat šećera i kuvajte još 10 do 15 minuta dok se ne zgusne.",
+        "Pospite peršunom i služite kao prilog ili uz hleb."
+      ],
+      "en": [
+        "Slice the onions, cut the peppers into strips, and peel and dice the tomatoes.",
+        "Sauté the onion in the oil until translucent.",
+        "Add the peppers and cook for about 10 minutes, stirring occasionally.",
+        "Add the tomatoes, salt, pepper and a pinch of sugar and cook for 10 to 15 more minutes until thickened.",
+        "Sprinkle with parsley and serve as a side or with bread."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-gulas",
+    "source": "domace",
+    "title": {
+      "sr": "Goveđi gulaš",
+      "en": "Beef Goulash"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/020230805_125640_goulash_with_spaetzle.jpg/960px-020230805_125640_goulash_with_spaetzle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Silar / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 130,
+    "difficulty": 2,
+    "servings": 5,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "beef",
+        "amount": {
+          "sr": "800 g",
+          "en": "800 g"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "3 glavice",
+          "en": "3 onions"
+        }
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "bell-pepper",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": {
+          "sr": "2 čena",
+          "en": "2 cloves"
+        }
+      },
+      {
+        "ingredientId": "tomato-paste",
+        "amount": {
+          "sr": "2 kašike",
+          "en": "2 tbsp"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "bay-leaf",
+        "amount": {
+          "sr": "2 lista",
+          "en": "2 leaves"
+        }
+      },
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "4 kašike",
+          "en": "4 tbsp"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "oko 1 l",
+          "en": "about 1 l"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Isecite meso na kocke od 3 cm, a luk sitno iseckajte.",
+        "Na ulju dinstajte luk oko 10 minuta dok ne postane zlatan.",
+        "Dodajte meso i pržite ga sa svih strana dok ne promeni boju.",
+        "Umešajte alevu papriku, paradajz pire, seckan beli luk, šargarepu i papriku iseckane na kockice.",
+        "Nalijte vodu da prekrije meso, dodajte lovor, so i biber i kuvajte poklopljeno na tihoj vatri oko 1,5 sat.",
+        "Razmutite brašno u malo hladne vode, umešajte u gulaš i kuvajte još 10 minuta.",
+        "Služite sa pireom, testeninom ili hlebom."
+      ],
+      "en": [
+        "Cut the meat into 3 cm cubes and finely chop the onions.",
+        "Sauté the onions in the oil for about 10 minutes until golden.",
+        "Add the meat and brown it on all sides.",
+        "Stir in the paprika, tomato paste, chopped garlic, and the diced carrot and pepper.",
+        "Add water to cover the meat, plus bay leaves, salt and pepper, and simmer covered for about 1.5 hours.",
+        "Mix the flour with a little cold water, stir it into the goulash and cook for 10 more minutes.",
+        "Serve with mashed potatoes, pasta or bread."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-pileci-paprikas",
+    "source": "domace",
+    "title": {
+      "sr": "Pileći paprikaš",
+      "en": "Chicken Paprikash"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Chicken_paprikash.jpg/960px-Chicken_paprikash.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: stu_spivack / CC BY-SA 2.0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 60,
+    "difficulty": 2,
+    "servings": 4,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "amount": {
+          "sr": "1 kg (batak i karabatak)",
+          "en": "1 kg (drumsticks and thighs)"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "2 glavice",
+          "en": "2 onions"
+        }
+      },
+      {
+        "ingredientId": "bell-pepper",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": {
+          "sr": "2 čena",
+          "en": "2 cloves"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "3 kašike",
+          "en": "3 tbsp"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "oko 700 ml",
+          "en": "about 700 ml"
+        }
+      },
+      {
+        "ingredientId": "sour-cream",
+        "amount": {
+          "sr": "150 g",
+          "en": "150 g"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "pola veze",
+          "en": "half a bunch"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Iseckajte luk sitno i dinstajte ga na ulju dok ne omekša.",
+        "Dodajte piletinu i pržite je sa svih strana nekoliko minuta.",
+        "Umešajte seckanu papriku, beli luk i alevu papriku, pazeći da paprika ne zagori.",
+        "Dodajte iseckan paradajz, so, biber i vodu, pa kuvajte poklopljeno oko 40 minuta.",
+        "Po želji umešajte kiselu pavlaku na kraju i samo kratko prokuvajte.",
+        "Pospite peršunom i služite uz pire, testo ili hleb."
+      ],
+      "en": [
+        "Finely chop the onion and sauté it in the oil until soft.",
+        "Add the chicken and brown it on all sides for a few minutes.",
+        "Stir in the chopped peppers, garlic and paprika, taking care not to burn the paprika.",
+        "Add the chopped tomatoes, salt, pepper and water and simmer covered for about 40 minutes.",
+        "If you like, stir in the sour cream at the end and just bring it back to a simmer.",
+        "Sprinkle with parsley and serve with mash, noodles or bread."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-corba-od-povrca",
+    "source": "domace",
+    "title": {
+      "sr": "Posna čorba od povrća",
+      "en": "Vegetable Soup"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Simple_vegetable_soup_2009.jpg/960px-Simple_vegetable_soup_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Scott Teresi / CC BY-SA 2.0, Wikimedia Commons",
+    "category": "soup",
+    "cuisine": "serbian",
+    "timeMin": 45,
+    "difficulty": 1,
+    "servings": 4,
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "posno"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "carrot",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "potato",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "celery",
+        "amount": {
+          "sr": "1/2 korena",
+          "en": "1/2 root"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1 glavica",
+          "en": "1 onion"
+        }
+      },
+      {
+        "ingredientId": "peas",
+        "amount": {
+          "sr": "100 g",
+          "en": "100 g"
+        }
+      },
+      {
+        "ingredientId": "green-beans",
+        "amount": {
+          "sr": "100 g",
+          "en": "100 g"
+        }
+      },
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "3 kašike",
+          "en": "3 tbsp"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1/2 kašičice",
+          "en": "1/2 tsp"
+        }
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "pola veze",
+          "en": "half a bunch"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "1,5 l",
+          "en": "1.5 l"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Očistite povrće i iseckajte ga na sitne kockice.",
+        "Na ulju dinstajte luk, šargarepu i celer oko 5 minuta.",
+        "Dodajte brašno i alevu papriku, kratko promešajte i nalijte vodu.",
+        "Ubacite krompir, grašak i boraniju, posolite i kuvajte oko 25 minuta dok povrće ne omekša.",
+        "Pobiberite, pospite seckanim peršunom i služite toplo."
+      ],
+      "en": [
+        "Clean the vegetables and cut them into small cubes.",
+        "Sauté the onion, carrot and celery in the oil for about 5 minutes.",
+        "Add the flour and paprika, stir briefly and pour in the water.",
+        "Add the potatoes, peas and green beans, salt, and simmer for about 25 minutes until tender.",
+        "Season with pepper, sprinkle with chopped parsley and serve warm."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-teleca-corba",
+    "source": "domace",
+    "title": {
+      "sr": "Teleća čorba",
+      "en": "Veal Soup"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/%D0%A2%D0%B5%D0%BB%D0%B5%D1%88%D0%BA%D0%B0_%D1%81%D1%83%D0%BF%D0%B0.jpg/960px-%D0%A2%D0%B5%D0%BB%D0%B5%D1%88%D0%BA%D0%B0_%D1%81%D1%83%D0%BF%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Sentimentalna / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "soup",
+    "cuisine": "serbian",
+    "timeMin": 90,
+    "difficulty": 2,
+    "servings": 6,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "veal",
+        "amount": {
+          "sr": "500 g",
+          "en": "500 g"
+        }
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "celery",
+        "amount": {
+          "sr": "1/2 korena",
+          "en": "1/2 root"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1 glavica",
+          "en": "1 onion"
+        }
+      },
+      {
+        "ingredientId": "potato",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "butter",
+        "amount": {
+          "sr": "30 g",
+          "en": "30 g"
+        }
+      },
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "2 kašike",
+          "en": "2 tbsp"
+        }
+      },
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "1 žumance",
+          "en": "1 yolk"
+        }
+      },
+      {
+        "ingredientId": "sour-cream",
+        "amount": {
+          "sr": "100 g",
+          "en": "100 g"
+        }
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "pola veze",
+          "en": "half a bunch"
+        }
+      },
+      {
+        "ingredientId": "lemon",
+        "amount": {
+          "sr": "1/2 komada",
+          "en": "1/2 piece"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "2 l",
+          "en": "2 l"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Isecite teletinu na sitne kocke, a povrće na kockice.",
+        "Na puteru propržite luk i meso nekoliko minuta.",
+        "Dodajte šargarepu i celer, pospite brašnom i kratko promešajte.",
+        "Nalijte vodu, posolite i kuvajte na tihoj vatri oko 1 sat dok meso ne omekša.",
+        "Dodajte krompir i kuvajte još 15 minuta.",
+        "Umutite žumance sa pavlakom, dodajte malo tople čorbe i to vratite u šerpu, pa sklonite sa vatre.",
+        "Začinite biberom, peršunom i po želji sa malo limunovog soka."
+      ],
+      "en": [
+        "Cut the veal into small cubes and dice the vegetables.",
+        "Fry the onion and meat in the butter for a few minutes.",
+        "Add the carrot and celery, sprinkle with flour and stir briefly.",
+        "Pour in the water, salt, and simmer for about 1 hour until the meat is tender.",
+        "Add the potato and cook for 15 more minutes.",
+        "Whisk the yolk with the sour cream, temper with a little hot soup, stir it back into the pot and take off the heat.",
+        "Season with pepper, parsley and, if you like, a little lemon juice."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-sopska-salata",
+    "source": "domace",
+    "title": {
+      "sr": "Šopska salata",
+      "en": "Shopska Salad"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Shopska_salad_Beograd_2018.jpg/960px-Shopska_salad_Beograd_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Benreis / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "salad",
+    "cuisine": "serbian",
+    "timeMin": 15,
+    "difficulty": 1,
+    "servings": 4,
+    "tags": [
+      "vegetarian",
+      "quick"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "tomato",
+        "amount": {
+          "sr": "4 komada",
+          "en": "4 pieces"
+        }
+      },
+      {
+        "ingredientId": "cucumber",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "bell-pepper",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1 glavica",
+          "en": "1 onion"
+        }
+      },
+      {
+        "ingredientId": "white-cheese",
+        "amount": {
+          "sr": "200 g",
+          "en": "200 g"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "3 kašike",
+          "en": "3 tbsp"
+        }
+      },
+      {
+        "ingredientId": "vinegar",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "nekoliko grančica",
+          "en": "a few sprigs"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Iseckajte paradajz, krastavac i paprike na kockice, a luk na tanka rebarca.",
+        "Stavite povrće u činiju, posolite i prelijte uljem i sirćetom.",
+        "Promešajte i odozgo obilno narendajte ili izmrvite sir.",
+        "Pospite seckanim peršunom i odmah služite."
+      ],
+      "en": [
+        "Dice the tomatoes, cucumbers and peppers, and thinly slice the onion.",
+        "Put the vegetables in a bowl, salt them and dress with oil and vinegar.",
+        "Toss and generously grate or crumble the cheese on top.",
+        "Sprinkle with chopped parsley and serve immediately."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-srpska-salata",
+    "source": "domace",
+    "title": {
+      "sr": "Srpska salata",
+      "en": "Serbian Salad"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Srpska_salata.jpg/960px-Srpska_salata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Biljana Milenković SD / CC0, Wikimedia Commons",
+    "category": "salad",
+    "cuisine": "serbian",
+    "timeMin": 10,
+    "difficulty": 1,
+    "servings": 4,
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "posno",
+      "quick"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "tomato",
+        "amount": {
+          "sr": "4 komada",
+          "en": "4 pieces"
+        }
+      },
+      {
+        "ingredientId": "cucumber",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "bell-pepper",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1 glavica",
+          "en": "1 onion"
+        }
+      },
+      {
+        "ingredientId": "chili-pepper",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "3 kašike",
+          "en": "3 tbsp"
+        }
+      },
+      {
+        "ingredientId": "vinegar",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Iseckajte paradajz, krastavac i paprike na kockice.",
+        "Luk isecite na tanka rebarca, a ljutu papriku na kolutove.",
+        "Sve pomešajte u činiji, posolite i prelijte uljem i sirćetom.",
+        "Ostavite 5 minuta da povrće pusti sok, pa služite."
+      ],
+      "en": [
+        "Dice the tomatoes, cucumber and peppers.",
+        "Thinly slice the onion and cut the chili into rings.",
+        "Mix everything in a bowl, salt and dress with oil and vinegar.",
+        "Let it stand for 5 minutes so the vegetables release their juices, then serve."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-urnebes",
+    "source": "domace",
+    "title": {
+      "sr": "Urnebes salata",
+      "en": "Urnebes (Spicy Cheese Spread)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Urnebes_salade.JPG/960px-Urnebes_salade.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Petar Milošević / CC BY-SA 3.0, Wikimedia Commons",
+    "category": "salad",
+    "cuisine": "serbian",
+    "timeMin": 15,
+    "difficulty": 1,
+    "servings": 4,
+    "tags": [
+      "vegetarian",
+      "quick",
+      "spicy"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "white-cheese",
+        "amount": {
+          "sr": "400 g",
+          "en": "400 g"
+        }
+      },
+      {
+        "ingredientId": "chili-pepper",
+        "amount": {
+          "sr": "2 komada (ljute pečene ili sušene)",
+          "en": "2 pieces (roasted or dried hot peppers)"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašičica (ljuta)",
+          "en": "1 tsp (hot)"
+        }
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": {
+          "sr": "2 čena",
+          "en": "2 cloves"
+        }
+      },
+      {
+        "ingredientId": "kajmak",
+        "amount": {
+          "sr": "2 kašike",
+          "en": "2 tbsp"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "2 kašike",
+          "en": "2 tbsp"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Izmrvite sir viljuškom u činiji.",
+        "Ljute papričice iseckajte što sitnije, a beli luk izgnječite.",
+        "Dodajte papričice, beli luk, ljutu alevu papriku, ulje i kajmak u sir.",
+        "Dobro izmešajte dok ne dobijete kremasti, ali grudvasti namaz, pa probajte i dosolite.",
+        "Služite uz roštilj ili topao hleb."
+      ],
+      "en": [
+        "Crumble the cheese with a fork in a bowl.",
+        "Chop the hot peppers as finely as possible and crush the garlic.",
+        "Add the peppers, garlic, hot paprika, oil and kajmak to the cheese.",
+        "Mix well until creamy but still a bit chunky, then taste and add salt.",
+        "Serve with grilled meat or warm bread."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-kajgana-sa-slaninom",
+    "source": "domace",
+    "title": {
+      "sr": "Kajgana sa slaninom",
+      "en": "Scrambled Eggs with Bacon"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Bacon_and_scrambled_eggs_at_Quality_Hotel_Grand_Bor%C3%A5s.jpg/960px-Bacon_and_scrambled_eggs_at_Quality_Hotel_Grand_Bor%C3%A5s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: JIP / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "breakfast",
+    "cuisine": "serbian",
+    "timeMin": 15,
+    "difficulty": 1,
+    "servings": 2,
+    "tags": [
+      "quick"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "4 komada",
+          "en": "4 pieces"
+        }
+      },
+      {
+        "ingredientId": "bacon",
+        "amount": {
+          "sr": "100 g",
+          "en": "100 g"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1/2 glavice",
+          "en": "1/2 onion"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "spring-onion",
+        "amount": {
+          "sr": "1 struk",
+          "en": "1 stalk"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "bread",
+        "amount": {
+          "sr": "po želji",
+          "en": "for serving"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Isecite slaninu na kockice i propržite je u tiganju dok ne postane hrskava.",
+        "Po želji dodajte sitno seckan luk i dinstajte ga 2 minuta.",
+        "Umutite jaja sa prstohvatom soli i biberom i sipajte ih u tiganj.",
+        "Mešajte na srednjoj vatri dok se jaja ne stegnu, ali da ostanu sočna.",
+        "Pospite seckanim mladim lukom i služite odmah uz hleb."
+      ],
+      "en": [
+        "Dice the bacon and fry it in a pan until crispy.",
+        "If you like, add finely chopped onion and cook it for 2 minutes.",
+        "Beat the eggs with a pinch of salt and pepper and pour them into the pan.",
+        "Stir over medium heat until the eggs set but stay moist.",
+        "Sprinkle with chopped spring onion and serve right away with bread."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-popara",
+    "source": "domace",
+    "title": {
+      "sr": "Popara",
+      "en": "Popara (Bread and Milk Breakfast)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/%D0%9F%D0%BE%D0%BF%D0%B0%D1%80%D0%B0_%28Popara%29.jpg/960px-%D0%9F%D0%BE%D0%BF%D0%B0%D1%80%D0%B0_%28Popara%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Чакаровска / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "breakfast",
+    "cuisine": "serbian",
+    "timeMin": 10,
+    "difficulty": 1,
+    "servings": 2,
+    "tags": [
+      "vegetarian",
+      "quick"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "bread",
+        "amount": {
+          "sr": "300 g bajatog hleba",
+          "en": "300 g stale bread"
+        }
+      },
+      {
+        "ingredientId": "milk",
+        "amount": {
+          "sr": "500 ml",
+          "en": "500 ml"
+        }
+      },
+      {
+        "ingredientId": "butter",
+        "amount": {
+          "sr": "30 g",
+          "en": "30 g"
+        }
+      },
+      {
+        "ingredientId": "white-cheese",
+        "amount": {
+          "sr": "100 g",
+          "en": "100 g"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "prstohvat",
+          "en": "a pinch"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Isecite bajat hleb na kockice.",
+        "U šerpi zagrejte mleko sa puterom i prstohvatom soli dok ne provri.",
+        "Dodajte hleb i mešajte na tihoj vatri 2 do 3 minuta dok ne upije mleko.",
+        "Sklonite sa vatre, odozgo izmrvite sir i služite toplo."
+      ],
+      "en": [
+        "Cut the stale bread into cubes.",
+        "Heat the milk with the butter and a pinch of salt in a pot until it boils.",
+        "Add the bread and stir over low heat for 2 to 3 minutes until it soaks up the milk.",
+        "Take off the heat, crumble the cheese on top and serve warm."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-mekike",
+    "source": "domace",
+    "title": {
+      "sr": "Mekike",
+      "en": "Mekike (Fried Dough)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/%D0%9C%D0%B5%D0%BA%D0%B8%D1%86%D0%B8.jpg/960px-%D0%9C%D0%B5%D0%BA%D0%B8%D1%86%D0%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Aleksandra Ristova / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "breakfast",
+    "cuisine": "serbian",
+    "timeMin": 90,
+    "difficulty": 2,
+    "servings": 6,
+    "tags": [
+      "vegetarian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "500 g",
+          "en": "500 g"
+        }
+      },
+      {
+        "ingredientId": "yeast",
+        "amount": {
+          "sr": "1 kesica suvog (7 g)",
+          "en": "1 sachet dry (7 g)"
+        }
+      },
+      {
+        "ingredientId": "milk",
+        "amount": {
+          "sr": "250 ml mlakog",
+          "en": "250 ml lukewarm"
+        }
+      },
+      {
+        "ingredientId": "yogurt",
+        "amount": {
+          "sr": "200 ml",
+          "en": "200 ml"
+        }
+      },
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "sugar",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "500 ml za prženje",
+          "en": "500 ml for frying"
+        }
+      },
+      {
+        "ingredientId": "white-cheese",
+        "amount": {
+          "sr": "po želji",
+          "en": "for serving"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "kajmak",
+        "amount": {
+          "sr": "po želji",
+          "en": "for serving"
+        },
+        "optional": true
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Razmutite kvasac i šećer u mlakom mleku i ostavite 10 minuta da nadođe.",
+        "Dodajte jogurt, jaje i so, pa postepeno umešajte brašno.",
+        "Mesite mekano, lepljivo testo oko 5 minuta.",
+        "Pokrijte i ostavite na toplom oko 1 sat da se udvostruči.",
+        "Nauljenim rukama otkidajte komade testa i razvlačite ih u tanke pogačice.",
+        "Pržite u vrelom ulju po 1 do 2 minuta sa svake strane dok ne porumene.",
+        "Ocedite na papirnom ubrusu i služite toplo sa sirom i kajmakom."
+      ],
+      "en": [
+        "Dissolve the yeast and sugar in the lukewarm milk and leave for 10 minutes to activate.",
+        "Add the yogurt, egg and salt, then gradually mix in the flour.",
+        "Knead a soft, sticky dough for about 5 minutes.",
+        "Cover and leave in a warm place for about 1 hour until doubled.",
+        "With oiled hands, tear off pieces of dough and stretch them into thin rounds.",
+        "Fry in hot oil for 1 to 2 minutes per side until golden.",
+        "Drain on paper towels and serve warm with cheese and kajmak."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-palacinke",
+    "source": "domace",
+    "title": {
+      "sr": "Palačinke",
+      "en": "Palačinke (Serbian Crêpes)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Palatschinke.jpg/960px-Palatschinke.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: User:Karl Gruber/Credits / Public domain, Wikimedia Commons",
+    "category": "dessert",
+    "cuisine": "serbian",
+    "timeMin": 30,
+    "difficulty": 1,
+    "servings": 4,
+    "tags": [
+      "vegetarian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "250 g",
+          "en": "250 g"
+        }
+      },
+      {
+        "ingredientId": "milk",
+        "amount": {
+          "sr": "500 ml",
+          "en": "500 ml"
+        }
+      },
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "100 ml kisele vode",
+          "en": "100 ml sparkling water"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "2 kašike + za tiganj",
+          "en": "2 tbsp + for the pan"
+        }
+      },
+      {
+        "ingredientId": "sugar",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "prstohvat",
+          "en": "a pinch"
+        }
+      },
+      {
+        "ingredientId": "jam",
+        "amount": {
+          "sr": "po želji",
+          "en": "for filling"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "walnut",
+        "amount": {
+          "sr": "100 g mlevenih",
+          "en": "100 g ground"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "chocolate",
+        "amount": {
+          "sr": "po želji (krem)",
+          "en": "for filling (spread)"
+        },
+        "optional": true
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Umutite jaja sa šećerom i solju, pa dodajte mleko.",
+        "Postepeno umešajte brašno žicom da ne bude grudvica.",
+        "Dodajte kiselu vodu i ulje i ostavite testo da odstoji 10 minuta.",
+        "Zagrejte tiganj, premažite ga sa malo ulja i sipajte tanak sloj testa, krećući tiganj da se razlije.",
+        "Pecite palačinku oko 1 minut sa svake strane dok ne dobije zlatne pege.",
+        "Filujte džemom, orasima ili čokoladnim kremom i urolajte."
+      ],
+      "en": [
+        "Beat the eggs with the sugar and salt, then add the milk.",
+        "Gradually whisk in the flour so there are no lumps.",
+        "Add the sparkling water and oil and let the batter rest for 10 minutes.",
+        "Heat a pan, grease it lightly and pour in a thin layer of batter, tilting the pan to spread it.",
+        "Cook each crêpe for about 1 minute per side until golden spots appear.",
+        "Fill with jam, walnuts or chocolate spread and roll up."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-krofne",
+    "source": "domace",
+    "title": {
+      "sr": "Krofne",
+      "en": "Krofne (Serbian Doughnuts)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Micine_krofne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "imageCredit": "Foto: Mira & Neša / Copyrighted free use, Wikimedia Commons",
+    "category": "dessert",
+    "cuisine": "serbian",
+    "timeMin": 150,
+    "difficulty": 3,
+    "servings": 10,
+    "tags": [
+      "vegetarian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "500 g",
+          "en": "500 g"
+        }
+      },
+      {
+        "ingredientId": "yeast",
+        "amount": {
+          "sr": "1 kesica suvog (7 g)",
+          "en": "1 sachet dry (7 g)"
+        }
+      },
+      {
+        "ingredientId": "milk",
+        "amount": {
+          "sr": "250 ml mlakog",
+          "en": "250 ml lukewarm"
+        }
+      },
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "3 žumanca",
+          "en": "3 yolks"
+        }
+      },
+      {
+        "ingredientId": "butter",
+        "amount": {
+          "sr": "50 g otopljenog",
+          "en": "50 g melted"
+        }
+      },
+      {
+        "ingredientId": "sugar",
+        "amount": {
+          "sr": "50 g",
+          "en": "50 g"
+        }
+      },
+      {
+        "ingredientId": "vanilla-sugar",
+        "amount": {
+          "sr": "1 kesica",
+          "en": "1 sachet"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "prstohvat",
+          "en": "a pinch"
+        }
+      },
+      {
+        "ingredientId": "lemon",
+        "amount": {
+          "sr": "rendana kora 1/2 limuna",
+          "en": "zest of 1/2 lemon"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "1 l za prženje",
+          "en": "1 l for frying"
+        }
+      },
+      {
+        "ingredientId": "jam",
+        "amount": {
+          "sr": "200 g",
+          "en": "200 g"
+        },
+        "optional": true
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Razmutite kvasac sa kašičicom šećera u pola mleka i ostavite 10 minuta.",
+        "Umutite žumanca sa ostatkom šećera i vanilin šećerom, pa dodajte otopljen puter, ostatak mleka i limunovu koru.",
+        "Pomešajte sa brašnom, solju i kvascem i mesite glatko, mekano testo oko 10 minuta.",
+        "Pokrijte i ostavite na toplom oko 1 sat da se udvostruči.",
+        "Razvijte testo na debljinu od 1,5 cm i vadite krugove čašom.",
+        "Ostavite krofne na pobrašnjenoj dasci još 20 minuta da nadođu.",
+        "Pržite u ulju zagrejanom na oko 170 °C, poklopljeno sa prve strane, pa otklopljeno sa druge, dok ne porumene.",
+        "Ocedite, napunite džemom pomoću kese ili šprica i pospite šećerom u prahu."
+      ],
+      "en": [
+        "Dissolve the yeast with a teaspoon of sugar in half of the milk and leave for 10 minutes.",
+        "Beat the yolks with the remaining sugar and vanilla sugar, then add the melted butter, the rest of the milk and the lemon zest.",
+        "Combine with the flour, salt and yeast and knead a smooth, soft dough for about 10 minutes.",
+        "Cover and leave in a warm place for about 1 hour until doubled.",
+        "Roll the dough out to 1.5 cm thick and cut out rounds with a glass.",
+        "Leave the doughnuts on a floured board for another 20 minutes to rise.",
+        "Fry in oil heated to about 170 °C, covered on the first side and uncovered on the second, until golden.",
+        "Drain, fill with jam using a piping bag or syringe and dust with powdered sugar."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-tufahije",
+    "source": "domace",
+    "title": {
+      "sr": "Tufahije",
+      "en": "Tufahije (Walnut-Stuffed Poached Apples)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Tufahiija_in_Mori%C4%87a_Han_2.JPG/960px-Tufahiija_in_Mori%C4%87a_Han_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Antidiskriminator / CC0, Wikimedia Commons",
+    "category": "dessert",
+    "cuisine": "serbian",
+    "timeMin": 75,
+    "difficulty": 2,
+    "servings": 6,
+    "tags": [
+      "vegetarian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "apple",
+        "amount": {
+          "sr": "6 komada (kiselijih)",
+          "en": "6 pieces (tart)"
+        }
+      },
+      {
+        "ingredientId": "sugar",
+        "amount": {
+          "sr": "400 g + 50 g za fil",
+          "en": "400 g + 50 g for the filling"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "1 l",
+          "en": "1 l"
+        }
+      },
+      {
+        "ingredientId": "walnut",
+        "amount": {
+          "sr": "150 g mlevenih",
+          "en": "150 g ground"
+        }
+      },
+      {
+        "ingredientId": "lemon",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "vanilla-sugar",
+        "amount": {
+          "sr": "1 kesica",
+          "en": "1 sachet"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "heavy-cream",
+        "amount": {
+          "sr": "200 ml (šlag)",
+          "en": "200 ml (whipped)"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Oljuštite jabuke i izdubite im semene kućice odozdo, ali ne skroz.",
+        "U širokoj šerpi prokuvajte vodu sa 400 g šećera i sokom od limuna.",
+        "Ubacite jabuke u sirup i kuvajte ih 10 do 15 minuta, okrećući ih, dok ne omekšaju, a da se ne raspadnu.",
+        "Izvadite jabuke, a sirup kuvajte još 15 minuta da se zgusne.",
+        "Pomešajte orahe sa 50 g šećera, vanilin šećerom i 3 kašike sirupa i tim filom napunite jabuke.",
+        "Prelijte jabuke ohlađenim sirupom i ostavite u frižideru najmanje 1 sat.",
+        "Pre služenja na svaku stavite šlag."
+      ],
+      "en": [
+        "Peel the apples and hollow out the cores from the bottom, without going all the way through.",
+        "In a wide pot, bring the water to a boil with 400 g of sugar and the lemon juice.",
+        "Add the apples to the syrup and cook for 10 to 15 minutes, turning, until soft but still whole.",
+        "Remove the apples and simmer the syrup for 15 more minutes to thicken.",
+        "Mix the walnuts with 50 g of sugar, the vanilla sugar and 3 tbsp of syrup and stuff the apples with it.",
+        "Pour the cooled syrup over the apples and chill for at least 1 hour.",
+        "Top each one with whipped cream before serving."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-griz-sa-mlekom",
+    "source": "domace",
+    "title": {
+      "sr": "Griz sa mlekom",
+      "en": "Semolina Pudding with Milk"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Krupicov%C3%A1_ka%C5%A1e.jpeg/960px-Krupicov%C3%A1_ka%C5%A1e.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Dezidor / CC BY 3.0, Wikimedia Commons",
+    "category": "breakfast",
+    "cuisine": "serbian",
+    "timeMin": 10,
+    "difficulty": 1,
+    "servings": 2,
+    "tags": [
+      "vegetarian",
+      "quick"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "milk",
+        "amount": {
+          "sr": "500 ml",
+          "en": "500 ml"
+        }
+      },
+      {
+        "ingredientId": "semolina",
+        "amount": {
+          "sr": "60 g",
+          "en": "60 g"
+        }
+      },
+      {
+        "ingredientId": "sugar",
+        "amount": {
+          "sr": "2 kašike",
+          "en": "2 tbsp"
+        }
+      },
+      {
+        "ingredientId": "butter",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "vanilla-sugar",
+        "amount": {
+          "sr": "1 kesica",
+          "en": "1 sachet"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "cocoa",
+        "amount": {
+          "sr": "1 kašičica za posipanje",
+          "en": "1 tsp for dusting"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "cinnamon",
+        "amount": {
+          "sr": "prstohvat",
+          "en": "a pinch"
+        },
+        "optional": true
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Zagrejte mleko sa šećerom i vanilin šećerom dok ne provri.",
+        "Uz stalno mešanje žicom, u tankom mlazu sipajte griz.",
+        "Kuvajte na tihoj vatri 3 do 4 minuta, mešajući, dok se ne zgusne.",
+        "Umešajte puter, sipajte u tanjire i pospite kakaom ili cimetom."
+      ],
+      "en": [
+        "Heat the milk with the sugar and vanilla sugar until it boils.",
+        "Whisking constantly, pour in the semolina in a thin stream.",
+        "Cook on low heat for 3 to 4 minutes, stirring, until thickened.",
+        "Stir in the butter, pour into bowls and dust with cocoa or cinnamon."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-pita-sa-jabukama",
+    "source": "domace",
+    "title": {
+      "sr": "Posna pita sa jabukama",
+      "en": "Apple Pie with Phyllo (Vegan)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Pita_sa_jabukama_i_tankim_korama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "imageCredit": "Foto: Mira & Neša / Copyrighted free use, Wikimedia Commons",
+    "category": "dessert",
+    "cuisine": "serbian",
+    "timeMin": 70,
+    "difficulty": 2,
+    "servings": 8,
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "posno"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "phyllo-dough",
+        "amount": {
+          "sr": "500 g",
+          "en": "500 g"
+        }
+      },
+      {
+        "ingredientId": "apple",
+        "amount": {
+          "sr": "1,5 kg",
+          "en": "1.5 kg"
+        }
+      },
+      {
+        "ingredientId": "sugar",
+        "amount": {
+          "sr": "150 g",
+          "en": "150 g"
+        }
+      },
+      {
+        "ingredientId": "cinnamon",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "semolina",
+        "amount": {
+          "sr": "3 kašike",
+          "en": "3 tbsp"
+        }
+      },
+      {
+        "ingredientId": "walnut",
+        "amount": {
+          "sr": "100 g mlevenih",
+          "en": "100 g ground"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "vanilla-sugar",
+        "amount": {
+          "sr": "1 kesica",
+          "en": "1 sachet"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "100 ml",
+          "en": "100 ml"
+        }
+      },
+      {
+        "ingredientId": "lemon",
+        "amount": {
+          "sr": "1/2 komada",
+          "en": "1/2 piece"
+        },
+        "optional": true
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Uključite rernu na 200 °C i nauljite pleh.",
+        "Oljuštite jabuke, izrendajte ih krupno, lagano ih iscedite i pomešajte sa šećerom, cimetom, vanilin šećerom i limunovim sokom.",
+        "Na dno pleha stavite dve kore poprskane uljem.",
+        "Na svaku sledeću koru pospite malo griza i oraha, rasporedite fil od jabuka i urolajte koru.",
+        "Ređajte rolnice u pleh jednu do druge i premažite ih uljem.",
+        "Pecite oko 40 minuta dok pita ne porumeni.",
+        "Ohlađenu pitu isecite i pospite šećerom u prahu."
+      ],
+      "en": [
+        "Preheat the oven to 200 °C and oil a baking tin.",
+        "Peel and coarsely grate the apples, squeeze them lightly and mix with the sugar, cinnamon, vanilla sugar and lemon juice.",
+        "Lay two oiled phyllo sheets on the bottom of the tin.",
+        "Sprinkle each remaining sheet with a little semolina and walnuts, spread the apple filling and roll it up.",
+        "Arrange the rolls side by side in the tin and brush them with oil.",
+        "Bake for about 40 minutes until golden.",
+        "Once cooled, cut the pie and dust it with powdered sugar."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-pohovane-tikvice",
+    "source": "domace",
+    "title": {
+      "sr": "Pohovane tikvice",
+      "en": "Breaded Fried Zucchini"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Fried_Zucchini_dish.jpg/960px-Fried_Zucchini_dish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: Chris Olszewski / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "side",
+    "cuisine": "serbian",
+    "timeMin": 30,
+    "difficulty": 1,
+    "servings": 4,
+    "tags": [
+      "vegetarian"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "zucchini",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "100 g",
+          "en": "100 g"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "300 ml za prženje",
+          "en": "300 ml for frying"
+        }
+      },
+      {
+        "ingredientId": "yogurt",
+        "amount": {
+          "sr": "200 ml",
+          "en": "200 ml"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": {
+          "sr": "1 čen",
+          "en": "1 clove"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Isecite tikvice na kolutove debljine oko 0,5 cm, posolite ih i ostavite 10 minuta, pa ih obrišite ubrusom.",
+        "Uvaljajte kolutove u brašno, pa u umućena posoljena jaja.",
+        "Pržite u zagrejanom ulju po 2 minuta sa svake strane dok ne porumene.",
+        "Ocedite na papirnom ubrusu.",
+        "Služite sa jogurtom u koji ste umešali izgnječen beli luk."
+      ],
+      "en": [
+        "Slice the zucchini into rounds about 0.5 cm thick, salt them and leave for 10 minutes, then pat dry.",
+        "Coat the slices in flour, then in beaten salted eggs.",
+        "Fry in hot oil for 2 minutes per side until golden.",
+        "Drain on paper towels.",
+        "Serve with yogurt mixed with crushed garlic."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-boranija",
+    "source": "domace",
+    "title": {
+      "sr": "Posna boranija",
+      "en": "Green Bean Stew (Vegan)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Green_bean_dish_from_Turkey.jpg/960px-Green_bean_dish_from_Turkey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: E4024 / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 50,
+    "difficulty": 1,
+    "servings": 4,
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "posno"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "green-beans",
+        "amount": {
+          "sr": "600 g",
+          "en": "600 g"
+        }
+      },
+      {
+        "ingredientId": "potato",
+        "amount": {
+          "sr": "2 komada",
+          "en": "2 pieces"
+        }
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1 glavica",
+          "en": "1 onion"
+        }
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": {
+          "sr": "2 čena",
+          "en": "2 cloves"
+        }
+      },
+      {
+        "ingredientId": "tomato-paste",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "3 kašike",
+          "en": "3 tbsp"
+        }
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "pola veze",
+          "en": "half a bunch"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "oko 700 ml",
+          "en": "about 700 ml"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Očistite boraniju i isecite je na komade od 3 do 4 cm.",
+        "Na ulju dinstajte seckan luk i šargarepu 5 minuta.",
+        "Dodajte beli luk, brašno i alevu papriku i kratko promešajte.",
+        "Ubacite boraniju i krompir isečen na kocke, dodajte paradajz pire i vodu.",
+        "Posolite, pobiberite i kuvajte poklopljeno oko 30 minuta dok povrće ne omekša.",
+        "Pospite seckanim peršunom i služite."
+      ],
+      "en": [
+        "Trim the green beans and cut them into 3 to 4 cm pieces.",
+        "Sauté the chopped onion and carrot in the oil for 5 minutes.",
+        "Add the garlic, flour and paprika and stir briefly.",
+        "Add the beans, the cubed potatoes, the tomato paste and the water.",
+        "Season with salt and pepper and simmer covered for about 30 minutes until tender.",
+        "Sprinkle with chopped parsley and serve."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-grasak-sa-piletinom",
+    "source": "domace",
+    "title": {
+      "sr": "Grašak sa piletinom",
+      "en": "Pea Stew with Chicken"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Etli_bezelye.jpg/960px-Etli_bezelye.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: E4024 / CC BY-SA 4.0, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 50,
+    "difficulty": 1,
+    "servings": 4,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "amount": {
+          "sr": "500 g (belo meso)",
+          "en": "500 g (breast)"
+        }
+      },
+      {
+        "ingredientId": "peas",
+        "amount": {
+          "sr": "500 g",
+          "en": "500 g"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1 glavica",
+          "en": "1 onion"
+        }
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "tomato-paste",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "flour",
+        "amount": {
+          "sr": "1 kašika",
+          "en": "1 tbsp"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "3 kašike",
+          "en": "3 tbsp"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1/2 kašičice",
+          "en": "1/2 tsp"
+        }
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "pola veze",
+          "en": "half a bunch"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "oko 600 ml",
+          "en": "about 600 ml"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Isecite piletinu na kocke, posolite je i propržite na ulju dok ne porumeni, pa je izvadite.",
+        "Na istom ulju dinstajte seckan luk i šargarepu oko 5 minuta.",
+        "Dodajte brašno i alevu papriku, promešajte i nalijte vodu.",
+        "Vratite piletinu, dodajte grašak i paradajz pire i kuvajte oko 25 minuta.",
+        "Začinite solju i biberom, pospite peršunom i služite."
+      ],
+      "en": [
+        "Cut the chicken into cubes, salt it and brown it in the oil, then take it out.",
+        "In the same oil, sauté the chopped onion and carrot for about 5 minutes.",
+        "Add the flour and paprika, stir and pour in the water.",
+        "Return the chicken, add the peas and tomato paste and simmer for about 25 minutes.",
+        "Season with salt and pepper, sprinkle with parsley and serve."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-riblja-corba",
+    "source": "domace",
+    "title": {
+      "sr": "Riblja čorba",
+      "en": "Fish Soup (Riblja Čorba)"
+    },
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Hal%C3%A1szl%C3%A9.jpg/960px-Hal%C3%A1szl%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Foto: User:Themightyquill / CC BY-SA 2.5, Wikimedia Commons",
+    "category": "soup",
+    "cuisine": "serbian",
+    "timeMin": 90,
+    "difficulty": 2,
+    "servings": 6,
+    "tags": [
+      "spicy"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "fish",
+        "amount": {
+          "sr": "1,5 kg (šaran, som, smuđ)",
+          "en": "1.5 kg (carp, catfish, pike-perch)"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1 kg",
+          "en": "1 kg"
+        }
+      },
+      {
+        "ingredientId": "tomato-paste",
+        "amount": {
+          "sr": "2 kašike",
+          "en": "2 tbsp"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "2 kašike (slatka i ljuta)",
+          "en": "2 tbsp (sweet and hot)"
+        }
+      },
+      {
+        "ingredientId": "chili-pepper",
+        "amount": {
+          "sr": "1 do 2 komada",
+          "en": "1 to 2 pieces"
+        }
+      },
+      {
+        "ingredientId": "bay-leaf",
+        "amount": {
+          "sr": "2 lista",
+          "en": "2 leaves"
+        }
+      },
+      {
+        "ingredientId": "water",
+        "amount": {
+          "sr": "3 l",
+          "en": "3 l"
+        }
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Očistite ribu, isecite je na veće komade i posolite.",
+        "U kotliću ili širokoj šerpi kuvajte sitno seckan luk u vodi oko 40 minuta, pa ga propasirajte.",
+        "Vratite čorbu na vatru, dodajte alevu papriku, paradajz pire, ljute papričice i lovor.",
+        "Ubacite ribu, krupnije komade prve, i kuvajte na jakoj vatri oko 20 minuta bez mešanja, samo protresajući posudu.",
+        "Probajte, dosolite i služite vruće uz hleb."
+      ],
+      "en": [
+        "Clean the fish, cut it into large pieces and salt it.",
+        "In a cauldron or wide pot, boil the finely chopped onion in the water for about 40 minutes, then purée it.",
+        "Return the broth to the heat and add the paprika, tomato paste, chili peppers and bay leaves.",
+        "Add the fish, larger pieces first, and boil hard for about 20 minutes without stirring, just shaking the pot.",
+        "Taste, adjust the salt and serve hot with bread."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-punjene-tikvice",
+    "source": "domace",
+    "title": {
+      "sr": "Punjene tikvice",
+      "en": "Stuffed Zucchini"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Punjene_tikvice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "imageCredit": "Foto: Mira & Neša / Copyrighted free use, Wikimedia Commons",
+    "category": "main",
+    "cuisine": "serbian",
+    "timeMin": 90,
+    "difficulty": 2,
+    "servings": 4,
+    "tags": [],
+    "ingredients": [
+      {
+        "ingredientId": "zucchini",
+        "amount": {
+          "sr": "4 komada",
+          "en": "4 pieces"
+        }
+      },
+      {
+        "ingredientId": "minced-meat",
+        "amount": {
+          "sr": "400 g",
+          "en": "400 g"
+        }
+      },
+      {
+        "ingredientId": "rice",
+        "amount": {
+          "sr": "80 g",
+          "en": "80 g"
+        }
+      },
+      {
+        "ingredientId": "onion",
+        "amount": {
+          "sr": "1 glavica",
+          "en": "1 onion"
+        }
+      },
+      {
+        "ingredientId": "egg",
+        "amount": {
+          "sr": "1 komad",
+          "en": "1 piece"
+        }
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": {
+          "sr": "500 ml paradajz soka",
+          "en": "500 ml tomato passata"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "2 kašike",
+          "en": "2 tbsp"
+        }
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": {
+          "sr": "pola veze",
+          "en": "half a bunch"
+        }
+      },
+      {
+        "ingredientId": "sour-cream",
+        "amount": {
+          "sr": "po želji",
+          "en": "for serving"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Isecite tikvice na pola po dužini ili na valjke i kašičicom izdubite sredinu.",
+        "Sitno iseckajte izdubljeni deo i luk, pa ih propržite na ulju.",
+        "Pomešajte meso, pirinač, prženi luk, jaje, alevu papriku, peršun, so i biber.",
+        "Napunite tikvice filom i poređajte ih u vatrostalnu posudu.",
+        "Prelijte paradajz sokom razblaženim sa malo vode.",
+        "Pecite pokriveno folijom na 200 °C oko 50 minuta, pa otkriveno još 15 minuta.",
+        "Služite sa kiselom pavlakom."
+      ],
+      "en": [
+        "Halve the zucchini lengthwise or cut into cylinders and scoop out the centres with a spoon.",
+        "Finely chop the scooped flesh and the onion and fry them in the oil.",
+        "Mix the meat, rice, fried onion, egg, paprika, parsley, salt and pepper.",
+        "Fill the zucchini and arrange them in an ovenproof dish.",
+        "Pour over the passata diluted with a little water.",
+        "Bake covered with foil at 200 °C for about 50 minutes, then uncovered for 15 more minutes.",
+        "Serve with sour cream."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  },
+  {
+    "id": "domace-pecen-krompir",
+    "source": "domace",
+    "title": {
+      "sr": "Pečeni krompir",
+      "en": "Roasted Potatoes"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Roasted_potatoes_in_bowl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "imageCredit": "Foto: Punker1999 / CC0, Wikimedia Commons",
+    "category": "side",
+    "cuisine": "serbian",
+    "timeMin": 50,
+    "difficulty": 1,
+    "servings": 4,
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "posno"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "potato",
+        "amount": {
+          "sr": "1 kg",
+          "en": "1 kg"
+        }
+      },
+      {
+        "ingredientId": "vegetable-oil",
+        "amount": {
+          "sr": "4 kašike",
+          "en": "4 tbsp"
+        }
+      },
+      {
+        "ingredientId": "paprika-powder",
+        "amount": {
+          "sr": "1 kašičica",
+          "en": "1 tsp"
+        }
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": {
+          "sr": "3 čena",
+          "en": "3 cloves"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "rosemary",
+        "amount": {
+          "sr": "1 grančica",
+          "en": "1 sprig"
+        },
+        "optional": true
+      },
+      {
+        "ingredientId": "salt",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      },
+      {
+        "ingredientId": "black-pepper",
+        "amount": {
+          "sr": "po ukusu",
+          "en": "to taste"
+        }
+      }
+    ],
+    "steps": {
+      "sr": [
+        "Uključite rernu na 220 °C.",
+        "Oljuštite krompir ili ga dobro operite i isecite na kriške.",
+        "Pomešajte krompir sa uljem, alevom paprikom, solju, biberom, belim lukom i ruzmarinom.",
+        "Rasporedite ga u jednom sloju u pleh.",
+        "Pecite oko 40 minuta, jednom ga okrenuvši, dok ne postane hrskav i zlatan."
+      ],
+      "en": [
+        "Preheat the oven to 220 °C.",
+        "Peel or scrub the potatoes and cut them into wedges.",
+        "Toss the potatoes with the oil, paprika, salt, pepper, garlic and rosemary.",
+        "Spread them in a single layer on a baking tray.",
+        "Roast for about 40 minutes, turning once, until crispy and golden."
+      ]
+    },
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z"
+  }
+]

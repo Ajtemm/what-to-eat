@@ -1,0 +1,4649 @@
+[
+  {
+    "id": "onion",
+    "name": {
+      "sr": "crni luk",
+      "en": "onion"
+    },
+    "synonyms": {
+      "sr": [
+        "luk",
+        "glavica luka",
+        "crveni luk",
+        "arpadžik",
+        "ljutika"
+      ],
+      "en": [
+        "onions",
+        "red onion",
+        "red onions",
+        "yellow onion",
+        "white onion",
+        "shallot",
+        "shallots"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "spring-onion",
+    "name": {
+      "sr": "mladi luk",
+      "en": "spring onion"
+    },
+    "synonyms": {
+      "sr": [
+        "zeleni luk",
+        "mladi crni luk"
+      ],
+      "en": [
+        "spring onions",
+        "scallion",
+        "scallions",
+        "green onion",
+        "green onions"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "leek",
+    "name": {
+      "sr": "praziluk",
+      "en": "leek"
+    },
+    "synonyms": {
+      "sr": [
+        "poriluk",
+        "praziluka"
+      ],
+      "en": [
+        "leeks"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "garlic",
+    "name": {
+      "sr": "beli luk",
+      "en": "garlic"
+    },
+    "synonyms": {
+      "sr": [
+        "češnjak",
+        "bijeli luk",
+        "čen belog luka",
+        "čenovi belog luka",
+        "češanj"
+      ],
+      "en": [
+        "garlic clove",
+        "garlic cloves",
+        "cloves of garlic",
+        "minced garlic"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "wild-garlic",
+    "name": {
+      "sr": "sremuš",
+      "en": "wild garlic"
+    },
+    "synonyms": {
+      "sr": [
+        "medveđi luk"
+      ],
+      "en": [
+        "ramsons",
+        "wild garlic leaves"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "chives",
+    "name": {
+      "sr": "vlašac",
+      "en": "chives"
+    },
+    "synonyms": {
+      "sr": [
+        "vlasac"
+      ],
+      "en": [
+        "chive"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "potato",
+    "name": {
+      "sr": "krompir",
+      "en": "potato"
+    },
+    "synonyms": {
+      "sr": [
+        "krumpir",
+        "krompiri",
+        "mladi krompir",
+        "krompira"
+      ],
+      "en": [
+        "potatoes",
+        "new potatoes",
+        "baby potatoes"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "sweet-potato",
+    "name": {
+      "sr": "batat",
+      "en": "sweet potato"
+    },
+    "synonyms": {
+      "sr": [
+        "slatki krompir"
+      ],
+      "en": [
+        "sweet potatoes",
+        "yam",
+        "yams"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "carrot",
+    "name": {
+      "sr": "šargarepa",
+      "en": "carrot"
+    },
+    "synonyms": {
+      "sr": [
+        "mrkva",
+        "šargarepe"
+      ],
+      "en": [
+        "carrots"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "parsley-root",
+    "name": {
+      "sr": "koren peršuna",
+      "en": "parsley root"
+    },
+    "synonyms": {
+      "sr": [
+        "peršun koren",
+        "korenje"
+      ],
+      "en": [
+        "root parsley"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "parsnip",
+    "name": {
+      "sr": "paškanat",
+      "en": "parsnip"
+    },
+    "synonyms": {
+      "sr": [
+        "pastrnak"
+      ],
+      "en": [
+        "parsnips"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "celery",
+    "name": {
+      "sr": "celer",
+      "en": "celery"
+    },
+    "synonyms": {
+      "sr": [
+        "celer koren",
+        "celer list",
+        "celer stablo"
+      ],
+      "en": [
+        "celeriac",
+        "celery root",
+        "celery stalks",
+        "celery sticks"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "beetroot",
+    "name": {
+      "sr": "cvekla",
+      "en": "beetroot"
+    },
+    "synonyms": {
+      "sr": [
+        "cikla",
+        "repa cvekla"
+      ],
+      "en": [
+        "beet",
+        "beets",
+        "beetroots"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "radish",
+    "name": {
+      "sr": "rotkvica",
+      "en": "radish"
+    },
+    "synonyms": {
+      "sr": [
+        "rotkvice",
+        "rotkva"
+      ],
+      "en": [
+        "radishes",
+        "daikon"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "turnip",
+    "name": {
+      "sr": "repa",
+      "en": "turnip"
+    },
+    "synonyms": {
+      "sr": [
+        "bela repa",
+        "keleraba"
+      ],
+      "en": [
+        "turnips",
+        "swede",
+        "rutabaga",
+        "kohlrabi"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "tomato",
+    "name": {
+      "sr": "paradajz",
+      "en": "tomato"
+    },
+    "synonyms": {
+      "sr": [
+        "rajčica",
+        "paradajza",
+        "čeri paradajz"
+      ],
+      "en": [
+        "tomatoes",
+        "cherry tomatoes",
+        "plum tomatoes",
+        "vine tomatoes"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "canned-tomatoes",
+    "name": {
+      "sr": "pelat",
+      "en": "canned tomatoes"
+    },
+    "synonyms": {
+      "sr": [
+        "pasirani paradajz",
+        "paradajz iz konzerve",
+        "seckani paradajz",
+        "sok od paradajza"
+      ],
+      "en": [
+        "chopped tomatoes",
+        "diced tomatoes",
+        "tinned tomatoes",
+        "passata",
+        "crushed tomatoes",
+        "tomato sauce"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "bell-pepper",
+    "name": {
+      "sr": "paprika",
+      "en": "bell pepper"
+    },
+    "synonyms": {
+      "sr": [
+        "babura",
+        "babure",
+        "paprike",
+        "crvena paprika",
+        "roga",
+        "šilja",
+        "pečena paprika"
+      ],
+      "en": [
+        "bell peppers",
+        "peppers",
+        "red pepper",
+        "green pepper",
+        "yellow pepper",
+        "capsicum",
+        "sweet pepper",
+        "roasted pepper"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "chili-pepper",
+    "name": {
+      "sr": "ljuta paprika",
+      "en": "chili pepper"
+    },
+    "synonyms": {
+      "sr": [
+        "feferone",
+        "feferona",
+        "ljute papričice",
+        "čili papričica"
+      ],
+      "en": [
+        "chili",
+        "chilli",
+        "chillies",
+        "chilies",
+        "hot pepper",
+        "jalapeno",
+        "green chilli",
+        "red chilli"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "cabbage",
+    "name": {
+      "sr": "kupus",
+      "en": "cabbage"
+    },
+    "synonyms": {
+      "sr": [
+        "glavica kupusa",
+        "beli kupus",
+        "zelje"
+      ],
+      "en": [
+        "white cabbage",
+        "green cabbage",
+        "cabbage leaves"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "savoy-cabbage",
+    "name": {
+      "sr": "kelj",
+      "en": "savoy cabbage"
+    },
+    "synonyms": {
+      "sr": [
+        "kelj pupčar"
+      ],
+      "en": [
+        "savoy"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "red-cabbage",
+    "name": {
+      "sr": "crveni kupus",
+      "en": "red cabbage"
+    },
+    "synonyms": {
+      "sr": [
+        "ljubičasti kupus"
+      ],
+      "en": [
+        "purple cabbage"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "chinese-cabbage",
+    "name": {
+      "sr": "kineski kupus",
+      "en": "chinese cabbage"
+    },
+    "synonyms": {
+      "sr": [
+        "pak čoj",
+        "bok čoj"
+      ],
+      "en": [
+        "napa cabbage",
+        "bok choy",
+        "pak choi",
+        "chinese leaf"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "sauerkraut",
+    "name": {
+      "sr": "kiseli kupus",
+      "en": "sauerkraut"
+    },
+    "synonyms": {
+      "sr": [
+        "kiseli kupus glavica",
+        "listovi kiselog kupusa",
+        "rasol"
+      ],
+      "en": [
+        "sour cabbage",
+        "pickled cabbage"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "eggplant",
+    "name": {
+      "sr": "plavi patlidžan",
+      "en": "eggplant"
+    },
+    "synonyms": {
+      "sr": [
+        "patlidžan",
+        "plavi patlidžani"
+      ],
+      "en": [
+        "aubergine",
+        "aubergines",
+        "eggplants"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "zucchini",
+    "name": {
+      "sr": "tikvica",
+      "en": "zucchini"
+    },
+    "synonyms": {
+      "sr": [
+        "tikvice",
+        "bučica"
+      ],
+      "en": [
+        "courgette",
+        "courgettes",
+        "zucchinis"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "pumpkin",
+    "name": {
+      "sr": "bundeva",
+      "en": "pumpkin"
+    },
+    "synonyms": {
+      "sr": [
+        "tikva",
+        "buča",
+        "misirača"
+      ],
+      "en": [
+        "squash",
+        "butternut squash",
+        "pumpkin puree"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "cucumber",
+    "name": {
+      "sr": "krastavac",
+      "en": "cucumber"
+    },
+    "synonyms": {
+      "sr": [
+        "krastavci",
+        "krastavca"
+      ],
+      "en": [
+        "cucumbers"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "pickles",
+    "name": {
+      "sr": "kiseli krastavci",
+      "en": "pickles"
+    },
+    "synonyms": {
+      "sr": [
+        "kornišoni",
+        "kiseli krastavac",
+        "turšija"
+      ],
+      "en": [
+        "pickle",
+        "gherkins",
+        "gherkin",
+        "dill pickles"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "lettuce",
+    "name": {
+      "sr": "zelena salata",
+      "en": "lettuce"
+    },
+    "synonyms": {
+      "sr": [
+        "salata",
+        "matovilac",
+        "kristal salata"
+      ],
+      "en": [
+        "iceberg lettuce",
+        "salad leaves",
+        "romaine"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "arugula",
+    "name": {
+      "sr": "rukola",
+      "en": "arugula"
+    },
+    "synonyms": {
+      "sr": [
+        "rikola"
+      ],
+      "en": [
+        "rocket"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "spinach",
+    "name": {
+      "sr": "spanać",
+      "en": "spinach"
+    },
+    "synonyms": {
+      "sr": [
+        "špinat",
+        "blitva"
+      ],
+      "en": [
+        "chard",
+        "swiss chard",
+        "kale"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "nettle",
+    "name": {
+      "sr": "kopriva",
+      "en": "nettle"
+    },
+    "synonyms": {
+      "sr": [
+        "koprive"
+      ],
+      "en": [
+        "nettles",
+        "stinging nettle"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "sorrel",
+    "name": {
+      "sr": "kiselica",
+      "en": "sorrel"
+    },
+    "synonyms": {
+      "sr": [
+        "štavelj"
+      ],
+      "en": [
+        "dried sorrel"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "mushroom",
+    "name": {
+      "sr": "pečurke",
+      "en": "mushroom"
+    },
+    "synonyms": {
+      "sr": [
+        "gljive",
+        "šampinjoni",
+        "pečurka",
+        "vrganji"
+      ],
+      "en": [
+        "mushrooms",
+        "button mushrooms",
+        "champignons"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "peas",
+    "name": {
+      "sr": "grašak",
+      "en": "peas"
+    },
+    "synonyms": {
+      "sr": [
+        "zeleni grašak"
+      ],
+      "en": [
+        "pea",
+        "green peas",
+        "garden peas",
+        "frozen peas",
+        "petit pois"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "green-beans",
+    "name": {
+      "sr": "boranija",
+      "en": "green beans"
+    },
+    "synonyms": {
+      "sr": [
+        "mahune",
+        "žuta boranija"
+      ],
+      "en": [
+        "string beans",
+        "french beans",
+        "runner beans"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "corn",
+    "name": {
+      "sr": "kukuruz",
+      "en": "corn"
+    },
+    "synonyms": {
+      "sr": [
+        "kukuruz šećerac",
+        "kukuruz u zrnu",
+        "klip kukuruza"
+      ],
+      "en": [
+        "sweetcorn",
+        "sweet corn",
+        "corn kernels",
+        "corn on the cob"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "broccoli",
+    "name": {
+      "sr": "brokoli",
+      "en": "broccoli"
+    },
+    "synonyms": {
+      "sr": [
+        "brokola"
+      ],
+      "en": []
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "cauliflower",
+    "name": {
+      "sr": "karfiol",
+      "en": "cauliflower"
+    },
+    "synonyms": {
+      "sr": [
+        "cvetača"
+      ],
+      "en": []
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "brussels-sprouts",
+    "name": {
+      "sr": "prokelj",
+      "en": "brussels sprouts"
+    },
+    "synonyms": {
+      "sr": [
+        "prokulice"
+      ],
+      "en": [
+        "brussel sprouts"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "asparagus",
+    "name": {
+      "sr": "špargla",
+      "en": "asparagus"
+    },
+    "synonyms": {
+      "sr": [
+        "šparoge",
+        "šparglje"
+      ],
+      "en": [
+        "white asparagus"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "fennel",
+    "name": {
+      "sr": "komorač",
+      "en": "fennel"
+    },
+    "synonyms": {
+      "sr": [
+        "morač"
+      ],
+      "en": [
+        "fennel bulb"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "okra",
+    "name": {
+      "sr": "bamija",
+      "en": "okra"
+    },
+    "synonyms": {
+      "sr": [
+        "bamije"
+      ],
+      "en": [
+        "ladies fingers"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "avocado",
+    "name": {
+      "sr": "avokado",
+      "en": "avocado"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": [
+        "avocados"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "olives",
+    "name": {
+      "sr": "masline",
+      "en": "olives"
+    },
+    "synonyms": {
+      "sr": [
+        "maslina",
+        "crne masline",
+        "zelene masline"
+      ],
+      "en": [
+        "olive",
+        "black olives",
+        "green olives"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "capers",
+    "name": {
+      "sr": "kapar",
+      "en": "capers"
+    },
+    "synonyms": {
+      "sr": [
+        "kapari"
+      ],
+      "en": [
+        "caper"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "bean-sprouts",
+    "name": {
+      "sr": "klice",
+      "en": "bean sprouts"
+    },
+    "synonyms": {
+      "sr": [
+        "sojine klice"
+      ],
+      "en": [
+        "sprouts",
+        "mung bean sprouts"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "bamboo-shoots",
+    "name": {
+      "sr": "izdanci bambusa",
+      "en": "bamboo shoots"
+    },
+    "synonyms": {
+      "sr": [
+        "bambus"
+      ],
+      "en": [
+        "bamboo shoot",
+        "water chestnut",
+        "water chestnuts"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "horseradish",
+    "name": {
+      "sr": "ren",
+      "en": "horseradish"
+    },
+    "synonyms": {
+      "sr": [
+        "hren"
+      ],
+      "en": []
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "grape-leaves",
+    "name": {
+      "sr": "vinov list",
+      "en": "grape leaves"
+    },
+    "synonyms": {
+      "sr": [
+        "listovi vinove loze"
+      ],
+      "en": [
+        "vine leaves"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "mixed-vegetables",
+    "name": {
+      "sr": "mešano povrće",
+      "en": "mixed vegetables"
+    },
+    "synonyms": {
+      "sr": [
+        "smrznuto povrće",
+        "povrće"
+      ],
+      "en": [
+        "vegetables",
+        "frozen vegetables"
+      ]
+    },
+    "category": "vegetables",
+    "isStaple": false
+  },
+  {
+    "id": "ginger",
+    "name": {
+      "sr": "đumbir",
+      "en": "ginger"
+    },
+    "synonyms": {
+      "sr": [
+        "svež đumbir",
+        "mleveni đumbir"
+      ],
+      "en": [
+        "fresh ginger",
+        "ground ginger",
+        "ginger root"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "apple",
+    "name": {
+      "sr": "jabuka",
+      "en": "apple"
+    },
+    "synonyms": {
+      "sr": [
+        "jabuke"
+      ],
+      "en": [
+        "apples",
+        "cooking apples"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "pear",
+    "name": {
+      "sr": "kruška",
+      "en": "pear"
+    },
+    "synonyms": {
+      "sr": [
+        "kruške"
+      ],
+      "en": [
+        "pears"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "quince",
+    "name": {
+      "sr": "dunja",
+      "en": "quince"
+    },
+    "synonyms": {
+      "sr": [
+        "dunje"
+      ],
+      "en": [
+        "quinces"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "plum",
+    "name": {
+      "sr": "šljiva",
+      "en": "plum"
+    },
+    "synonyms": {
+      "sr": [
+        "šljive"
+      ],
+      "en": [
+        "plums"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "apricot",
+    "name": {
+      "sr": "kajsija",
+      "en": "apricot"
+    },
+    "synonyms": {
+      "sr": [
+        "kajsije",
+        "marelica"
+      ],
+      "en": [
+        "apricots"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "peach",
+    "name": {
+      "sr": "breskva",
+      "en": "peach"
+    },
+    "synonyms": {
+      "sr": [
+        "breskve"
+      ],
+      "en": [
+        "peaches"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "cherry",
+    "name": {
+      "sr": "trešnja",
+      "en": "cherry"
+    },
+    "synonyms": {
+      "sr": [
+        "trešnje"
+      ],
+      "en": [
+        "cherries"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "sour-cherry",
+    "name": {
+      "sr": "višnja",
+      "en": "sour cherry"
+    },
+    "synonyms": {
+      "sr": [
+        "višnje"
+      ],
+      "en": [
+        "sour cherries",
+        "morello cherries"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "strawberry",
+    "name": {
+      "sr": "jagoda",
+      "en": "strawberry"
+    },
+    "synonyms": {
+      "sr": [
+        "jagode"
+      ],
+      "en": [
+        "strawberries"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "raspberry",
+    "name": {
+      "sr": "malina",
+      "en": "raspberry"
+    },
+    "synonyms": {
+      "sr": [
+        "maline"
+      ],
+      "en": [
+        "raspberries",
+        "mixed berries",
+        "berries"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "blackberry",
+    "name": {
+      "sr": "kupina",
+      "en": "blackberry"
+    },
+    "synonyms": {
+      "sr": [
+        "kupine"
+      ],
+      "en": [
+        "blackberries"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "blueberry",
+    "name": {
+      "sr": "borovnica",
+      "en": "blueberry"
+    },
+    "synonyms": {
+      "sr": [
+        "borovnice"
+      ],
+      "en": [
+        "blueberries"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "currant",
+    "name": {
+      "sr": "ribizla",
+      "en": "currant"
+    },
+    "synonyms": {
+      "sr": [
+        "ribizle"
+      ],
+      "en": [
+        "redcurrants",
+        "blackcurrants",
+        "red currants"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "cranberry",
+    "name": {
+      "sr": "brusnica",
+      "en": "cranberry"
+    },
+    "synonyms": {
+      "sr": [
+        "brusnice"
+      ],
+      "en": [
+        "cranberries",
+        "dried cranberries"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "grapes",
+    "name": {
+      "sr": "grožđe",
+      "en": "grapes"
+    },
+    "synonyms": {
+      "sr": [
+        "grozd"
+      ],
+      "en": [
+        "grape"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "fig",
+    "name": {
+      "sr": "smokva",
+      "en": "fig"
+    },
+    "synonyms": {
+      "sr": [
+        "smokve"
+      ],
+      "en": [
+        "figs"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "banana",
+    "name": {
+      "sr": "banana",
+      "en": "banana"
+    },
+    "synonyms": {
+      "sr": [
+        "banane"
+      ],
+      "en": [
+        "bananas",
+        "plantain",
+        "plantains"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "orange",
+    "name": {
+      "sr": "pomorandža",
+      "en": "orange"
+    },
+    "synonyms": {
+      "sr": [
+        "narandža",
+        "pomorandže",
+        "sok od pomorandže",
+        "kora pomorandže"
+      ],
+      "en": [
+        "oranges",
+        "orange juice",
+        "orange zest"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "lemon",
+    "name": {
+      "sr": "limun",
+      "en": "lemon"
+    },
+    "synonyms": {
+      "sr": [
+        "limuna",
+        "limunov sok",
+        "kora limuna",
+        "sok od limuna"
+      ],
+      "en": [
+        "lemons",
+        "lemon juice",
+        "lemon zest"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "lime",
+    "name": {
+      "sr": "limeta",
+      "en": "lime"
+    },
+    "synonyms": {
+      "sr": [
+        "limete",
+        "zeleni limun"
+      ],
+      "en": [
+        "limes",
+        "lime juice"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "grapefruit",
+    "name": {
+      "sr": "grejpfrut",
+      "en": "grapefruit"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": [
+        "grapefruits"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "mango",
+    "name": {
+      "sr": "mango",
+      "en": "mango"
+    },
+    "synonyms": {
+      "sr": [
+        "manga"
+      ],
+      "en": [
+        "mangoes"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "pineapple",
+    "name": {
+      "sr": "ananas",
+      "en": "pineapple"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": [
+        "pineapple chunks"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "pomegranate",
+    "name": {
+      "sr": "nar",
+      "en": "pomegranate"
+    },
+    "synonyms": {
+      "sr": [
+        "šipak"
+      ],
+      "en": [
+        "pomegranate seeds"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "coconut",
+    "name": {
+      "sr": "kokos",
+      "en": "coconut"
+    },
+    "synonyms": {
+      "sr": [
+        "kokosovo brašno",
+        "rendani kokos"
+      ],
+      "en": [
+        "desiccated coconut",
+        "shredded coconut",
+        "coconut flakes"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "raisins",
+    "name": {
+      "sr": "suvo grožđe",
+      "en": "raisins"
+    },
+    "synonyms": {
+      "sr": [
+        "grožđice"
+      ],
+      "en": [
+        "raisin",
+        "sultanas",
+        "currants"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "dried-fruit",
+    "name": {
+      "sr": "suvo voće",
+      "en": "dried fruit"
+    },
+    "synonyms": {
+      "sr": [
+        "suve kajsije",
+        "suve smokve",
+        "urme"
+      ],
+      "en": [
+        "dried apricots",
+        "dates",
+        "medjool dates",
+        "prunes",
+        "candied peel",
+        "mixed peel"
+      ]
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "rhubarb",
+    "name": {
+      "sr": "rabarbara",
+      "en": "rhubarb"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": []
+    },
+    "category": "fruit",
+    "isStaple": false
+  },
+  {
+    "id": "chicken",
+    "name": {
+      "sr": "piletina",
+      "en": "chicken"
+    },
+    "synonyms": {
+      "sr": [
+        "pile",
+        "pileće meso",
+        "pileći file",
+        "pileća prsa",
+        "pileći bataci",
+        "pileća krilca",
+        "belo meso"
+      ],
+      "en": [
+        "chicken breast",
+        "chicken breasts",
+        "chicken thighs",
+        "chicken legs",
+        "chicken wings",
+        "chicken drumsticks"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "turkey",
+    "name": {
+      "sr": "ćuretina",
+      "en": "turkey"
+    },
+    "synonyms": {
+      "sr": [
+        "ćureće meso",
+        "ćureći file",
+        "puretina"
+      ],
+      "en": [
+        "turkey breast"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "duck",
+    "name": {
+      "sr": "pačetina",
+      "en": "duck"
+    },
+    "synonyms": {
+      "sr": [
+        "patka",
+        "pačje meso"
+      ],
+      "en": [
+        "duck legs",
+        "duck breast"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "pork",
+    "name": {
+      "sr": "svinjetina",
+      "en": "pork"
+    },
+    "synonyms": {
+      "sr": [
+        "svinjsko meso",
+        "krmenadle",
+        "svinjski vrat",
+        "svinjska rebra",
+        "kolenica"
+      ],
+      "en": [
+        "pork chops",
+        "pork shoulder",
+        "pork belly",
+        "pork ribs",
+        "pork tenderloin"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "beef",
+    "name": {
+      "sr": "junetina",
+      "en": "beef"
+    },
+    "synonyms": {
+      "sr": [
+        "govedina",
+        "goveđe meso",
+        "juneće meso",
+        "biftek",
+        "rozbratna"
+      ],
+      "en": [
+        "steak",
+        "beef steak",
+        "stewing beef",
+        "brisket"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "veal",
+    "name": {
+      "sr": "teletina",
+      "en": "veal"
+    },
+    "synonyms": {
+      "sr": [
+        "teleće meso",
+        "teleći šnicli"
+      ],
+      "en": [
+        "veal cutlets"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "lamb",
+    "name": {
+      "sr": "jagnjetina",
+      "en": "lamb"
+    },
+    "synonyms": {
+      "sr": [
+        "jagnjeće meso",
+        "ovčetina",
+        "janjetina",
+        "jaretina"
+      ],
+      "en": [
+        "mutton",
+        "goat",
+        "lamb shoulder",
+        "lamb leg"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "minced-meat",
+    "name": {
+      "sr": "mleveno meso",
+      "en": "minced meat"
+    },
+    "synonyms": {
+      "sr": [
+        "mljeveno meso",
+        "faširano meso",
+        "mešano mleveno meso",
+        "mleveno junece meso"
+      ],
+      "en": [
+        "minced beef",
+        "ground beef",
+        "mince",
+        "ground meat",
+        "minced pork",
+        "ground pork",
+        "mixed mince"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "liver",
+    "name": {
+      "sr": "džigerica",
+      "en": "liver"
+    },
+    "synonyms": {
+      "sr": [
+        "jetra",
+        "jetrica",
+        "pileća džigerica",
+        "bubrezi"
+      ],
+      "en": [
+        "chicken liver",
+        "chicken livers",
+        "kidney"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "tripe",
+    "name": {
+      "sr": "škembići",
+      "en": "tripe"
+    },
+    "synonyms": {
+      "sr": [
+        "škembe"
+      ],
+      "en": []
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "bacon",
+    "name": {
+      "sr": "slanina",
+      "en": "bacon"
+    },
+    "synonyms": {
+      "sr": [
+        "pančeta",
+        "dimljena slanina",
+        "suva slanina"
+      ],
+      "en": [
+        "streaky bacon",
+        "pancetta",
+        "lardons",
+        "bacon rashers"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "cracklings",
+    "name": {
+      "sr": "čvarci",
+      "en": "pork cracklings"
+    },
+    "synonyms": {
+      "sr": [
+        "čvarak"
+      ],
+      "en": [
+        "pork scratchings",
+        "cracklings"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "smoked-meat",
+    "name": {
+      "sr": "suvo meso",
+      "en": "smoked meat"
+    },
+    "synonyms": {
+      "sr": [
+        "dimljeno meso",
+        "suva rebra",
+        "suvi vrat",
+        "pečenica"
+      ],
+      "en": [
+        "smoked pork",
+        "smoked ribs"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "prosciutto",
+    "name": {
+      "sr": "pršuta",
+      "en": "prosciutto"
+    },
+    "synonyms": {
+      "sr": [
+        "pršut",
+        "njeguški pršut"
+      ],
+      "en": [
+        "parma ham",
+        "cured ham",
+        "serrano ham"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "ham",
+    "name": {
+      "sr": "šunka",
+      "en": "ham"
+    },
+    "synonyms": {
+      "sr": [
+        "šunke",
+        "praška šunka"
+      ],
+      "en": [
+        "deli ham",
+        "smoked ham",
+        "cooked ham"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "sausage",
+    "name": {
+      "sr": "kobasica",
+      "en": "sausage"
+    },
+    "synonyms": {
+      "sr": [
+        "kobasice",
+        "viršle",
+        "čajna kobasica",
+        "dimljena kobasica"
+      ],
+      "en": [
+        "sausages",
+        "chorizo",
+        "hot dogs",
+        "frankfurters"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "salami",
+    "name": {
+      "sr": "salama",
+      "en": "salami"
+    },
+    "synonyms": {
+      "sr": [
+        "kulen",
+        "zimska salama",
+        "pepperoni"
+      ],
+      "en": [
+        "pepperoni"
+      ]
+    },
+    "category": "meat",
+    "isStaple": false
+  },
+  {
+    "id": "fish",
+    "name": {
+      "sr": "riba",
+      "en": "fish"
+    },
+    "synonyms": {
+      "sr": [
+        "riblji file",
+        "bela riba",
+        "oslić",
+        "bakalar",
+        "šaran",
+        "som",
+        "smuđ"
+      ],
+      "en": [
+        "white fish",
+        "fish fillet",
+        "fish fillets",
+        "cod",
+        "hake",
+        "haddock"
+      ]
+    },
+    "category": "fish",
+    "isStaple": false
+  },
+  {
+    "id": "trout",
+    "name": {
+      "sr": "pastrmka",
+      "en": "trout"
+    },
+    "synonyms": {
+      "sr": [
+        "pastrva"
+      ],
+      "en": [
+        "rainbow trout"
+      ]
+    },
+    "category": "fish",
+    "isStaple": false
+  },
+  {
+    "id": "salmon",
+    "name": {
+      "sr": "losos",
+      "en": "salmon"
+    },
+    "synonyms": {
+      "sr": [
+        "dimljeni losos"
+      ],
+      "en": [
+        "smoked salmon",
+        "salmon fillet"
+      ]
+    },
+    "category": "fish",
+    "isStaple": false
+  },
+  {
+    "id": "tuna",
+    "name": {
+      "sr": "tunjevina",
+      "en": "tuna"
+    },
+    "synonyms": {
+      "sr": [
+        "tuna iz konzerve",
+        "tunj"
+      ],
+      "en": [
+        "tuna steak",
+        "canned tuna",
+        "tinned tuna"
+      ]
+    },
+    "category": "fish",
+    "isStaple": false
+  },
+  {
+    "id": "sardines",
+    "name": {
+      "sr": "sardine",
+      "en": "sardines"
+    },
+    "synonyms": {
+      "sr": [
+        "sardina",
+        "srdele"
+      ],
+      "en": [
+        "sardine",
+        "pilchards"
+      ]
+    },
+    "category": "fish",
+    "isStaple": false
+  },
+  {
+    "id": "mackerel",
+    "name": {
+      "sr": "skuša",
+      "en": "mackerel"
+    },
+    "synonyms": {
+      "sr": [
+        "skuše"
+      ],
+      "en": []
+    },
+    "category": "fish",
+    "isStaple": false
+  },
+  {
+    "id": "anchovy",
+    "name": {
+      "sr": "inćuni",
+      "en": "anchovy"
+    },
+    "synonyms": {
+      "sr": [
+        "inćun"
+      ],
+      "en": [
+        "anchovies",
+        "anchovy fillets"
+      ]
+    },
+    "category": "fish",
+    "isStaple": false
+  },
+  {
+    "id": "shrimp",
+    "name": {
+      "sr": "škampi",
+      "en": "shrimp"
+    },
+    "synonyms": {
+      "sr": [
+        "kozice",
+        "rakovi",
+        "gambori"
+      ],
+      "en": [
+        "prawns",
+        "prawn",
+        "king prawns",
+        "tiger prawns"
+      ]
+    },
+    "category": "fish",
+    "isStaple": false
+  },
+  {
+    "id": "squid",
+    "name": {
+      "sr": "lignje",
+      "en": "squid"
+    },
+    "synonyms": {
+      "sr": [
+        "lignja",
+        "sipa"
+      ],
+      "en": [
+        "calamari"
+      ]
+    },
+    "category": "fish",
+    "isStaple": false
+  },
+  {
+    "id": "mussels",
+    "name": {
+      "sr": "dagnje",
+      "en": "mussels"
+    },
+    "synonyms": {
+      "sr": [
+        "školjke"
+      ],
+      "en": [
+        "mussel",
+        "clams",
+        "oysters"
+      ]
+    },
+    "category": "fish",
+    "isStaple": false
+  },
+  {
+    "id": "seafood-mix",
+    "name": {
+      "sr": "morski plodovi",
+      "en": "seafood mix"
+    },
+    "synonyms": {
+      "sr": [
+        "plodovi mora"
+      ],
+      "en": [
+        "seafood",
+        "frozen seafood"
+      ]
+    },
+    "category": "fish",
+    "isStaple": false
+  },
+  {
+    "id": "egg",
+    "name": {
+      "sr": "jaja",
+      "en": "egg"
+    },
+    "synonyms": {
+      "sr": [
+        "jaje",
+        "jajeta",
+        "žumance",
+        "žumanca",
+        "belance",
+        "belanca"
+      ],
+      "en": [
+        "eggs",
+        "egg yolk",
+        "egg yolks",
+        "egg white",
+        "egg whites"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "milk",
+    "name": {
+      "sr": "mleko",
+      "en": "milk"
+    },
+    "synonyms": {
+      "sr": [
+        "mlijeko",
+        "kravlje mleko",
+        "punomasno mleko"
+      ],
+      "en": [
+        "whole milk",
+        "cow's milk"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "plant-milk",
+    "name": {
+      "sr": "biljno mleko",
+      "en": "plant milk"
+    },
+    "synonyms": {
+      "sr": [
+        "sojino mleko",
+        "bademovo mleko",
+        "ovseno mleko"
+      ],
+      "en": [
+        "almond milk",
+        "soy milk",
+        "oat milk"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "condensed-milk",
+    "name": {
+      "sr": "kondenzovano mleko",
+      "en": "condensed milk"
+    },
+    "synonyms": {
+      "sr": [
+        "zaslađeno kondenzovano mleko"
+      ],
+      "en": [
+        "sweetened condensed milk",
+        "evaporated milk"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "butter",
+    "name": {
+      "sr": "puter",
+      "en": "butter"
+    },
+    "synonyms": {
+      "sr": [
+        "maslac",
+        "buter"
+      ],
+      "en": [
+        "unsalted butter",
+        "salted butter"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "margarine",
+    "name": {
+      "sr": "margarin",
+      "en": "margarine"
+    },
+    "synonyms": {
+      "sr": [
+        "biljni margarin"
+      ],
+      "en": [
+        "vegan butter"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "sour-cream",
+    "name": {
+      "sr": "kisela pavlaka",
+      "en": "sour cream"
+    },
+    "synonyms": {
+      "sr": [
+        "pavlaka",
+        "kiselo vrhnje",
+        "vrhnje"
+      ],
+      "en": [
+        "soured cream",
+        "creme fraiche"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "heavy-cream",
+    "name": {
+      "sr": "slatka pavlaka",
+      "en": "heavy cream"
+    },
+    "synonyms": {
+      "sr": [
+        "slatko vrhnje",
+        "pavlaka za kuvanje",
+        "šlag"
+      ],
+      "en": [
+        "cream",
+        "double cream",
+        "whipping cream",
+        "single cream",
+        "cooking cream"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "yogurt",
+    "name": {
+      "sr": "jogurt",
+      "en": "yogurt"
+    },
+    "synonyms": {
+      "sr": [
+        "jogurta",
+        "grčki jogurt"
+      ],
+      "en": [
+        "yoghurt",
+        "greek yogurt",
+        "natural yogurt"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "sour-milk",
+    "name": {
+      "sr": "kiselo mleko",
+      "en": "sour milk"
+    },
+    "synonyms": {
+      "sr": [
+        "kiselo mlijeko"
+      ],
+      "en": [
+        "soured milk",
+        "kefir"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "buttermilk",
+    "name": {
+      "sr": "mlaćenica",
+      "en": "buttermilk"
+    },
+    "synonyms": {
+      "sr": [
+        "surutka"
+      ],
+      "en": []
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "kajmak",
+    "name": {
+      "sr": "kajmak",
+      "en": "kaymak"
+    },
+    "synonyms": {
+      "sr": [
+        "mladi kajmak",
+        "stari kajmak"
+      ],
+      "en": [
+        "clotted cream"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "white-cheese",
+    "name": {
+      "sr": "beli sir",
+      "en": "white cheese"
+    },
+    "synonyms": {
+      "sr": [
+        "bijeli sir",
+        "sir",
+        "kravlji sir",
+        "sremski sir",
+        "sjenički sir"
+      ],
+      "en": [
+        "brined cheese",
+        "serbian white cheese"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "feta",
+    "name": {
+      "sr": "feta sir",
+      "en": "feta"
+    },
+    "synonyms": {
+      "sr": [
+        "feta"
+      ],
+      "en": [
+        "feta cheese"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "cottage-cheese",
+    "name": {
+      "sr": "mladi sir",
+      "en": "cottage cheese"
+    },
+    "synonyms": {
+      "sr": [
+        "svježi sir",
+        "sitni sir",
+        "posni sir",
+        "rikota"
+      ],
+      "en": [
+        "ricotta",
+        "quark",
+        "curd cheese"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "cream-cheese",
+    "name": {
+      "sr": "krem sir",
+      "en": "cream cheese"
+    },
+    "synonyms": {
+      "sr": [
+        "sirni namaz",
+        "topljeni sir"
+      ],
+      "en": [
+        "soft cheese",
+        "philadelphia"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "cheese",
+    "name": {
+      "sr": "kačkavalj",
+      "en": "cheese"
+    },
+    "synonyms": {
+      "sr": [
+        "žuti sir",
+        "trapist",
+        "gauda",
+        "edamer"
+      ],
+      "en": [
+        "cheddar",
+        "gouda",
+        "edam",
+        "emmental",
+        "hard cheese",
+        "yellow cheese"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "mozzarella",
+    "name": {
+      "sr": "mocarela",
+      "en": "mozzarella"
+    },
+    "synonyms": {
+      "sr": [
+        "mozzarella"
+      ],
+      "en": [
+        "mozzarella cheese"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "parmesan",
+    "name": {
+      "sr": "parmezan",
+      "en": "parmesan"
+    },
+    "synonyms": {
+      "sr": [
+        "parmezana"
+      ],
+      "en": [
+        "parmigiano",
+        "parmesan cheese",
+        "pecorino",
+        "grana padano"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "goat-cheese",
+    "name": {
+      "sr": "kozji sir",
+      "en": "goat cheese"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": [
+        "goats cheese",
+        "chevre"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "blue-cheese",
+    "name": {
+      "sr": "plavi sir",
+      "en": "blue cheese"
+    },
+    "synonyms": {
+      "sr": [
+        "gorgonzola",
+        "rokfor"
+      ],
+      "en": [
+        "stilton",
+        "gorgonzola",
+        "roquefort"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "mascarpone",
+    "name": {
+      "sr": "maskarpone",
+      "en": "mascarpone"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": [
+        "mascarpone cheese"
+      ]
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "ice-cream",
+    "name": {
+      "sr": "sladoled",
+      "en": "ice cream"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": []
+    },
+    "category": "dairy",
+    "isStaple": false
+  },
+  {
+    "id": "flour",
+    "name": {
+      "sr": "brašno",
+      "en": "flour"
+    },
+    "synonyms": {
+      "sr": [
+        "belo brašno",
+        "pšenično brašno",
+        "meko brašno",
+        "oštro brašno",
+        "tip 400",
+        "tip 500"
+      ],
+      "en": [
+        "plain flour",
+        "all-purpose flour",
+        "all purpose flour",
+        "white flour",
+        "wheat flour",
+        "bread flour",
+        "self-raising flour"
+      ]
+    },
+    "category": "grains",
+    "isStaple": true
+  },
+  {
+    "id": "whole-wheat-flour",
+    "name": {
+      "sr": "integralno brašno",
+      "en": "whole wheat flour"
+    },
+    "synonyms": {
+      "sr": [
+        "raženo brašno",
+        "heljdino brašno",
+        "crno brašno"
+      ],
+      "en": [
+        "wholemeal flour",
+        "rye flour",
+        "spelt flour"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "cornmeal",
+    "name": {
+      "sr": "kukuruzno brašno",
+      "en": "cornmeal"
+    },
+    "synonyms": {
+      "sr": [
+        "palenta",
+        "kukuruzni griz",
+        "žuto brašno"
+      ],
+      "en": [
+        "polenta",
+        "maize flour",
+        "masarepa",
+        "grits"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "semolina",
+    "name": {
+      "sr": "griz",
+      "en": "semolina"
+    },
+    "synonyms": {
+      "sr": [
+        "pšenični griz"
+      ],
+      "en": [
+        "semolina flour"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "cornstarch",
+    "name": {
+      "sr": "gustin",
+      "en": "cornstarch"
+    },
+    "synonyms": {
+      "sr": [
+        "kukuruzni skrob",
+        "skrob",
+        "škrob"
+      ],
+      "en": [
+        "corn starch",
+        "cornflour",
+        "potato starch",
+        "starch"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "rice",
+    "name": {
+      "sr": "pirinač",
+      "en": "rice"
+    },
+    "synonyms": {
+      "sr": [
+        "riža",
+        "pirinča"
+      ],
+      "en": [
+        "basmati rice",
+        "long grain rice",
+        "jasmine rice",
+        "risotto rice",
+        "arborio rice"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "pasta",
+    "name": {
+      "sr": "testenina",
+      "en": "pasta"
+    },
+    "synonyms": {
+      "sr": [
+        "tjestenina",
+        "špagete",
+        "makarone",
+        "rezanci za supu",
+        "fide",
+        "lazanje",
+        "tagliatelle",
+        "flekice"
+      ],
+      "en": [
+        "spaghetti",
+        "macaroni",
+        "penne",
+        "fusilli",
+        "lasagne sheets",
+        "lasagna",
+        "tagliatelle",
+        "noodles for soup"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "noodles",
+    "name": {
+      "sr": "azijski rezanci",
+      "en": "noodles"
+    },
+    "synonyms": {
+      "sr": [
+        "pirinčani rezanci",
+        "jajčani rezanci"
+      ],
+      "en": [
+        "egg noodles",
+        "rice noodles",
+        "udon",
+        "ramen"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "phyllo-dough",
+    "name": {
+      "sr": "kore za pitu",
+      "en": "phyllo dough"
+    },
+    "synonyms": {
+      "sr": [
+        "kore",
+        "jufke",
+        "tanke kore",
+        "kore za gibanicu"
+      ],
+      "en": [
+        "filo pastry",
+        "phyllo",
+        "filo",
+        "fillo"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "puff-pastry",
+    "name": {
+      "sr": "lisnato testo",
+      "en": "puff pastry"
+    },
+    "synonyms": {
+      "sr": [
+        "lisnato tijesto"
+      ],
+      "en": [
+        "shortcrust pastry",
+        "pastry",
+        "pie crust"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "bread",
+    "name": {
+      "sr": "hleb",
+      "en": "bread"
+    },
+    "synonyms": {
+      "sr": [
+        "kruh",
+        "vekna",
+        "hljeb",
+        "zemička",
+        "kifla"
+      ],
+      "en": [
+        "white bread",
+        "loaf",
+        "baguette",
+        "bread rolls",
+        "buns",
+        "toast"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "pita-bread",
+    "name": {
+      "sr": "lepinja",
+      "en": "pita bread"
+    },
+    "synonyms": {
+      "sr": [
+        "lepinje",
+        "somun"
+      ],
+      "en": [
+        "pita",
+        "flatbread",
+        "naan"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "tortilla",
+    "name": {
+      "sr": "tortilja",
+      "en": "tortilla"
+    },
+    "synonyms": {
+      "sr": [
+        "tortilje"
+      ],
+      "en": [
+        "tortillas",
+        "wraps",
+        "flour tortillas"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "breadcrumbs",
+    "name": {
+      "sr": "prezle",
+      "en": "breadcrumbs"
+    },
+    "synonyms": {
+      "sr": [
+        "mrvice hleba",
+        "krušne mrvice"
+      ],
+      "en": [
+        "bread crumbs",
+        "panko"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "oats",
+    "name": {
+      "sr": "ovsene pahuljice",
+      "en": "oats"
+    },
+    "synonyms": {
+      "sr": [
+        "zob",
+        "ovas",
+        "zobene pahuljice"
+      ],
+      "en": [
+        "rolled oats",
+        "porridge oats",
+        "oatmeal"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "couscous",
+    "name": {
+      "sr": "kus-kus",
+      "en": "couscous"
+    },
+    "synonyms": {
+      "sr": [
+        "kuskus"
+      ],
+      "en": [
+        "cous cous"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "bulgur",
+    "name": {
+      "sr": "bulgur",
+      "en": "bulgur"
+    },
+    "synonyms": {
+      "sr": [
+        "bulgur pšenica"
+      ],
+      "en": [
+        "bulgur wheat",
+        "cracked wheat"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "quinoa",
+    "name": {
+      "sr": "kinoa",
+      "en": "quinoa"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": []
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "buckwheat",
+    "name": {
+      "sr": "heljda",
+      "en": "buckwheat"
+    },
+    "synonyms": {
+      "sr": [
+        "heljde"
+      ],
+      "en": [
+        "kasha"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "biscuits",
+    "name": {
+      "sr": "keks",
+      "en": "biscuits"
+    },
+    "synonyms": {
+      "sr": [
+        "petit keks",
+        "plazma",
+        "mleveni keks",
+        "keksi"
+      ],
+      "en": [
+        "biscuit",
+        "cookies",
+        "digestive biscuits",
+        "graham crackers"
+      ]
+    },
+    "category": "grains",
+    "isStaple": false
+  },
+  {
+    "id": "beans",
+    "name": {
+      "sr": "pasulj",
+      "en": "beans"
+    },
+    "synonyms": {
+      "sr": [
+        "grah",
+        "tetovac",
+        "beli pasulj",
+        "crveni pasulj",
+        "pasulja"
+      ],
+      "en": [
+        "white beans",
+        "kidney beans",
+        "cannellini beans",
+        "black beans",
+        "pinto beans",
+        "haricot beans",
+        "butter beans",
+        "baked beans"
+      ]
+    },
+    "category": "legumes",
+    "isStaple": false
+  },
+  {
+    "id": "lentils",
+    "name": {
+      "sr": "sočivo",
+      "en": "lentils"
+    },
+    "synonyms": {
+      "sr": [
+        "leća",
+        "sočiva"
+      ],
+      "en": [
+        "lentil",
+        "red lentils",
+        "green lentils",
+        "split peas"
+      ]
+    },
+    "category": "legumes",
+    "isStaple": false
+  },
+  {
+    "id": "chickpeas",
+    "name": {
+      "sr": "leblebija",
+      "en": "chickpeas"
+    },
+    "synonyms": {
+      "sr": [
+        "slanutak",
+        "naut"
+      ],
+      "en": [
+        "chickpea",
+        "garbanzo beans",
+        "hummus"
+      ]
+    },
+    "category": "legumes",
+    "isStaple": false
+  },
+  {
+    "id": "tofu",
+    "name": {
+      "sr": "tofu",
+      "en": "tofu"
+    },
+    "synonyms": {
+      "sr": [
+        "sir od soje"
+      ],
+      "en": [
+        "bean curd",
+        "tempeh"
+      ]
+    },
+    "category": "legumes",
+    "isStaple": false
+  },
+  {
+    "id": "walnut",
+    "name": {
+      "sr": "orasi",
+      "en": "walnut"
+    },
+    "synonyms": {
+      "sr": [
+        "orah",
+        "mleveni orasi",
+        "orase"
+      ],
+      "en": [
+        "walnuts",
+        "ground walnuts"
+      ]
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "hazelnut",
+    "name": {
+      "sr": "lešnici",
+      "en": "hazelnut"
+    },
+    "synonyms": {
+      "sr": [
+        "lešnik",
+        "lješnjaci"
+      ],
+      "en": [
+        "hazelnuts"
+      ]
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "almond",
+    "name": {
+      "sr": "bademi",
+      "en": "almond"
+    },
+    "synonyms": {
+      "sr": [
+        "badem",
+        "mleveni bademi"
+      ],
+      "en": [
+        "almonds",
+        "ground almonds",
+        "flaked almonds",
+        "almond flour"
+      ]
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "peanut",
+    "name": {
+      "sr": "kikiriki",
+      "en": "peanut"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": [
+        "peanuts",
+        "roasted peanuts"
+      ]
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "peanut-butter",
+    "name": {
+      "sr": "puter od kikirikija",
+      "en": "peanut butter"
+    },
+    "synonyms": {
+      "sr": [
+        "kikiriki puter"
+      ],
+      "en": []
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "cashew",
+    "name": {
+      "sr": "indijski orah",
+      "en": "cashew"
+    },
+    "synonyms": {
+      "sr": [
+        "indijski orasi"
+      ],
+      "en": [
+        "cashews",
+        "cashew nuts"
+      ]
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "pistachio",
+    "name": {
+      "sr": "pistaći",
+      "en": "pistachio"
+    },
+    "synonyms": {
+      "sr": [
+        "pistaci"
+      ],
+      "en": [
+        "pistachios"
+      ]
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "pine-nuts",
+    "name": {
+      "sr": "pinjoli",
+      "en": "pine nuts"
+    },
+    "synonyms": {
+      "sr": [
+        "pinjole"
+      ],
+      "en": [
+        "pine nut"
+      ]
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "sesame",
+    "name": {
+      "sr": "susam",
+      "en": "sesame"
+    },
+    "synonyms": {
+      "sr": [
+        "susamovo seme",
+        "tahini"
+      ],
+      "en": [
+        "sesame seeds",
+        "tahini"
+      ]
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "poppy-seeds",
+    "name": {
+      "sr": "mak",
+      "en": "poppy seeds"
+    },
+    "synonyms": {
+      "sr": [
+        "mleveni mak"
+      ],
+      "en": [
+        "poppy seed"
+      ]
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "sunflower-seeds",
+    "name": {
+      "sr": "suncokret",
+      "en": "sunflower seeds"
+    },
+    "synonyms": {
+      "sr": [
+        "semenke",
+        "seme suncokreta",
+        "bundevino seme",
+        "laneno seme"
+      ],
+      "en": [
+        "seeds",
+        "pumpkin seeds",
+        "flax seeds"
+      ]
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "chestnut",
+    "name": {
+      "sr": "kesten",
+      "en": "chestnut"
+    },
+    "synonyms": {
+      "sr": [
+        "kestenje",
+        "kesten pire"
+      ],
+      "en": [
+        "chestnuts",
+        "chestnut puree"
+      ]
+    },
+    "category": "nuts",
+    "isStaple": false
+  },
+  {
+    "id": "salt",
+    "name": {
+      "sr": "so",
+      "en": "salt"
+    },
+    "synonyms": {
+      "sr": [
+        "soli",
+        "morska so",
+        "krupna so"
+      ],
+      "en": [
+        "sea salt",
+        "kosher salt",
+        "table salt"
+      ]
+    },
+    "category": "spices",
+    "isStaple": true
+  },
+  {
+    "id": "black-pepper",
+    "name": {
+      "sr": "biber",
+      "en": "black pepper"
+    },
+    "synonyms": {
+      "sr": [
+        "crni biber",
+        "mleveni biber",
+        "biber u zrnu"
+      ],
+      "en": [
+        "pepper",
+        "ground black pepper",
+        "peppercorns"
+      ]
+    },
+    "category": "spices",
+    "isStaple": true
+  },
+  {
+    "id": "paprika-powder",
+    "name": {
+      "sr": "aleva paprika",
+      "en": "paprika"
+    },
+    "synonyms": {
+      "sr": [
+        "slatka aleva paprika",
+        "dimljena paprika",
+        "mlevena paprika"
+      ],
+      "en": [
+        "paprika powder",
+        "smoked paprika",
+        "sweet paprika"
+      ]
+    },
+    "category": "spices",
+    "isStaple": true
+  },
+  {
+    "id": "chili-powder",
+    "name": {
+      "sr": "ljuta aleva paprika",
+      "en": "chili powder"
+    },
+    "synonyms": {
+      "sr": [
+        "čili",
+        "čili pahuljice",
+        "kajenski biber"
+      ],
+      "en": [
+        "chilli powder",
+        "chili flakes",
+        "chilli flakes",
+        "cayenne pepper",
+        "red pepper flakes"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "bay-leaf",
+    "name": {
+      "sr": "lovorov list",
+      "en": "bay leaf"
+    },
+    "synonyms": {
+      "sr": [
+        "lovor",
+        "lovorovi listovi",
+        "lovorov listić"
+      ],
+      "en": [
+        "bay leaves"
+      ]
+    },
+    "category": "spices",
+    "isStaple": true
+  },
+  {
+    "id": "parsley",
+    "name": {
+      "sr": "peršun",
+      "en": "parsley"
+    },
+    "synonyms": {
+      "sr": [
+        "peršin",
+        "list peršuna",
+        "peršunov list"
+      ],
+      "en": [
+        "fresh parsley",
+        "flat-leaf parsley",
+        "parsley leaves"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "dill",
+    "name": {
+      "sr": "mirođija",
+      "en": "dill"
+    },
+    "synonyms": {
+      "sr": [
+        "kopar"
+      ],
+      "en": [
+        "fresh dill",
+        "dill weed"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "celery-leaf",
+    "name": {
+      "sr": "list celera",
+      "en": "celery leaves"
+    },
+    "synonyms": {
+      "sr": [
+        "celerov list"
+      ],
+      "en": [
+        "lovage"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "oregano",
+    "name": {
+      "sr": "origano",
+      "en": "oregano"
+    },
+    "synonyms": {
+      "sr": [
+        "vranilova trava"
+      ],
+      "en": [
+        "dried oregano",
+        "marjoram"
+      ]
+    },
+    "category": "spices",
+    "isStaple": true
+  },
+  {
+    "id": "basil",
+    "name": {
+      "sr": "bosiljak",
+      "en": "basil"
+    },
+    "synonyms": {
+      "sr": [
+        "svež bosiljak"
+      ],
+      "en": [
+        "basil leaves",
+        "fresh basil"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "thyme",
+    "name": {
+      "sr": "majčina dušica",
+      "en": "thyme"
+    },
+    "synonyms": {
+      "sr": [
+        "timijan"
+      ],
+      "en": [
+        "fresh thyme",
+        "dried thyme",
+        "tarragon"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "rosemary",
+    "name": {
+      "sr": "ruzmarin",
+      "en": "rosemary"
+    },
+    "synonyms": {
+      "sr": [
+        "ružmarin"
+      ],
+      "en": [
+        "fresh rosemary"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "sage",
+    "name": {
+      "sr": "žalfija",
+      "en": "sage"
+    },
+    "synonyms": {
+      "sr": [
+        "kadulja"
+      ],
+      "en": [
+        "sage leaves"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "mint",
+    "name": {
+      "sr": "nana",
+      "en": "mint"
+    },
+    "synonyms": {
+      "sr": [
+        "menta",
+        "metvica"
+      ],
+      "en": [
+        "mint leaves",
+        "fresh mint",
+        "dried mint"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "coriander",
+    "name": {
+      "sr": "korijander",
+      "en": "coriander"
+    },
+    "synonyms": {
+      "sr": [
+        "svež korijander"
+      ],
+      "en": [
+        "cilantro",
+        "coriander leaves",
+        "coriander seeds",
+        "ground coriander"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "savory",
+    "name": {
+      "sr": "čubar",
+      "en": "savory"
+    },
+    "synonyms": {
+      "sr": [
+        "primorski vrijesak"
+      ],
+      "en": [
+        "summer savory",
+        "summer savoury"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "cumin",
+    "name": {
+      "sr": "kim",
+      "en": "cumin"
+    },
+    "synonyms": {
+      "sr": [
+        "kumin",
+        "rimski kim"
+      ],
+      "en": [
+        "ground cumin",
+        "cumin seeds"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "caraway",
+    "name": {
+      "sr": "kim seme",
+      "en": "caraway"
+    },
+    "synonyms": {
+      "sr": [
+        "kim u zrnu"
+      ],
+      "en": [
+        "caraway seeds",
+        "fennel seeds"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "cinnamon",
+    "name": {
+      "sr": "cimet",
+      "en": "cinnamon"
+    },
+    "synonyms": {
+      "sr": [
+        "štapić cimeta",
+        "mleveni cimet"
+      ],
+      "en": [
+        "ground cinnamon",
+        "cinnamon stick",
+        "cinnamon sticks",
+        "mixed spice"
+      ]
+    },
+    "category": "spices",
+    "isStaple": true
+  },
+  {
+    "id": "cloves",
+    "name": {
+      "sr": "karanfilić",
+      "en": "cloves"
+    },
+    "synonyms": {
+      "sr": [
+        "klinčići",
+        "karanfilići"
+      ],
+      "en": [
+        "clove",
+        "ground cloves"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "nutmeg",
+    "name": {
+      "sr": "muskatni oraščić",
+      "en": "nutmeg"
+    },
+    "synonyms": {
+      "sr": [
+        "muškatni oraščić"
+      ],
+      "en": [
+        "ground nutmeg"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "allspice",
+    "name": {
+      "sr": "piment",
+      "en": "allspice"
+    },
+    "synonyms": {
+      "sr": [
+        "piment u zrnu"
+      ],
+      "en": [
+        "allspice berries",
+        "pimento"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "cardamom",
+    "name": {
+      "sr": "kardamom",
+      "en": "cardamom"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": [
+        "cardamom pods"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "star-anise",
+    "name": {
+      "sr": "zvezdasti anis",
+      "en": "star anise"
+    },
+    "synonyms": {
+      "sr": [
+        "anis"
+      ],
+      "en": [
+        "anise"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "turmeric",
+    "name": {
+      "sr": "kurkuma",
+      "en": "turmeric"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": [
+        "ground turmeric"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "curry-powder",
+    "name": {
+      "sr": "kari",
+      "en": "curry powder"
+    },
+    "synonyms": {
+      "sr": [
+        "kari začin",
+        "karija"
+      ],
+      "en": [
+        "curry",
+        "garam masala"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "saffron",
+    "name": {
+      "sr": "šafran",
+      "en": "saffron"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": []
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "vanilla",
+    "name": {
+      "sr": "vanila",
+      "en": "vanilla"
+    },
+    "synonyms": {
+      "sr": [
+        "ekstrakt vanile",
+        "štapić vanile",
+        "mahuna vanile"
+      ],
+      "en": [
+        "vanilla extract",
+        "vanilla pod",
+        "vanilla bean",
+        "vanilla essence"
+      ]
+    },
+    "category": "spices",
+    "isStaple": false
+  },
+  {
+    "id": "vegeta",
+    "name": {
+      "sr": "Vegeta",
+      "en": "vegeta"
+    },
+    "synonyms": {
+      "sr": [
+        "vegeta",
+        "začin c",
+        "univerzalni začin",
+        "začin za supu"
+      ],
+      "en": [
+        "all-purpose seasoning",
+        "seasoning",
+        "stock powder"
+      ]
+    },
+    "category": "spices",
+    "isStaple": true
+  },
+  {
+    "id": "vegetable-oil",
+    "name": {
+      "sr": "ulje",
+      "en": "vegetable oil"
+    },
+    "synonyms": {
+      "sr": [
+        "suncokretovo ulje",
+        "jestivo ulje",
+        "biljno ulje"
+      ],
+      "en": [
+        "oil",
+        "sunflower oil",
+        "rapeseed oil",
+        "canola oil",
+        "cooking oil"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": true
+  },
+  {
+    "id": "olive-oil",
+    "name": {
+      "sr": "maslinovo ulje",
+      "en": "olive oil"
+    },
+    "synonyms": {
+      "sr": [
+        "ekstra devičansko maslinovo ulje"
+      ],
+      "en": [
+        "extra virgin olive oil"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "sesame-oil",
+    "name": {
+      "sr": "susamovo ulje",
+      "en": "sesame oil"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": [
+        "toasted sesame oil"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "lard",
+    "name": {
+      "sr": "mast",
+      "en": "lard"
+    },
+    "synonyms": {
+      "sr": [
+        "svinjska mast",
+        "svinjska mas"
+      ],
+      "en": [
+        "pork fat",
+        "dripping",
+        "suet",
+        "shortening"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "vinegar",
+    "name": {
+      "sr": "sirće",
+      "en": "vinegar"
+    },
+    "synonyms": {
+      "sr": [
+        "ocat",
+        "alkoholno sirće",
+        "jabukovo sirće",
+        "vinsko sirće"
+      ],
+      "en": [
+        "white vinegar",
+        "apple cider vinegar",
+        "cider vinegar",
+        "wine vinegar",
+        "rice vinegar"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": true
+  },
+  {
+    "id": "balsamic-vinegar",
+    "name": {
+      "sr": "balzamiko sirće",
+      "en": "balsamic vinegar"
+    },
+    "synonyms": {
+      "sr": [
+        "aceto balsamico",
+        "balzamiko"
+      ],
+      "en": [
+        "balsamic"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "sugar",
+    "name": {
+      "sr": "šećer",
+      "en": "sugar"
+    },
+    "synonyms": {
+      "sr": [
+        "beli šećer",
+        "kristal šećer"
+      ],
+      "en": [
+        "white sugar",
+        "granulated sugar",
+        "caster sugar"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": true
+  },
+  {
+    "id": "brown-sugar",
+    "name": {
+      "sr": "smeđi šećer",
+      "en": "brown sugar"
+    },
+    "synonyms": {
+      "sr": [
+        "braon šećer",
+        "šećer od trske"
+      ],
+      "en": [
+        "demerara sugar",
+        "muscovado sugar",
+        "dark brown sugar"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "powdered-sugar",
+    "name": {
+      "sr": "šećer u prahu",
+      "en": "powdered sugar"
+    },
+    "synonyms": {
+      "sr": [
+        "prah šećer"
+      ],
+      "en": [
+        "icing sugar",
+        "confectioners sugar"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "vanilla-sugar",
+    "name": {
+      "sr": "vanilin šećer",
+      "en": "vanilla sugar"
+    },
+    "synonyms": {
+      "sr": [
+        "vanilin šećer kesica",
+        "vanilin"
+      ],
+      "en": [
+        "vanillin sugar"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": true
+  },
+  {
+    "id": "honey",
+    "name": {
+      "sr": "med",
+      "en": "honey"
+    },
+    "synonyms": {
+      "sr": [
+        "meda",
+        "bagrem med"
+      ],
+      "en": [
+        "clear honey",
+        "runny honey"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "syrup",
+    "name": {
+      "sr": "sirup",
+      "en": "syrup"
+    },
+    "synonyms": {
+      "sr": [
+        "javorov sirup",
+        "šećerni sirup",
+        "agavin sirup"
+      ],
+      "en": [
+        "maple syrup",
+        "golden syrup",
+        "treacle",
+        "molasses",
+        "sugar syrup"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "jam",
+    "name": {
+      "sr": "džem",
+      "en": "jam"
+    },
+    "synonyms": {
+      "sr": [
+        "pekmez",
+        "slatko",
+        "marmelada"
+      ],
+      "en": [
+        "jelly",
+        "preserves",
+        "marmalade"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "chocolate-spread",
+    "name": {
+      "sr": "čokoladni krem",
+      "en": "chocolate spread"
+    },
+    "synonyms": {
+      "sr": [
+        "eurokrem",
+        "nutela",
+        "krem od lešnika"
+      ],
+      "en": [
+        "nutella",
+        "hazelnut spread"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "ajvar",
+    "name": {
+      "sr": "ajvar",
+      "en": "ajvar"
+    },
+    "synonyms": {
+      "sr": [
+        "ljuti ajvar",
+        "blagi ajvar"
+      ],
+      "en": [
+        "roasted red pepper relish",
+        "red pepper paste"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "tomato-paste",
+    "name": {
+      "sr": "paradajz pire",
+      "en": "tomato paste"
+    },
+    "synonyms": {
+      "sr": [
+        "koncentrat paradajza",
+        "paradajz koncentrat"
+      ],
+      "en": [
+        "tomato puree",
+        "tomato concentrate"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "ketchup",
+    "name": {
+      "sr": "kečap",
+      "en": "ketchup"
+    },
+    "synonyms": {
+      "sr": [
+        "kečapa"
+      ],
+      "en": [
+        "tomato ketchup",
+        "catsup"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "mayonnaise",
+    "name": {
+      "sr": "majonez",
+      "en": "mayonnaise"
+    },
+    "synonyms": {
+      "sr": [
+        "majoneza"
+      ],
+      "en": [
+        "mayo",
+        "aioli"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "mustard",
+    "name": {
+      "sr": "senf",
+      "en": "mustard"
+    },
+    "synonyms": {
+      "sr": [
+        "slačica",
+        "gorušica"
+      ],
+      "en": [
+        "dijon mustard",
+        "wholegrain mustard",
+        "mustard seeds",
+        "mustard powder"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "soy-sauce",
+    "name": {
+      "sr": "soja sos",
+      "en": "soy sauce"
+    },
+    "synonyms": {
+      "sr": [
+        "sojin sos"
+      ],
+      "en": [
+        "soya sauce",
+        "dark soy sauce",
+        "light soy sauce",
+        "tamari"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "worcestershire-sauce",
+    "name": {
+      "sr": "vorčester sos",
+      "en": "worcestershire sauce"
+    },
+    "synonyms": {
+      "sr": [
+        "vusteršir sos"
+      ],
+      "en": [
+        "worcester sauce"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "hot-sauce",
+    "name": {
+      "sr": "ljuti sos",
+      "en": "hot sauce"
+    },
+    "synonyms": {
+      "sr": [
+        "čili sos",
+        "tabasko"
+      ],
+      "en": [
+        "chilli sauce",
+        "chili sauce",
+        "tabasco",
+        "sriracha",
+        "sweet chilli sauce"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "chili-paste",
+    "name": {
+      "sr": "ljuta pasta od paprike",
+      "en": "chili paste"
+    },
+    "synonyms": {
+      "sr": [
+        "čili pasta"
+      ],
+      "en": [
+        "chilli paste",
+        "harissa",
+        "gochujang",
+        "chilli bean paste"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "curry-paste",
+    "name": {
+      "sr": "kari pasta",
+      "en": "curry paste"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": [
+        "thai curry paste",
+        "red curry paste",
+        "green curry paste"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "fish-sauce",
+    "name": {
+      "sr": "riblji sos",
+      "en": "fish sauce"
+    },
+    "synonyms": {
+      "sr": [],
+      "en": [
+        "thai fish sauce"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "oyster-sauce",
+    "name": {
+      "sr": "sos od ostriga",
+      "en": "oyster sauce"
+    },
+    "synonyms": {
+      "sr": [
+        "hoisin sos"
+      ],
+      "en": [
+        "hoisin sauce"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "bbq-sauce",
+    "name": {
+      "sr": "roštilj sos",
+      "en": "barbecue sauce"
+    },
+    "synonyms": {
+      "sr": [
+        "bbq sos"
+      ],
+      "en": [
+        "bbq sauce",
+        "barbeque sauce"
+      ]
+    },
+    "category": "condiments",
+    "isStaple": false
+  },
+  {
+    "id": "water",
+    "name": {
+      "sr": "voda",
+      "en": "water"
+    },
+    "synonyms": {
+      "sr": [
+        "vode",
+        "topla voda",
+        "hladna voda"
+      ],
+      "en": [
+        "cold water",
+        "warm water",
+        "boiling water"
+      ]
+    },
+    "category": "other",
+    "isStaple": true
+  },
+  {
+    "id": "stock",
+    "name": {
+      "sr": "supa",
+      "en": "stock"
+    },
+    "synonyms": {
+      "sr": [
+        "temeljac",
+        "bujon",
+        "kocka za supu",
+        "čorba",
+        "goveđa supa",
+        "pileća supa"
+      ],
+      "en": [
+        "broth",
+        "stock cube",
+        "bouillon",
+        "chicken stock",
+        "beef stock",
+        "vegetable stock"
+      ]
+    },
+    "category": "other",
+    "isStaple": true
+  },
+  {
+    "id": "coconut-milk",
+    "name": {
+      "sr": "kokosovo mleko",
+      "en": "coconut milk"
+    },
+    "synonyms": {
+      "sr": [
+        "kokosova pavlaka"
+      ],
+      "en": [
+        "coconut cream"
+      ]
+    },
+    "category": "other",
+    "isStaple": false
+  },
+  {
+    "id": "yeast",
+    "name": {
+      "sr": "kvasac",
+      "en": "yeast"
+    },
+    "synonyms": {
+      "sr": [
+        "suvi kvasac",
+        "sveži kvasac",
+        "germa"
+      ],
+      "en": [
+        "dry yeast",
+        "instant yeast",
+        "fresh yeast",
+        "active dry yeast"
+      ]
+    },
+    "category": "other",
+    "isStaple": false
+  },
+  {
+    "id": "baking-powder",
+    "name": {
+      "sr": "prašak za pecivo",
+      "en": "baking powder"
+    },
+    "synonyms": {
+      "sr": [
+        "prašak",
+        "prašak za pecivo kesica"
+      ],
+      "en": []
+    },
+    "category": "other",
+    "isStaple": true
+  },
+  {
+    "id": "baking-soda",
+    "name": {
+      "sr": "soda bikarbona",
+      "en": "baking soda"
+    },
+    "synonyms": {
+      "sr": [
+        "soda bikarbona",
+        "bikarbona"
+      ],
+      "en": [
+        "bicarbonate of soda",
+        "bicarb"
+      ]
+    },
+    "category": "other",
+    "isStaple": true
+  },
+  {
+    "id": "food-colouring",
+    "name": {
+      "sr": "prehrambena boja",
+      "en": "food colouring"
+    },
+    "synonyms": {
+      "sr": [
+        "boja za kolače"
+      ],
+      "en": [
+        "food coloring",
+        "food colour"
+      ]
+    },
+    "category": "other",
+    "isStaple": false
+  },
+  {
+    "id": "gelatin",
+    "name": {
+      "sr": "želatin",
+      "en": "gelatin"
+    },
+    "synonyms": {
+      "sr": [
+        "želatina"
+      ],
+      "en": [
+        "gelatine",
+        "gelatine leaves"
+      ]
+    },
+    "category": "other",
+    "isStaple": false
+  },
+  {
+    "id": "pudding-powder",
+    "name": {
+      "sr": "puding u prahu",
+      "en": "pudding powder"
+    },
+    "synonyms": {
+      "sr": [
+        "puding",
+        "puding od vanile",
+        "puding kesica"
+      ],
+      "en": [
+        "custard powder",
+        "custard",
+        "vanilla pudding"
+      ]
+    },
+    "category": "other",
+    "isStaple": false
+  },
+  {
+    "id": "cocoa",
+    "name": {
+      "sr": "kakao",
+      "en": "cocoa"
+    },
+    "synonyms": {
+      "sr": [
+        "kakao prah",
+        "kakao u prahu"
+      ],
+      "en": [
+        "cocoa powder",
+        "cacao",
+        "unsweetened cocoa"
+      ]
+    },
+    "category": "other",
+    "isStaple": false
+  },
+  {
+    "id": "chocolate",
+    "name": {
+      "sr": "čokolada",
+      "en": "chocolate"
+    },
+    "synonyms": {
+      "sr": [
+        "crna čokolada",
+        "čokolada za kuvanje",
+        "mlečna čokolada",
+        "bela čokolada"
+      ],
+      "en": [
+        "dark chocolate",
+        "milk chocolate",
+        "white chocolate",
+        "chocolate chips"
+      ]
+    },
+    "category": "other",
+    "isStaple": false
+  },
+  {
+    "id": "coffee",
+    "name": {
+      "sr": "kafa",
+      "en": "coffee"
+    },
+    "synonyms": {
+      "sr": [
+        "nes kafa",
+        "espreso"
+      ],
+      "en": [
+        "espresso",
+        "instant coffee"
+      ]
+    },
+    "category": "other",
+    "isStaple": false
+  },
+  {
+    "id": "wine",
+    "name": {
+      "sr": "vino",
+      "en": "wine"
+    },
+    "synonyms": {
+      "sr": [
+        "belo vino",
+        "crno vino"
+      ],
+      "en": [
+        "white wine",
+        "red wine",
+        "dry white wine",
+        "sherry",
+        "cooking wine"
+      ]
+    },
+    "category": "other",
+    "isStaple": false
+  },
+  {
+    "id": "beer",
+    "name": {
+      "sr": "pivo",
+      "en": "beer"
+    },
+    "synonyms": {
+      "sr": [
+        "piva"
+      ],
+      "en": [
+        "lager",
+        "ale",
+        "stout"
+      ]
+    },
+    "category": "other",
+    "isStaple": false
+  },
+  {
+    "id": "rum",
+    "name": {
+      "sr": "rum",
+      "en": "rum"
+    },
+    "synonyms": {
+      "sr": [
+        "rakija",
+        "vinjak",
+        "liker"
+      ],
+      "en": [
+        "brandy",
+        "dark rum",
+        "liqueur"
+      ]
+    },
+    "category": "other",
+    "isStaple": false
+  }
+]

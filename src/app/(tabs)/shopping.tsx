@@ -1,0 +1,145 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useMemo, useState } from 'react';
+import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
+
+import { Button, EmptyState, IconButton, T } from '@/components/ui';
+import { Radius, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+import { useLang } from '@/i18n';
+import { useCatalog } from '@/store/catalog';
+import { useShopping, type ShoppingItem } from '@/store/shopping';
+
+export default function ShoppingScreen() {
+  const c = useTheme();
+  const { t, loc } = useLang();
+  const { ingredientById, recipeById } = useCatalog();
+  const items = useShopping((s) => s.items);
+  const addText = useShopping((s) => s.addText);
+  const toggle = useShopping((s) => s.toggle);
+  const remove = useShopping((s) => s.remove);
+  const clearChecked = useShopping((s) => s.clearChecked);
+  const moveCheckedToPantry = useShopping((s) => s.moveCheckedToPantry);
+  const [text, setText] = useState('');
+
+  // Unchecked first, bought at the bottom; stable within each group.
+  const sorted = useMemo(() => [...items.filter((i) => !i.checked), ...items.filter((i) => i.checked)], [items]);
+  const anyChecked = items.some((i) => i.checked);
+
+  const nameOf = (i: ShoppingItem) =>
+    (i.ingredientId ? loc(ingredientById.get(i.ingredientId)?.name) : '') || i.text || i.ingredientId || '';
+
+  const submit = () => {
+    if (!text.trim()) return;
+    addText(text);
+    setText('');
+  };
+
+  const renderItem = ({ item }: { item: ShoppingItem }) => {
+    const name = nameOf(item);
+    const recipe = item.recipeId ? recipeById.get(item.recipeId) : undefined;
+    return (
+      <View style={[styles.row, { borderBottomColor: c.border }]}>
+        <Pressable
+          onPress={() => toggle(item.id)}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: item.checked }}
+          accessibilityLabel={name}
+          accessibilityHint={item.checked ? t('shopping.uncheck') : t('shopping.check')}
+          style={styles.rowMain}>
+          <Ionicons
+            name={item.checked ? 'checkbox' : 'square-outline'}
+            size={24}
+            color={item.checked ? c.success : c.textSecondary}
+          />
+          <View style={styles.rowText}>
+            <T
+              color={item.checked ? c.textSecondary : c.text}
+              style={item.checked ? styles.struck : undefined}
+              numberOfLines={2}>
+              {name}
+            </T>
+            {recipe ? (
+              <T variant="caption" numberOfLines={1}>
+                {t('shopping.forRecipe', { title: loc(recipe.title) })}
+              </T>
+            ) : null}
+          </View>
+        </Pressable>
+        <IconButton
+          icon="trash-outline"
+          size={20}
+          color={c.textSecondary}
+          label={t('shopping.removeLabel', { name })}
+          onPress={() => remove(item.id)}
+        />
+      </View>
+    );
+  };
+
+  return (
+    <View style={[styles.flex, { backgroundColor: c.background }]}>
+      <View style={styles.inputRow}>
+        <TextInput
+          value={text}
+          onChangeText={setText}
+          onSubmitEditing={submit}
+          placeholder={t('shopping.placeholder')}
+          placeholderTextColor={c.textSecondary}
+          returnKeyType="done"
+          submitBehavior="submit"
+          accessibilityLabel={t('shopping.placeholder')}
+          style={[styles.input, { backgroundColor: c.backgroundElement, color: c.text }]}
+        />
+        <Pressable
+          onPress={submit}
+          disabled={!text.trim()}
+          accessibilityRole="button"
+          accessibilityLabel={t('shopping.addLabel')}
+          style={({ pressed }) => [
+            styles.addBtn,
+            { backgroundColor: c.primary, opacity: !text.trim() ? 0.45 : pressed ? 0.75 : 1 },
+          ]}>
+          <Ionicons name="add" size={26} color={c.primaryText} />
+        </Pressable>
+      </View>
+
+      <FlatList
+        data={sorted}
+        keyExtractor={(i) => i.id}
+        renderItem={renderItem}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={[styles.listContent, !sorted.length && styles.grow]}
+        ListEmptyComponent={
+          <EmptyState icon="cart-outline" title={t('shopping.emptyTitle')} text={t('shopping.emptyText')} />
+        }
+        ListFooterComponent={
+          anyChecked ? (
+            <View style={styles.actions}>
+              <Button title={t('shopping.moveToPantry')} icon="basket-outline" onPress={moveCheckedToPantry} />
+              <Button title={t('shopping.clearBought')} icon="trash-outline" variant="ghost" onPress={clearChecked} />
+            </View>
+          ) : undefined
+        }
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  inputRow: { flexDirection: 'row', gap: Spacing.two, padding: Spacing.three, paddingBottom: Spacing.two },
+  input: { flex: 1, fontSize: 16, paddingHorizontal: Spacing.three, paddingVertical: 12, borderRadius: Radius.md },
+  addBtn: { width: 48, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
+  listContent: { paddingHorizontal: Spacing.three, paddingBottom: Spacing.six },
+  grow: { flexGrow: 1, justifyContent: 'center' },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    paddingVertical: Spacing.two,
+  },
+  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingVertical: Spacing.one },
+  rowText: { flex: 1 },
+  struck: { textDecorationLine: 'line-through' },
+  actions: { gap: Spacing.two, marginTop: Spacing.four },
+});

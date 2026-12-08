@@ -1,56 +1,62 @@
-# Welcome to your Expo app 👋
+# Šta da jedem? 🍳
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Mobilna aplikacija (Android + iPhone) koja od namirnica koje imaš predlaže jela, sa slikom i
+uputstvom, šta fali i čime može da se zameni. Ima i sekciju **Otkrij**, omiljena jela, listu za
+kupovinu i sopstvene recepte. Jezik je srpski (latinica), a engleski se bira u podešavanjima.
 
-## Get started
+## Pokretanje (razvoj)
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```powershell
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+- **Telefon:** instaliraj aplikaciju **Expo Go** (Play Store / App Store) i skeniraj QR kod iz terminala.
+  Telefon i računar treba da budu na istoj Wi-Fi mreži (ili koristi `npx expo start --tunnel`).
+- **Browser:** pritisni `w` u terminalu.
 
-### Other setup steps
+Provere:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```powershell
+npm test
+```
 
-## Learn more
+```powershell
+npm run typecheck
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Recepti i online dopuna (Supabase, besplatno)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Aplikacija ima ugrađene recepte (`assets/seed/`) i radi bez interneta. Novi recepti stižu iz
+Supabase baze pri svakom pokretanju.
 
-## Join the community
+Jednokratno podešavanje:
+1. Napravi nalog na https://supabase.com i novi projekat (Free plan).
+2. U **SQL Editor** nalepi sadržaj `supabase/schema.sql` i klikni **Run**.
+3. U **Project Settings → API Keys** kopiraj:
+   - `Project URL` i **Publishable key** (`sb_publishable_...`) u **`.env.local`** (po uzoru na `.env.example`);
+   - `Project URL` i **Secret key** (`sb_secret_...`) u **`tools/.env`** (po uzoru na `tools/.env.example`).
+     Ovaj ključ je tajan i ne deli se.
+4. Pošalji recepte u bazu: `python tools/upload.py`.
+5. Restartuj `npx expo start`. U aplikaciji, u Podešavanjima, klikni „Proveri nove recepte“.
 
-Join our community of developers creating universal apps.
+Napomena: besplatni projekat se pauzira ako niko ne otvori aplikaciju 7 dana. Ponovo ga pokreneš
+jednim klikom u Supabase panelu, a aplikacija u međuvremenu radi sa lokalnim receptima.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Kako se dodaju novi recepti (iz TheMealDB rezerve ili ručno): vidi `tools/README.md`.
+
+## Deljenje sa prijateljima
+
+- **Android:** napravi APK preko EAS-a (besplatan Expo nalog): `npx eas-cli@latest build -p android --profile preview`.
+- **iPhone:** bez plaćenog Apple Developer naloga nema samostalne instalacije. Prijatelji koriste
+  Expo Go (preko `npx expo start --tunnel` ili EAS Update).
+
+## Struktura
+
+- `src/app/`: ekrani (Expo Router)
+- `src/lib/matching.ts`: logika „šta mogu da skuvam“ (testovi su u `__tests__/`)
+- `src/store/`: stanje (namirnice, omiljeno, kupovina, moji recepti, katalog)
+- `src/i18n/`: prevodi interfejsa
+- `assets/seed/`: ugrađeni recepti, namirnice i zamene
+- `tools/`: Python skripte za preuzimanje, prevod, proveru i slanje recepata
+- `supabase/schema.sql`: šema baze
