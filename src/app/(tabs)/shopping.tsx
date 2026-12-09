@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { Button, EmptyState, IconButton, T } from '@/components/ui';
+import { Button, EmptyState, IconButton, PressableScale, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
@@ -90,17 +91,15 @@ export default function ShoppingScreen() {
           accessibilityLabel={t('shopping.placeholder')}
           style={[styles.input, { backgroundColor: c.backgroundElement, color: c.text }]}
         />
-        <Pressable
+        <PressableScale
           onPress={submit}
           disabled={!text.trim()}
           accessibilityRole="button"
           accessibilityLabel={t('shopping.addLabel')}
-          style={({ pressed }) => [
-            styles.addBtn,
-            { backgroundColor: c.primary, opacity: !text.trim() ? 0.45 : pressed ? 0.75 : 1 },
-          ]}>
-          <Ionicons name="add" size={26} color={c.primaryText} />
-        </Pressable>
+          accessibilityState={{ disabled: !text.trim() }}
+          style={[styles.addBtn, { backgroundColor: text.trim() ? c.primaryStrong : c.backgroundSelected }]}>
+          <Ionicons name="add" size={26} color={text.trim() ? c.primaryText : c.textSecondary} />
+        </PressableScale>
       </View>
 
       <FlatList
@@ -110,7 +109,20 @@ export default function ShoppingScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[styles.listContent, !sorted.length && styles.grow]}
         ListEmptyComponent={
-          <EmptyState icon="cart-outline" title={t('shopping.emptyTitle')} text={t('shopping.emptyText')} />
+          <EmptyState
+            icon="cart-outline"
+            title={t('shopping.emptyTitle')}
+            text={t('shopping.emptyText')}
+            action={
+              <Button
+                title={t('shopping.emptyAction')}
+                icon="basket-outline"
+                variant="secondary"
+                onPress={() => router.navigate('/')}
+                style={{ marginTop: Spacing.two }}
+              />
+            }
+          />
         }
         ListFooterComponent={
           anyChecked ? (
@@ -129,7 +141,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   inputRow: { flexDirection: 'row', gap: Spacing.two, padding: Spacing.three, paddingBottom: Spacing.two },
   input: { flex: 1, fontSize: 16, paddingHorizontal: Spacing.three, paddingVertical: 12, borderRadius: Radius.md },
-  addBtn: { width: 48, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
+  addBtn: { width: 48, flex: 1, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
   listContent: { paddingHorizontal: Spacing.three, paddingBottom: Spacing.six },
   grow: { flexGrow: 1, justifyContent: 'center' },
   row: {

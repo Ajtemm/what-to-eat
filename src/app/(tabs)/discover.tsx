@@ -1,11 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { memo, useCallback, useMemo, useState, type ReactNode } from 'react';
-import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { FlatList, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { RecipeCard } from '@/components/recipe-card';
 import { RecipeImage } from '@/components/recipe-image';
-import { Button, Chip, EmptyState, IconButton, SectionHeader, T } from '@/components/ui';
+import { Button, Chip, EmptyState, IconButton, PressableScale, SectionHeader, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
@@ -213,24 +213,25 @@ function BrowseHeaderView({
       {dayPick ? (
         <>
           <SectionHeader title={t('discover.dishOfTheDay')} />
-          <Pressable
+          <PressableScale
             onPress={() => openRecipe(dayPick.id)}
             accessibilityRole="button"
             accessibilityLabel={`${t('discover.dishOfTheDay')}: ${loc(dayPick.title)}`}
-            style={({ pressed }) => [styles.hero, { backgroundColor: c.card, borderColor: c.border, opacity: pressed ? 0.9 : 1 }]}>
-            <View style={styles.heroImage}>
-              <RecipeImage uri={dayPick.imageUrl} category={dayPick.category} />
-            </View>
-            <View style={styles.heroBody}>
-              <T variant="subtitle" numberOfLines={2}>{loc(dayPick.title)}</T>
+            style={[styles.hero, { backgroundColor: c.card, borderColor: c.border }]}>
+            <RecipeImage uri={dayPick.imageUrl} category={dayPick.category} />
+            {/* Title on a dark scrim over the photo: reads as a featured dish, not one more card. */}
+            <View style={styles.heroScrim}>
+              <T variant="subtitle" color="#FFFFFF" numberOfLines={2}>
+                {loc(dayPick.title)}
+              </T>
               <View style={styles.meta}>
-                <Ionicons name="time-outline" size={14} color={c.textSecondary} />
-                <T variant="small">
+                <Ionicons name="time-outline" size={14} color="rgba(255,255,255,0.85)" />
+                <T variant="small" color="rgba(255,255,255,0.85)">
                   {t('minutes', { count: dayPick.timeMin })} · {t(`difficulty.${dayPick.difficulty}`)} · {cuisineLabel(dayPick.cuisine)}
                 </T>
               </View>
             </View>
-          </Pressable>
+          </PressableScale>
         </>
       ) : null}
 
@@ -267,9 +268,17 @@ const styles = StyleSheet.create({
     minHeight: 46,
   },
   searchInput: { flex: 1, fontSize: 16, paddingVertical: 10 },
-  hero: { borderRadius: Radius.lg, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  heroImage: { width: '100%', height: 200 },
-  heroBody: { padding: Spacing.three, gap: Spacing.one },
+  hero: { height: 260, borderRadius: Radius.lg, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  heroScrim: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    padding: Spacing.three,
+    paddingTop: Spacing.four,
+    gap: Spacing.one,
+    backgroundColor: 'rgba(0,0,0,0.55)',
+  },
   meta: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one, flexWrap: 'wrap' },
   chips: { gap: Spacing.two, paddingRight: Spacing.three },
 });

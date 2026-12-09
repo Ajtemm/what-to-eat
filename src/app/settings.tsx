@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button, SectionHeader, T } from '@/components/ui';
+import { Button, SectionHeader, Segmented, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
@@ -66,21 +66,13 @@ export default function SettingsScreen() {
     <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.flex, { backgroundColor: c.background }]}>
       <ScrollView contentContainerStyle={styles.content}>
         <SectionHeader title={t('settings.language')} />
-        <View style={[styles.segmented, { backgroundColor: c.backgroundElement }]} accessibilityRole="radiogroup">
-          {LANGS.map((l) => {
-            const active = lang === l.key;
-            return (
-              <Pressable
-                key={l.key}
-                onPress={() => setLang(l.key)}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: active }}
-                style={[styles.segment, active && { backgroundColor: c.card }]}>
-                <Text style={[styles.segmentText, { color: active ? c.text : c.textSecondary }]}>{l.label}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
+        <Segmented
+          options={LANGS}
+          value={lang}
+          onChange={setLang}
+          role="radiogroup"
+          label={t('settings.language')}
+        />
 
         <SectionHeader title={t('settings.preferences')} />
         {toggleRow(t('settings.assumeStaples'), assumeStaples, setAssumeStaples)}
@@ -128,9 +120,6 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { padding: Spacing.three, paddingTop: 0, paddingBottom: Spacing.six },
-  segmented: { flexDirection: 'row', padding: Spacing.one, borderRadius: Radius.md },
-  segment: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: Radius.sm },
-  segmentText: { fontSize: 15, fontWeight: '700' },
   toggleRow: {
     flexDirection: 'row',
     alignItems: 'center',

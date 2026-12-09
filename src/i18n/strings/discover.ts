@@ -20,6 +20,7 @@ export const discoverStrings = {
       segMine: 'Moji recepti',
       emptyTitle: 'Još nemaš omiljenih jela',
       emptyText: 'Dodirni srce na receptu i on će se pojaviti ovde.',
+      emptyAction: 'Otkrij recepte',
       addMine: 'Dodaj svoj recept',
       mineEmptyTitle: 'Nemaš svojih recepata',
       mineEmptyText: 'Zapiši omiljeni porodični recept. Tvoji recepti se čuvaju samo na ovom telefonu.',
@@ -69,6 +70,7 @@ export const discoverStrings = {
       moveToPantry: 'Kupljeno → u moje namirnice',
       emptyTitle: 'Spisak za kupovinu je prazan',
       emptyText: 'Dodaj stvari ručno ili iz recepta kome nešto fali.',
+      emptyAction: 'Pronađi jela',
     },
     settings: {
       language: 'Jezik',
@@ -111,6 +113,7 @@ export const discoverStrings = {
       segMine: 'My recipes',
       emptyTitle: 'No favorites yet',
       emptyText: 'Tap the heart on a recipe and it will show up here.',
+      emptyAction: 'Discover recipes',
       addMine: 'Add your recipe',
       mineEmptyTitle: 'No recipes of your own',
       mineEmptyText: 'Write down a favorite family recipe. Your recipes are stored only on this phone.',
@@ -160,6 +163,7 @@ export const discoverStrings = {
       moveToPantry: 'Bought → to my pantry',
       emptyTitle: 'Your shopping list is empty',
       emptyText: 'Add items by hand or from a recipe that is missing something.',
+      emptyAction: 'Find dishes',
     },
     settings: {
       language: 'Language',

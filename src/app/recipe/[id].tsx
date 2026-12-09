@@ -1,11 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { RecipeImage } from '@/components/recipe-image';
-import { Button, Chip, EmptyState, IconButton, SectionHeader, T, type IconName } from '@/components/ui';
+import { Button, Chip, EmptyState, HeartIcon, SectionHeader, T, type IconName } from '@/components/ui';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
@@ -120,12 +120,14 @@ function RecipeDetail({ recipe }: { recipe: Recipe }) {
         options={{
           title: '',
           headerRight: () => (
-            <IconButton
-              icon={fav ? 'heart' : 'heart-outline'}
-              color={fav ? c.primary : c.text}
-              label={fav ? t('card.removeFavorite') : t('card.addFavorite')}
+            <Pressable
               onPress={() => useFavorites.getState().toggle(recipe.id)}
-            />
+              accessibilityRole="button"
+              accessibilityLabel={fav ? t('card.removeFavorite') : t('card.addFavorite')}
+              hitSlop={10}
+              style={styles.headerHeart}>
+              <HeartIcon fav={fav} size={22} color={fav ? c.primary : c.text} />
+            </Pressable>
           ),
         }}
       />
@@ -201,7 +203,9 @@ function RecipeDetail({ recipe }: { recipe: Recipe }) {
                       </T>
                     ) : null}
                   </View>
-                  <T variant="small">{loc(ing.amount)}</T>
+                  <T variant="small" style={styles.amount}>
+                    {loc(ing.amount)}
+                  </T>
                 </View>
               );
             })}
@@ -225,7 +229,7 @@ function RecipeDetail({ recipe }: { recipe: Recipe }) {
             steps.map((step, i) => (
               <View key={i} style={styles.step} accessibilityLabel={`${t('recipe.stepNumber', { n: i + 1 })}. ${step}`}>
                 <View style={[styles.stepNum, { backgroundColor: c.primarySoft }]}>
-                  <T variant="small" color={c.primary} style={styles.bold}>
+                  <T variant="small" color={c.primaryStrong} style={styles.bold}>
                     {i + 1}
                   </T>
                 </View>
@@ -281,7 +285,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: 10,
   },
+  headerHeart: { padding: Spacing.one },
   statusIcon: { width: 22, alignItems: 'center' },
+  // Long amounts ("1 kašičica kajenskog bibera") wrap here instead of squeezing the ingredient name.
+  amount: { maxWidth: '40%', textAlign: 'right' },
   shopButton: { marginTop: Spacing.two },
   step: { flexDirection: 'row', gap: Spacing.three, marginBottom: Spacing.three },
   stepNum: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },

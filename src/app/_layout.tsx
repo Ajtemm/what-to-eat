@@ -29,7 +29,13 @@ export default function RootLayout() {
         ...base,
         colors: { ...base.colors, primary: c.primary, background: c.background, card: c.background, text: c.text, border: c.border },
       }}>
-      <Stack screenOptions={{ headerTintColor: c.text, headerShadowVisible: false, headerBackButtonDisplayMode: 'minimal' }}>
+      <Stack
+        screenOptions={{
+          headerTintColor: c.text,
+          headerShadowVisible: false,
+          headerBackButtonDisplayMode: 'minimal',
+          headerTitleStyle: { fontWeight: '800' },
+        }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="results" options={{ title: t('results.title') }} />
         <Stack.Screen name="recipe/[id]" options={{ title: '' }} />

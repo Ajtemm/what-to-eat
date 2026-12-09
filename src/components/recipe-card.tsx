@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Chip, T } from '@/components/ui';
+import { Chip, HeartIcon, PressableScale, T } from '@/components/ui';
 import { RecipeImage } from '@/components/recipe-image';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -29,19 +29,16 @@ export function RecipeCard({
   const c = useTheme();
   const { t, loc } = useLang();
   const { ingredientById } = useCatalog();
-  const fav = useIsFavorite(recipe.id);
-  const toggleFav = useFavorites((s) => s.toggle);
-
   const missingNames = match?.toBuy.map((id) => loc(ingredientById.get(id)?.name) || id) ?? [];
   const tile = variant === 'tile';
 
   return (
-    <View style={[tile ? styles.tile : styles.row, { backgroundColor: c.card, borderColor: c.border }]}>
-      <Pressable
+    <View style={tile ? styles.tileOuter : styles.rowOuter}>
+      <PressableScale
         onPress={() => router.push({ pathname: '/recipe/[id]', params: { id: recipe.id } })}
         accessibilityRole="button"
         accessibilityLabel={loc(recipe.title)}
-        style={({ pressed }) => [tile ? styles.tileInner : styles.rowInner, { opacity: pressed ? 0.85 : 1 }]}>
+        style={[styles.card, tile ? styles.tileInner : styles.rowInner, { backgroundColor: c.card, borderColor: c.border }]}>
         <RecipeImage
           uri={recipe.imageUrl}
           category={recipe.category}
@@ -74,37 +71,38 @@ export function RecipeCard({
             </View>
           ) : null}
         </View>
-      </Pressable>
+      </PressableScale>
       {/* Sibling of the card button (not nested) so web doesn't get <button> inside <button>. */}
-      <Pressable
-        onPress={() => toggleFav(recipe.id)}
-        hitSlop={8}
-        accessibilityRole="button"
-        accessibilityLabel={fav ? t('card.removeFavorite') : t('card.addFavorite')}
-        style={[styles.heart, { backgroundColor: c.card }]}>
-        <Ionicons name={fav ? 'heart' : 'heart-outline'} size={18} color={fav ? c.primary : c.text} />
-      </Pressable>
+      <FavButton id={recipe.id} />
     </View>
   );
 }
 
+/** Heart toggle laid over the card's photo. */
+function FavButton({ id }: { id: string }) {
+  const c = useTheme();
+  const { t } = useLang();
+  const fav = useIsFavorite(id);
+  const toggleFav = useFavorites((s) => s.toggle);
+  return (
+      <Pressable
+        onPress={() => toggleFav(id)}
+        hitSlop={8}
+        accessibilityRole="button"
+        accessibilityLabel={fav ? t('card.removeFavorite') : t('card.addFavorite')}
+        style={[styles.heart, { backgroundColor: c.card }]}>
+        <HeartIcon fav={fav} size={18} color={fav ? c.primary : c.text} />
+      </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
-  row: {
-    borderRadius: Radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    overflow: 'hidden',
-    marginBottom: Spacing.three,
-  },
+  card: { borderRadius: Radius.md, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  rowOuter: { marginBottom: Spacing.three },
   rowInner: { flexDirection: 'row' },
   rowImage: { width: 112, minHeight: 112, alignSelf: 'stretch' },
   tileInner: {},
-  tile: {
-    width: 180,
-    borderRadius: Radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    overflow: 'hidden',
-    marginRight: Spacing.three,
-  },
+  tileOuter: { width: 180, marginRight: Spacing.three },
   tileImage: { width: '100%', height: 120 },
   body: { flex: 1, padding: Spacing.three, gap: Spacing.one },
   meta: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one },

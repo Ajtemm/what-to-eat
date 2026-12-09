@@ -64,7 +64,7 @@ export default function ResultsScreen() {
                 onPress={() => setFiltersOpen(true)}
               />
               {activeCount > 0 ? (
-                <View style={[styles.badge, { backgroundColor: c.primary }]} pointerEvents="none">
+                <View style={[styles.badge, { backgroundColor: c.primaryStrong }]} pointerEvents="none">
                   <T variant="caption" color={c.primaryText} style={styles.badgeText}>
                     {activeCount}
                   </T>

@@ -1,6 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { ComponentProps, ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { useState, type ComponentProps, type ReactNode } from 'react';
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type PressableProps,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native';
+import Animated, { cubicBezier, useReducedMotion, type CSSAnimationProperties } from 'react-native-reanimated';
 
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -30,6 +41,67 @@ export function T({
   );
 }
 
+/**
+ * Pressable with subtle press-in feedback: 3% scale-down over 120ms (Reanimated CSS transition, UI thread).
+ * `style` styles the visible (animated) box.
+ */
+export function PressableScale({
+  style,
+  children,
+  disabled,
+  ...props
+}: Omit<PressableProps, 'style' | 'children'> & { style?: StyleProp<ViewStyle>; children: ReactNode }) {
+  const [pressed, setPressed] = useState(false);
+  return (
+    <Pressable
+      {...props}
+      disabled={disabled}
+      pressRetentionOffset={16}
+      onPressIn={(e) => {
+        setPressed(true);
+        props.onPressIn?.(e);
+      }}
+      onPressOut={(e) => {
+        setPressed(false);
+        props.onPressOut?.(e);
+      }}>
+      <Animated.View style={[styles.scaleBox, style, pressed && !disabled && styles.scalePressed]}>
+        {children}
+      </Animated.View>
+    </Pressable>
+  );
+}
+
+/**
+ * Heart icon that gives a short "pop" when it turns on (only on change, never on mount).
+ * Skipped with system reduced motion.
+ */
+// Plain object, not StyleSheet.create: react-native-web's StyleSheet rejects `animationName`; Reanimated handles it.
+const HEART_POP: CSSAnimationProperties = {
+  animationName: {
+    '0%': { transform: [{ scale: 1 }] },
+    '40%': { transform: [{ scale: 1.3 }] },
+    '100%': { transform: [{ scale: 1 }] },
+  },
+  animationDuration: '280ms',
+  animationTimingFunction: cubicBezier(0.23, 1, 0.32, 1),
+};
+
+export function HeartIcon({ fav, size, color }: { fav: boolean; size: number; color: string }) {
+  const reduced = useReducedMotion();
+  const [prevFav, setPrevFav] = useState(fav);
+  const [pops, setPops] = useState(0);
+  if (fav !== prevFav) {
+    setPrevFav(fav);
+    if (fav && !reduced) setPops((n) => n + 1);
+  }
+  return (
+    <Animated.View key={pops} style={pops > 0 ? HEART_POP : undefined}>
+      <Ionicons name={fav ? 'heart' : 'heart-outline'} size={size} color={color} />
+    </Animated.View>
+  );
+}
+
 /** Pill chip used for ingredients, filters and tags. */
 export function Chip({
   label,
@@ -48,27 +120,30 @@ export function Chip({
 }) {
   const c = useTheme();
   const bg = selected
-    ? c.primary
+    ? c.primaryStrong
     : tone === 'success'
       ? c.successSoft
       : tone === 'warning'
         ? c.warningSoft
         : c.backgroundElement;
   const fg = selected ? c.primaryText : tone === 'success' ? c.success : tone === 'warning' ? c.warning : c.text;
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={!onPress}
-      accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityState={{ selected }}
-      style={({ pressed }) => [
-        styles.chip,
-        small && styles.chipSmall,
-        { backgroundColor: bg, opacity: pressed ? 0.7 : 1 },
-      ]}>
+  const content = (
+    <>
       {icon ? <Ionicons name={icon} size={small ? 12 : 14} color={fg} /> : null}
       <Text style={[small ? styles.chipTextSmall : styles.chipText, { color: fg }]}>{label}</Text>
-    </Pressable>
+    </>
+  );
+  if (!onPress) {
+    return <View style={[styles.chip, small && styles.chipSmall, { backgroundColor: bg }]}>{content}</View>;
+  }
+  return (
+    <PressableScale
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      style={[styles.chip, small && styles.chipSmall, { backgroundColor: bg }]}>
+      {content}
+    </PressableScale>
   );
 }
 
@@ -90,22 +165,38 @@ export function Button({
   style?: StyleProp<ViewStyle>;
 }) {
   const c = useTheme();
-  const bg = variant === 'primary' ? c.primary : variant === 'secondary' ? c.primarySoft : 'transparent';
-  const fg = variant === 'primary' ? c.primaryText : variant === 'danger' ? c.danger : c.primary;
+  // Disabled = neutral grey (not a faded orange, which reads as a muddy brown in dark mode).
+  const bg = disabled
+    ? variant === 'ghost' || variant === 'danger'
+      ? 'transparent'
+      : c.backgroundSelected
+    : variant === 'primary'
+      ? c.primaryStrong
+      : variant === 'secondary'
+        ? c.primarySoft
+        : 'transparent';
+  const fg = disabled
+    ? c.textSecondary
+    : variant === 'primary'
+      ? c.primaryText
+      : variant === 'danger'
+        ? c.danger
+        : c.primaryStrong;
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       disabled={disabled || loading}
       accessibilityRole="button"
-      style={({ pressed }) => [
+      accessibilityState={{ disabled: Boolean(disabled || loading), busy: Boolean(loading) }}
+      style={[
         styles.button,
-        { backgroundColor: bg, opacity: disabled ? 0.45 : pressed ? 0.75 : 1 },
-        variant === 'danger' && { borderWidth: 1, borderColor: c.danger },
+        { backgroundColor: bg },
+        variant === 'danger' && { borderWidth: 1, borderColor: disabled ? c.border : c.danger },
         style,
       ]}>
       {loading ? <ActivityIndicator color={fg} /> : icon ? <Ionicons name={icon} size={18} color={fg} /> : null}
       <Text style={[styles.buttonText, { color: fg }]}>{title}</Text>
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -140,6 +231,54 @@ export function SectionHeader({ title, action }: { title: string; action?: React
     <View style={styles.sectionHeader}>
       <T variant="subtitle">{title}</T>
       {action}
+    </View>
+  );
+}
+
+/**
+ * Two-or-more option switch (language, Favorites / My recipes).
+ * role="tablist" for switching views, "radiogroup" for picking a setting.
+ */
+export function Segmented<K extends string>({
+  options,
+  value,
+  onChange,
+  role = 'radiogroup',
+  label,
+  style,
+}: {
+  options: { key: K; label: string }[];
+  value: K;
+  onChange: (key: K) => void;
+  role?: 'tablist' | 'radiogroup';
+  label?: string;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const c = useTheme();
+  return (
+    <View
+      style={[styles.segmented, { backgroundColor: c.backgroundElement, borderColor: c.border }, style]}
+      accessibilityRole={role}
+      accessibilityLabel={label}>
+      {options.map((o) => {
+        const active = o.key === value;
+        return (
+          <Pressable
+            key={o.key}
+            onPress={() => onChange(o.key)}
+            accessibilityRole={role === 'tablist' ? 'tab' : 'radio'}
+            accessibilityLabel={o.label}
+            accessibilityState={role === 'tablist' ? { selected: active } : { checked: active }}
+            style={[
+              styles.segment,
+              active && { backgroundColor: c.primarySoft, borderColor: c.primaryStrong, borderWidth: 1 },
+            ]}>
+            <Text style={[styles.segmentText, { color: active ? c.primaryStrong : c.textSecondary }]}>
+              {o.label}
+            </Text>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
@@ -191,11 +330,34 @@ const styles = StyleSheet.create({
   buttonText: { fontSize: 16, fontWeight: '700' },
   iconButton: { padding: Spacing.one },
   sectionHeader: {
+    minHeight: 32,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginTop: Spacing.four,
     marginBottom: Spacing.two,
   },
+  scaleBox: {
+    transform: [{ scale: 1 }],
+    transitionProperty: 'transform',
+    transitionDuration: '120ms',
+    transitionTimingFunction: 'cubic-bezier(0.23, 1, 0.32, 1)',
+  },
+  scalePressed: { transform: [{ scale: 0.97 }] },
+  segmented: {
+    flexDirection: 'row',
+    padding: Spacing.one,
+    borderRadius: Radius.md,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  segment: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 10,
+    borderRadius: Radius.sm,
+    borderWidth: 1,
+    borderColor: 'transparent',
+  },
+  segmentText: { fontSize: 15, fontWeight: '700' },
   empty: { alignItems: 'center', justifyContent: 'center', gap: Spacing.two, padding: Spacing.five },
 });

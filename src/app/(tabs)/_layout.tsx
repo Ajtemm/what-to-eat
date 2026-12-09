@@ -55,7 +55,7 @@ export default function TabsLayout() {
         options={{
           title: t('tabs.shopping'),
           tabBarBadge: toBuy > 0 ? toBuy : undefined,
-          tabBarBadgeStyle: { backgroundColor: c.primary, color: c.primaryText },
+          tabBarBadgeStyle: { backgroundColor: c.primaryStrong, color: c.primaryText },
           tabBarIcon: ({ color, size }) => <Ionicons name="cart-outline" color={color as string} size={size} />,
         }}
       />

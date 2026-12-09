@@ -1,10 +1,10 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
 import { RecipeCard } from '@/components/recipe-card';
-import { Button, EmptyState, T } from '@/components/ui';
-import { Radius, Spacing } from '@/constants/theme';
+import { Button, EmptyState, Segmented, T } from '@/components/ui';
+import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
 import { useCatalog } from '@/store/catalog';
@@ -36,21 +36,7 @@ export default function FavoritesScreen() {
 
   return (
     <View style={[styles.flex, { backgroundColor: c.background }]}>
-      <View style={[styles.segmented, { backgroundColor: c.backgroundElement }]} accessibilityRole="tablist">
-        {segments.map((s) => {
-          const active = segment === s.key;
-          return (
-            <Pressable
-              key={s.key}
-              onPress={() => setSegment(s.key)}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: active }}
-              style={[styles.segment, active && { backgroundColor: c.card }]}>
-              <Text style={[styles.segmentText, { color: active ? c.text : c.textSecondary }]}>{s.label}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      <Segmented options={segments} value={segment} onChange={setSegment} role="tablist" style={styles.segmented} />
 
       {segment === 'favorites' ? (
         <FlatList
@@ -60,7 +46,20 @@ export default function FavoritesScreen() {
           renderItem={({ item }) => <RecipeCard recipe={item} />}
           contentContainerStyle={[styles.listContent, !favorites.length && styles.grow]}
           ListEmptyComponent={
-            <EmptyState icon="heart-outline" title={t('favorites.emptyTitle')} text={t('favorites.emptyText')} />
+            <EmptyState
+              icon="heart-outline"
+              title={t('favorites.emptyTitle')}
+              text={t('favorites.emptyText')}
+              action={
+                <Button
+                  title={t('favorites.emptyAction')}
+                  icon="compass-outline"
+                  variant="secondary"
+                  onPress={() => router.navigate('/discover')}
+                  style={{ marginTop: Spacing.two }}
+                />
+              }
+            />
           }
         />
       ) : (
@@ -96,15 +95,7 @@ export default function FavoritesScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  segmented: {
-    flexDirection: 'row',
-    margin: Spacing.three,
-    marginBottom: 0,
-    padding: Spacing.one,
-    borderRadius: Radius.md,
-  },
-  segment: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: Radius.sm },
-  segmentText: { fontSize: 15, fontWeight: '700' },
+  segmented: { margin: Spacing.three, marginBottom: 0 },
   listContent: { padding: Spacing.three, paddingBottom: Spacing.six },
   grow: { flexGrow: 1, justifyContent: 'center' },
   mineHeader: { gap: Spacing.two, marginBottom: Spacing.three },

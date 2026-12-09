@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -31,10 +31,12 @@ export function FilterSheet({ visible, onClose }: { visible: boolean; onClose: (
   const setFilters = useSettings((s) => s.setFilters);
   const [draft, setDraft] = useState<RecipeFilters>(filters);
 
-  // Start from the saved filters every time the sheet opens.
-  useEffect(() => {
+  // Start from the saved filters every time the sheet opens (state adjusted during render, no effect).
+  const [wasVisible, setWasVisible] = useState(visible);
+  if (visible !== wasVisible) {
+    setWasVisible(visible);
     if (visible) setDraft(filters);
-  }, [visible, filters]);
+  }
 
   const apply = () => {
     setFilters(draft);

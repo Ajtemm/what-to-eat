@@ -167,19 +167,32 @@ export default function PantryScreen() {
           title={t('pantry.have', { count: pantry.length })}
           action={
             pantry.length > 0 ? (
-              <Button title={t('pantry.clearAll')} variant="ghost" onPress={() => usePantry.getState().clear()} />
+              <Button
+                title={t('pantry.clearAll')}
+                variant="ghost"
+                onPress={() => usePantry.getState().clear()}
+                style={styles.clearButton}
+              />
             ) : null
           }
         />
-        {pantry.length === 0 ? (
-          <T variant="small">{t('pantry.emptyPantry')}</T>
-        ) : (
-          <View style={styles.chips}>
-            {pantry.map((id) => (
-              <Chip key={id} label={nameOf(id)} selected icon="close" onPress={() => togglePantry(id)} />
-            ))}
-          </View>
-        )}
+        {/* One fixed-height row (scrolls sideways) so picking ingredients never pushes the list below. */}
+        <View style={styles.haveRow}>
+          {pantry.length === 0 ? (
+            <T variant="small">{t('pantry.emptyPantry')}</T>
+          ) : (
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={styles.bleed}
+              contentContainerStyle={styles.hScroll}
+              keyboardShouldPersistTaps="handled">
+              {[...pantry].reverse().map((id) => (
+                <Chip key={id} label={nameOf(id)} selected icon="close" onPress={() => togglePantry(id)} />
+              ))}
+            </ScrollView>
+          )}
+        </View>
 
         <View style={[styles.switchRow, { borderColor: c.border }]}>
           <T variant="small" style={styles.flex}>
@@ -204,7 +217,8 @@ export default function PantryScreen() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.categoryBar}
+          style={styles.bleed}
+          contentContainerStyle={[styles.hScroll, styles.categoryBar]}
           keyboardShouldPersistTaps="handled">
           {categories.map((k) => (
             <Chip
@@ -287,7 +301,12 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   note: { marginBottom: Spacing.two },
-  categoryBar: { gap: Spacing.two, paddingBottom: Spacing.three },
+  // Horizontal rows run edge to edge (Android pattern) so a cut-off chip reads as "scrolls sideways".
+  bleed: { marginHorizontal: -Spacing.three },
+  hScroll: { gap: Spacing.two, paddingHorizontal: Spacing.three, alignItems: 'center' },
+  haveRow: { minHeight: 40, justifyContent: 'center' },
+  clearButton: { paddingVertical: Spacing.one, paddingHorizontal: Spacing.two },
+  categoryBar: { paddingBottom: Spacing.three },
   footer: {
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
