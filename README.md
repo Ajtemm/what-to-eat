@@ -45,11 +45,20 @@ jednim klikom u Supabase panelu, a aplikacija u međuvremenu radi sa lokalnim re
 
 Kako se dodaju novi recepti (iz TheMealDB rezerve ili ručno): vidi `tools/README.md`.
 
-## Deljenje sa prijateljima
+## Instalacija na telefon i ažuriranja
 
-- **Android:** napravi APK preko EAS-a (besplatan Expo nalog): `npx eas-cli@latest build -p android --profile preview`.
-- **iPhone:** bez plaćenog Apple Developer naloga nema samostalne instalacije. Prijatelji koriste
-  Expo Go (preko `npx expo start --tunnel` ili EAS Update).
+- **Android aplikacija (APK):** pravi se u oblaku preko EAS-a (besplatan Expo nalog):
+  `npm run build:android`. Link za instalaciju se vidi na expo.dev → projekat → Builds.
+  Isti link šalješ prijateljima sa Androidom.
+- **Ažuriranje bez reinstalacije:** posle izmene koda pokreni `npm run update -- "opis izmene"`.
+  Telefoni preuzmu novu verziju pri otvaranju aplikacije, a primene je pri sledećem pokretanju
+  (zatvori je i otvori ponovo).
+- **Kada ipak treba nov APK:** nova biblioteka sa nativnim delom, promena ikonice, naziva ili
+  dozvola u `app.json`, nova verzija Expo SDK-a. Tada povećaj `version` (npr. 1.1.0) i
+  `android.versionCode` u `app.json`, pa pokreni `npm run build:android`.
+- **Novi recepti** ne traže ni ažuriranje ni APK: stižu iz Supabase-a (vidi `tools/README.md`).
+- **iPhone:** bez plaćenog Apple Developer naloga nema samostalne instalacije; prijatelji sa iPhone-om
+  mogu koristiti Expo Go.
 
 ## Struktura
 
