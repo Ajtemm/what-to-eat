@@ -11,7 +11,7 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
-import Animated, { cubicBezier, useReducedMotion, type CSSAnimationProperties } from 'react-native-reanimated';
+import Animated, { cubicBezier, useReducedMotion, type CSSAnimationProperties, type CSSTransitionProperties } from 'react-native-reanimated';
 
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -65,12 +65,21 @@ export function PressableScale({
         setPressed(false);
         props.onPressOut?.(e);
       }}>
-      <Animated.View style={[styles.scaleBox, style, pressed && !disabled && styles.scalePressed]}>
+      <Animated.View style={[SCALE_BOX, style, pressed && !disabled && styles.scalePressed]}>
         {children}
       </Animated.View>
     </Pressable>
   );
 }
+
+// Plain object with cubicBezier(): on Android/iOS Reanimated throws on a 'cubic-bezier(...)' string
+// (only predefined names like 'ease-out' are valid strings), which crashed the app on launch.
+const SCALE_BOX: CSSTransitionProperties & Pick<ViewStyle, 'transform'> = {
+  transform: [{ scale: 1 }],
+  transitionProperty: 'transform',
+  transitionDuration: '120ms',
+  transitionTimingFunction: cubicBezier(0.23, 1, 0.32, 1),
+};
 
 /**
  * Heart icon that gives a short "pop" when it turns on (only on change, never on mount).
@@ -336,12 +345,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: Spacing.four,
     marginBottom: Spacing.two,
-  },
-  scaleBox: {
-    transform: [{ scale: 1 }],
-    transitionProperty: 'transform',
-    transitionDuration: '120ms',
-    transitionTimingFunction: 'cubic-bezier(0.23, 1, 0.32, 1)',
   },
   scalePressed: { transform: [{ scale: 0.97 }] },
   segmented: {
