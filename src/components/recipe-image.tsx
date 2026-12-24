@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useTheme } from '@/hooks/use-theme';
+import { thumbUrl } from '@/lib/image-url';
 import type { RecipeCategory } from '@/types';
 
 const EMOJI: Record<RecipeCategory, string> = {
@@ -20,36 +21,39 @@ const EMOJI: Record<RecipeCategory, string> = {
 /**
  * Recipe photo with an emoji placeholder when there is no image.
  * `style` sizes the box (width/height); the image always fills it.
+ * `small` loads the light copy (lists). A big photo shows that copy first, so it's never empty on opening.
  */
 export function RecipeImage({
   uri,
   category,
   style,
+  small,
 }: {
   uri: string | null;
   category: RecipeCategory;
   style?: StyleProp<ViewStyle>;
+  small?: boolean;
 }) {
   const c = useTheme();
-  // Track which URL finished loading, so a recycled cell with a new URL shows the placeholder again.
-  const [loadedUri, setLoadedUri] = useState<string | null>(null);
-  const showEmoji = !uri || loadedUri !== uri;
+  // Set when the light copy can't be loaded: then the original is used.
+  const [noThumb, setNoThumb] = useState<string | null>(null);
+  const thumb = uri && noThumb !== uri ? thumbUrl(uri) : uri;
   return (
-    <View style={[styles.box, { backgroundColor: c.primarySoft }, style]}>
+    <View style={[styles.box, { backgroundColor: c.shelf }, style]}>
       {/* Emoji sits underneath: it is the placeholder while the photo loads (or if it fails). */}
-      {showEmoji ? (
-        <Text style={[styles.emoji, uri ? styles.emojiLoading : null]} accessible={false}>
-          {EMOJI[category] ?? '🍽️'}
-        </Text>
-      ) : null}
+      <Text style={[styles.emoji, uri ? styles.emojiLoading : null]} accessible={false}>
+        {EMOJI[category] ?? '🍽️'}
+      </Text>
       {uri ? (
         <Image
-          source={{ uri }}
+          source={{ uri: small && thumb ? thumb : uri }}
+          placeholder={!small && thumb !== uri ? { uri: thumb ?? undefined } : undefined}
+          placeholderContentFit="cover"
           style={StyleSheet.absoluteFill}
           contentFit="cover"
-          transition={200}
-          cachePolicy="disk"
-          onLoad={() => setLoadedUri(uri)}
+          transition={{ duration: 200, skipOnCacheHit: 'all' }}
+          cachePolicy="memory-disk"
+          onError={small && thumb !== uri ? () => setNoThumb(uri) : undefined}
         />
       ) : null}
     </View>

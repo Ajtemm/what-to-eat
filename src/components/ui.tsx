@@ -12,8 +12,9 @@ import {
   type ViewStyle,
 } from 'react-native';
 import Animated, { cubicBezier, useReducedMotion, type CSSAnimationProperties, type CSSTransitionProperties } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Radius, Spacing } from '@/constants/theme';
+import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -52,9 +53,12 @@ export function PressableScale({
   ...props
 }: Omit<PressableProps, 'style' | 'children'> & { style?: StyleProp<ViewStyle>; children: ReactNode }) {
   const [pressed, setPressed] = useState(false);
+  // How the button sits in its row belongs to the outer box; the inner (scaling) box then fills it.
+  const { flex, alignSelf, width, maxWidth, ...inner } = StyleSheet.flatten(style) ?? {};
   return (
     <Pressable
       {...props}
+      style={{ flex, alignSelf, width, maxWidth }}
       disabled={disabled}
       pressRetentionOffset={16}
       onPressIn={(e) => {
@@ -65,7 +69,7 @@ export function PressableScale({
         setPressed(false);
         props.onPressOut?.(e);
       }}>
-      <Animated.View style={[SCALE_BOX, style, pressed && !disabled && styles.scalePressed]}>
+      <Animated.View style={[SCALE_BOX, inner, pressed && !disabled && styles.scalePressed]}>
         {children}
       </Animated.View>
     </Pressable>
@@ -104,9 +108,12 @@ export function HeartIcon({ fav, size, color }: { fav: boolean; size: number; co
     setPrevFav(fav);
     if (fav && !reduced) setPops((n) => n + 1);
   }
+  const icon = <Ionicons name={fav ? 'heart' : 'heart-outline'} size={size} color={color} />;
+  // Lists show dozens of hearts: only one that was just tapped needs an animated box.
+  if (!pops) return icon;
   return (
-    <Animated.View key={pops} style={pops > 0 ? HEART_POP : undefined}>
-      <Ionicons name={fav ? 'heart' : 'heart-outline'} size={size} color={color} />
+    <Animated.View key={pops} style={HEART_POP}>
+      {icon}
     </Animated.View>
   );
 }
@@ -119,6 +126,7 @@ export function Chip({
   icon,
   tone = 'default',
   small,
+  accessibilityLabel,
 }: {
   label: string;
   selected?: boolean;
@@ -126,16 +134,18 @@ export function Chip({
   icon?: IconName;
   tone?: 'default' | 'success' | 'warning';
   small?: boolean;
+  /** When the visible label is too short to stand on its own. */
+  accessibilityLabel?: string;
 }) {
   const c = useTheme();
   const bg = selected
-    ? c.primaryStrong
+    ? c.success
     : tone === 'success'
       ? c.successSoft
       : tone === 'warning'
         ? c.warningSoft
         : c.backgroundElement;
-  const fg = selected ? c.primaryText : tone === 'success' ? c.success : tone === 'warning' ? c.warning : c.text;
+  const fg = selected ? c.successText : tone === 'success' ? c.success : tone === 'warning' ? c.warning : c.text;
   const content = (
     <>
       {icon ? <Ionicons name={icon} size={small ? 12 : 14} color={fg} /> : null}
@@ -149,6 +159,7 @@ export function Chip({
     <PressableScale
       onPress={onPress}
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       accessibilityState={{ selected }}
       style={[styles.chip, small && styles.chipSmall, { backgroundColor: bg }]}>
       {content}
@@ -180,7 +191,7 @@ export function Button({
       ? 'transparent'
       : c.backgroundSelected
     : variant === 'primary'
-      ? c.primaryStrong
+      ? c.primary
       : variant === 'secondary'
         ? c.primarySoft
         : 'transparent';
@@ -190,7 +201,7 @@ export function Button({
       ? c.primaryText
       : variant === 'danger'
         ? c.danger
-        : c.primaryStrong;
+        : c.primary;
   return (
     <PressableScale
       onPress={onPress}
@@ -266,7 +277,7 @@ export function Segmented<K extends string>({
   const c = useTheme();
   return (
     <View
-      style={[styles.segmented, { backgroundColor: c.backgroundElement, borderColor: c.border }, style]}
+      style={[styles.segmented, { backgroundColor: c.backgroundElement }, style]}
       accessibilityRole={role}
       accessibilityLabel={label}>
       {options.map((o) => {
@@ -280,14 +291,28 @@ export function Segmented<K extends string>({
             accessibilityState={role === 'tablist' ? { selected: active } : { checked: active }}
             style={[
               styles.segment,
-              active && { backgroundColor: c.primarySoft, borderColor: c.primaryStrong, borderWidth: 1 },
+              active && { backgroundColor: c.raised },
             ]}>
-            <Text style={[styles.segmentText, { color: active ? c.primaryStrong : c.textSecondary }]}>
+            <Text numberOfLines={1} style={[styles.segmentText, { color: active ? c.text : c.textSecondary }]}>
               {o.label}
             </Text>
           </Pressable>
         );
       })}
+    </View>
+  );
+}
+
+/** Large title at the top of a tab, with room for one or two icon buttons on the right. */
+export function ScreenHeader({ title, action }: { title: string; action?: ReactNode }) {
+  const c = useTheme();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={[styles.screenHeader, { paddingTop: insets.top + Spacing.three }]}>
+      <Text accessibilityRole="header" style={[styles.title, styles.screenTitle, { color: c.text }]}>
+        {title}
+      </Text>
+      {action}
     </View>
   );
 }
@@ -311,8 +336,8 @@ export function EmptyState({ icon, title, text, action }: { icon: IconName; titl
 }
 
 const styles = StyleSheet.create({
-  title: { fontSize: 26, fontWeight: '800', letterSpacing: -0.3 },
-  subtitle: { fontSize: 18, fontWeight: '700' },
+  title: { fontFamily: Fonts.display, fontSize: 30, lineHeight: 34, letterSpacing: -0.6 },
+  subtitle: { fontFamily: Fonts.displayMedium, fontSize: 20, lineHeight: 25, letterSpacing: -0.2 },
   body: { fontSize: 16, lineHeight: 23 },
   small: { fontSize: 14, lineHeight: 19 },
   caption: { fontSize: 12, lineHeight: 16 },
@@ -333,10 +358,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: Spacing.two,
     paddingHorizontal: Spacing.four,
-    paddingVertical: 14,
-    borderRadius: Radius.md,
+    minHeight: 52,
+    paddingVertical: 12,
+    borderRadius: 18,
   },
-  buttonText: { fontSize: 16, fontWeight: '700' },
+  buttonText: { fontFamily: Fonts.displayMedium, fontSize: 17 },
   iconButton: { padding: Spacing.one },
   sectionHeader: {
     minHeight: 32,
@@ -351,16 +377,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     padding: Spacing.one,
     borderRadius: Radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
   },
+  // Room goes to the longer label first, so both fit on a small phone.
   segment: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 'auto',
     alignItems: 'center',
+    paddingHorizontal: 2,
     paddingVertical: 10,
-    borderRadius: Radius.sm,
-    borderWidth: 1,
-    borderColor: 'transparent',
+    borderRadius: 12,
   },
-  segmentText: { fontSize: 15, fontWeight: '700' },
+  segmentText: { fontSize: 15, fontWeight: '600' },
+  screenHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: Spacing.three,
+    paddingHorizontal: Spacing.three,
+    paddingBottom: Spacing.three,
+  },
+  screenTitle: { flex: 1, fontSize: 33, lineHeight: 37 },
   empty: { alignItems: 'center', justifyContent: 'center', gap: Spacing.two, padding: Spacing.five },
 });

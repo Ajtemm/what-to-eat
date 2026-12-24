@@ -1,45 +1,78 @@
+/**
+ * Two palettes with their own character:
+ *  light = a bright kitchen: white, cool pale green, tomato for actions
+ *  dark  = a kitchen at night: deep green, egg-yolk yellow for actions
+ * Meaning is the same in both: `primary` = "tap this", `success` = "you have it".
+ */
 export const Colors = {
   light: {
-    text: '#1F1A17',
-    textSecondary: '#6B625C',
-    background: '#FFFBF7',
-    backgroundElement: '#F5EDE6',
-    backgroundSelected: '#EADDD2',
+    text: '#14231C',
+    textSecondary: '#53625A',
+    background: '#FFFFFF',
+    backgroundElement: '#F0F4F2',
+    backgroundSelected: '#DDE6E1',
     card: '#FFFFFF',
-    border: '#E7DCD3',
-    primary: '#E0552F',
-    /** Darker orange for filled surfaces under white text and for orange text on light backgrounds (WCAG AA). */
-    primaryStrong: '#B3411E',
+    border: '#DDE6E1',
+    primary: '#C93F17',
     primaryText: '#FFFFFF',
-    primarySoft: '#FDE3D9',
-    success: '#237A4B',
-    successSoft: '#DDF2E5',
-    warning: '#A15C00',
-    warningSoft: '#FCEFD6',
-    danger: '#C62828',
+    primarySoft: '#FBE7DF',
+    success: '#1E6B47',
+    successText: '#FFFFFF',
+    successSoft: '#DCEFE4',
+    warning: '#7F4B00',
+    warningSoft: '#FDEFD2',
+    danger: '#B3261E',
+    /** The chosen half of a segmented control. */
+    raised: '#FFFFFF',
+    /** Behind a photo that is still loading, and small ingredient pictures. */
+    shelf: '#E6F0EE',
+    /** Step-by-step cooking screen. */
+    cook: '#17402E',
+    cookRaised: '#235540',
+    cookText: '#FFFFFF',
+    cookTextSoft: '#C4D9CE',
+    cookAction: '#FFFFFF',
+    cookActionText: '#17402E',
   },
   dark: {
-    text: '#F6EFEA',
-    textSecondary: '#B5AAA2',
-    background: '#151210',
-    backgroundElement: '#241F1C',
-    backgroundSelected: '#332C27',
-    card: '#1E1A17',
-    border: '#3A322C',
-    primary: '#FF7A50',
-    primaryStrong: '#FF7A50',
-    primaryText: '#1A0F0A',
-    primarySoft: '#4A2618',
-    success: '#5CC58A',
-    successSoft: '#1D3527',
-    warning: '#F0A93B',
-    warningSoft: '#3D2C12',
-    danger: '#EF6B6B',
+    text: '#EEF5F1',
+    textSecondary: '#A6BAB0',
+    background: '#0F1F19',
+    backgroundElement: '#1A2F27',
+    backgroundSelected: '#2A463B',
+    card: '#162A22',
+    border: '#2A443A',
+    primary: '#FFBE4D',
+    primaryText: '#2A1A00',
+    primarySoft: '#21392F',
+    success: '#86DBAB',
+    successText: '#0B2418',
+    successSoft: '#1D4030',
+    warning: '#FFB199',
+    warningSoft: '#4A2519',
+    danger: '#FF9C8F',
+    raised: '#345548',
+    shelf: '#1C362C',
+    cook: '#0B1712',
+    cookRaised: '#1C362C',
+    cookText: '#EEF5F1',
+    cookTextSoft: '#A6BAB0',
+    cookAction: '#FFBE4D',
+    cookActionText: '#2A1A00',
   },
 } as const;
 
 export type ThemeColors = { [K in keyof typeof Colors.light]: string };
 export type ThemeColor = keyof ThemeColors;
+
+/**
+ * Display typeface (loaded in the root layout). Each weight is its own family on Android,
+ * so never combine these with `fontWeight`.
+ */
+export const Fonts = {
+  display: 'BricolageGrotesque_800ExtraBold',
+  displayMedium: 'BricolageGrotesque_700Bold',
+} as const;
 
 export const Spacing = {
   half: 2,
@@ -51,6 +84,6 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const Radius = { sm: 8, md: 14, lg: 20, pill: 999 } as const;
+export const Radius = { sm: 10, md: 16, lg: 24, pill: 999 } as const;
 
 export const MaxContentWidth = 800;

@@ -423,7 +423,7 @@ function Label({ text }: { text: string }) {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { padding: Spacing.three, paddingBottom: Spacing.six, gap: Spacing.two },
-  label: { fontWeight: '700', marginTop: Spacing.three, textTransform: 'uppercase', letterSpacing: 0.5 },
+  label: { fontWeight: '700', marginTop: Spacing.three },
   input: { fontSize: 16, paddingHorizontal: Spacing.three, paddingVertical: 12, borderRadius: Radius.md },
   photo: { width: '100%', height: 200, borderRadius: Radius.md, overflow: 'hidden' },
   rowWrap: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },

@@ -55,6 +55,13 @@ export interface RecipeIngredient {
   optional?: boolean;
 }
 
+/** A YouTube video of the same dish. */
+export interface RecipeVideo {
+  youtubeId: string;
+  title: string;
+  channel: string;
+}
+
 export interface Recipe {
   /** Stable unique id: "mealdb-52772", "domace-sarma", "user-<uuid>" */
   id: string;
@@ -64,6 +71,9 @@ export interface Recipe {
   imageUrl: string | null;
   /** Attribution for images that need it (Wikimedia etc.). */
   imageCredit?: string;
+  /** Extra photos (frames of the video), in cooking order. */
+  gallery?: string[];
+  video?: RecipeVideo;
   category: RecipeCategory;
   /** e.g. "serbian", "italian", "mexican" (lowercase English). */
   cuisine: string;

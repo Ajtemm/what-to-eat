@@ -3,7 +3,8 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { Button, EmptyState, IconButton, PressableScale, T } from '@/components/ui';
+import { IngredientTile } from '@/components/ingredient-image';
+import { Button, EmptyState, IconButton, PressableScale, ScreenHeader, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
@@ -52,6 +53,13 @@ export default function ShoppingScreen() {
             size={24}
             color={item.checked ? c.success : c.textSecondary}
           />
+          {item.ingredientId ? (
+            <IngredientTile
+              id={item.ingredientId}
+              ingredient={ingredientById.get(item.ingredientId)}
+              style={{ opacity: item.checked ? 0.45 : 1 }}
+            />
+          ) : null}
           <View style={styles.rowText}>
             <T
               color={item.checked ? c.textSecondary : c.text}
@@ -79,6 +87,7 @@ export default function ShoppingScreen() {
 
   return (
     <View style={[styles.flex, { backgroundColor: c.background }]}>
+      <ScreenHeader title={t('tabs.shopping')} />
       <View style={styles.inputRow}>
         <TextInput
           value={text}
@@ -97,7 +106,7 @@ export default function ShoppingScreen() {
           accessibilityRole="button"
           accessibilityLabel={t('shopping.addLabel')}
           accessibilityState={{ disabled: !text.trim() }}
-          style={[styles.addBtn, { backgroundColor: text.trim() ? c.primaryStrong : c.backgroundSelected }]}>
+          style={[styles.addBtn, { backgroundColor: text.trim() ? c.primary : c.backgroundSelected }]}>
           <Ionicons name="add" size={26} color={text.trim() ? c.primaryText : c.textSecondary} />
         </PressableScale>
       </View>
@@ -139,9 +148,9 @@ export default function ShoppingScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  inputRow: { flexDirection: 'row', gap: Spacing.two, padding: Spacing.three, paddingBottom: Spacing.two },
-  input: { flex: 1, fontSize: 16, paddingHorizontal: Spacing.three, paddingVertical: 12, borderRadius: Radius.md },
-  addBtn: { width: 48, flex: 1, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
+  inputRow: { flexDirection: 'row', gap: Spacing.two, paddingHorizontal: Spacing.three, paddingBottom: Spacing.two },
+  input: { flex: 1, fontSize: 16, paddingHorizontal: Spacing.three, minHeight: 52, borderRadius: Radius.md },
+  addBtn: { width: 52, height: 52, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
   listContent: { paddingHorizontal: Spacing.three, paddingBottom: Spacing.six },
   grow: { flexGrow: 1, justifyContent: 'center' },
   row: {
@@ -150,7 +159,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     paddingVertical: Spacing.two,
   },
-  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingVertical: Spacing.one },
+  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 46 },
   rowText: { flex: 1 },
   struck: { textDecorationLine: 'line-through' },
   actions: { gap: Spacing.two, marginTop: Spacing.four },

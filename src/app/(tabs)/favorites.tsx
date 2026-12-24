@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
 import { RecipeCard } from '@/components/recipe-card';
-import { Button, EmptyState, Segmented, T } from '@/components/ui';
+import { Button, EmptyState, ScreenHeader, Segmented, T } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
@@ -36,6 +36,7 @@ export default function FavoritesScreen() {
 
   return (
     <View style={[styles.flex, { backgroundColor: c.background }]}>
+      <ScreenHeader title={t('tabs.favorites')} />
       <Segmented options={segments} value={segment} onChange={setSegment} role="tablist" style={styles.segmented} />
 
       {segment === 'favorites' ? (
@@ -95,7 +96,7 @@ export default function FavoritesScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  segmented: { margin: Spacing.three, marginBottom: 0 },
+  segmented: { marginHorizontal: Spacing.three },
   listContent: { padding: Spacing.three, paddingBottom: Spacing.six },
   grow: { flexGrow: 1, justifyContent: 'center' },
   mineHeader: { gap: Spacing.two, marginBottom: Spacing.three },

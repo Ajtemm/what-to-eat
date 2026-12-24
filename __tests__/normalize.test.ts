@@ -49,6 +49,10 @@ describe('searchIngredients', () => {
     expect(p[0]).toBe('bell-pepper');
     expect(p).toContain('chili-pepper');
   });
+  it('puts a name before a synonym that matches equally well', () => {
+    const items = [ing('jam', 'džem', 'jam', { sr: ['slatko'] }), ing('bacon', 'slanina', 'bacon')];
+    expect(searchIngredients('sla', items).map((i) => i.id)).toEqual(['bacon', 'jam']);
+  });
   it('returns empty for blank query', () => {
     expect(searchIngredients('  ', catalog)).toEqual([]);
   });

@@ -8,6 +8,7 @@ CATEGORIES = {"breakfast", "main", "soup", "salad", "side", "dessert", "snack", 
 SOURCES = {"mealdb", "domace", "user"}
 TAGS = {"vegetarian", "vegan", "posno", "gluten-free", "quick", "spicy"}
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})$")
+YT_ID = re.compile(r"^[\w-]{11}$", re.ASCII)
 MAX_ERRORS = 50
 
 
@@ -40,6 +41,22 @@ def check_recipe(r, ing_ids, allow_draft, err):
         e("imageUrl must be string or null")
     if "imageCredit" in r and not isinstance(r["imageCredit"], str):
         e("imageCredit must be string")
+    if "video" in r:
+        v = r["video"]
+        if not isinstance(v, dict):
+            e("video must be object")
+        else:
+            if not (isinstance(v.get("youtubeId"), str) and YT_ID.match(v["youtubeId"])):
+                e(f"bad video.youtubeId {v.get('youtubeId')!r}")
+            for k in ("title", "channel"):
+                if not nonempty_str(v.get(k)):
+                    e(f"empty video.{k}")
+    if "gallery" in r:
+        g = r["gallery"]
+        if not isinstance(g, list) or not 1 <= len(g) <= 3:
+            e("gallery must be array of 1..3 urls (omit it when empty)")
+        elif not all(isinstance(u, str) and u.startswith("https://") for u in g) or len(set(g)) != len(g):
+            e("gallery must contain distinct https urls")
     if r.get("category") not in CATEGORIES:
         e(f"bad category {r.get('category')!r}")
     if not nonempty_str(r.get("cuisine")):

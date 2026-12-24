@@ -1,6 +1,6 @@
 # Alati za podatke (tools/)
 
-Python skripte (samo standardna biblioteka). Format podataka je definisan u `src/types.ts`.
+Python skripte (standardna biblioteka; Pillow samo za slike). Format podataka je definisan u `src/types.ts`.
 
 ## Kako dodati nove recepte
 
@@ -29,13 +29,36 @@ prolazi kroz korake ispod.
    ```
    python tools/merge.py assets/seed/domace.json tools/out/translated_*.json --out assets/seed/recipes.json
    ```
-6. Pošalji na Supabase (prvo kopiraj `tools/.env.example` u `tools/.env` i popuni):
+6. Dodaj video i kadrove pripreme (vidi „Video, kadrovi i slike namirnica“).
+7. Pošalji na Supabase (prvo kopiraj `tools/.env.example` u `tools/.env` i popuni):
    ```
    python tools/upload.py            # ili --dry-run, --only recipes
    ```
    Telefoni preuzimaju nove recepte pri sledećem pokretanju aplikacije.
 
 Domaća jela se drže u `assets/seed/domace.json` (pisana ručno, sa slikama sa Wikimedia Commons).
+
+## Video, kadrovi i slike namirnica
+
+Izbor se čuva u `tools/media.json`, pa se već pregledani recepti ne rade ponovo. Za `sheets` i
+slike namirnica treba Pillow (`pip install pillow`).
+
+```
+python tools/fetch_media.py check                 # video sa TheMealDB za nove recepte (oEmbed provera)
+python tools/fetch_media.py search                # kandidati sa YouTube-a za recepte bez videa
+python tools/fetch_media.py set domace-sarma=QCQZk1phl8Q mealdb-1=-   # izaberi video; „-“ = nema dobrog
+python tools/fetch_media.py sheets                # table sa kadrovima: tools/out/sheet_*.jpg
+python tools/fetch_media.py frames domace-sarma=123 mealdb-2=-        # zadrži kadrove; „-“ = nijedan
+python tools/fetch_media.py apply                 # upiši video/gallery u recipes.json
+```
+
+Kadar zadrži samo ako se jasno vidi hrana ili priprema (bez voditelja, natpisa, špica i duplikata).
+`merge.py` čuva postojeća polja `video` i `gallery`.
+
+Nova namirnica: `python tools/build_ingredient_images.py candidates <id>` pravi tablu sa slikama,
+izabrani naziv (ili `null`) upiši u `tools/ingredient_images.json`, pa pokreni
+`python tools/build_ingredient_images.py build` (pravi `assets/ingredients/*.webp` i
+`src/lib/ingredient-images.ts`).
 
 ## Ručno dodavanje recepta (Supabase Table Editor)
 

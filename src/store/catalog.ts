@@ -4,6 +4,7 @@ import { persist } from 'zustand/middleware';
 import seedIngredients from '@/assets/seed/ingredients.json';
 import seedRecipes from '@/assets/seed/recipes.json';
 import seedSubstitutions from '@/assets/seed/substitutions.json';
+import { keepSame } from '@/lib/keep-same';
 import { fetchRemote, isSyncConfigured } from '@/lib/sync';
 import type { Ingredient, Recipe, SubstitutionMap } from '@/types';
 import { persistStorage } from './storage';
@@ -13,6 +14,9 @@ const SEED_RECIPES = seedRecipes as unknown as Recipe[];
 const SEED_INGREDIENTS = seedIngredients as unknown as Ingredient[];
 const SEED_SUBS = seedSubstitutions as unknown as SubstitutionMap;
 const SEED_VERSIONS: Record<string, string> = Object.fromEntries(SEED_RECIPES.map((r) => [r.id, r.updatedAt]));
+
+/** An app update can bundle a newer copy of a recipe than the one downloaded earlier: the newer one wins. */
+const isCurrent = (r: Recipe) => !(SEED_VERSIONS[r.id] > r.updatedAt);
 
 /**
  * Recipes bundled with the app (assets/seed) + recipes synced from Supabase.
@@ -43,17 +47,21 @@ export const useCatalogStore = create<CatalogState>()(
         set({ syncing: true, syncError: null });
         try {
           const local: Record<string, string> = { ...SEED_VERSIONS };
-          for (const r of Object.values(get().remoteRecipes)) local[r.id] = r.updatedAt;
+          for (const r of Object.values(get().remoteRecipes)) if (isCurrent(r)) local[r.id] = r.updatedAt;
           const res = await fetchRemote(local);
           // Keep only downloaded recipes that still exist on the server, then add new/updated ones.
           const onServer = new Set(res.remoteIds);
           const remoteRecipes: Record<string, Recipe> = {};
           for (const r of Object.values(get().remoteRecipes)) if (onServer.has(r.id)) remoteRecipes[r.id] = r;
           for (const r of res.recipes) remoteRecipes[r.id] = r;
+          // Most syncs bring nothing new. Keeping the old objects then spares every screen a redraw.
+          const old = get();
           set({
-            remoteRecipes,
-            remoteIngredients: res.ingredients.length ? res.ingredients : get().remoteIngredients,
-            remoteSubstitutions: Object.keys(res.substitutions).length ? res.substitutions : get().remoteSubstitutions,
+            remoteRecipes: keepSame(old.remoteRecipes, remoteRecipes),
+            remoteIngredients: res.ingredients.length ? keepSame(old.remoteIngredients, res.ingredients) : old.remoteIngredients,
+            remoteSubstitutions: Object.keys(res.substitutions).length
+              ? keepSame(old.remoteSubstitutions, res.substitutions)
+              : old.remoteSubstitutions,
             lastSync: new Date().toISOString(),
             syncing: false,
           });
@@ -102,7 +110,7 @@ function buildCatalog(
 
   const recipeById = new Map<string, Recipe>();
   for (const r of SEED_RECIPES) recipeById.set(r.id, r);
-  for (const r of Object.values(remoteRecipes)) recipeById.set(r.id, r);
+  for (const r of Object.values(remoteRecipes)) if (isCurrent(r)) recipeById.set(r.id, r);
   for (const r of userRecipes) recipeById.set(r.id, r);
 
   const ingredientById = new Map<string, Ingredient>();

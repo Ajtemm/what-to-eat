@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SKIP = ("createdAt", "updatedAt")
+MEDIA = ("video", "gallery")  # upisuje tools/fetch_media.py; ulazni fajlovi ih nemaju
 
 
 def load(p):
@@ -30,6 +31,8 @@ def main():
             continue
         if old is r:
             continue
+        if not any(k in r for k in MEDIA):
+            r.update({k: old[k] for k in MEDIA if k in old})
         r["createdAt"] = old.get("createdAt", r.get("createdAt"))
         strip = lambda x: {k: v for k, v in x.items() if k not in SKIP}
         if strip(old) != strip(r):

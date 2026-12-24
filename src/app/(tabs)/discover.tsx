@@ -3,12 +3,12 @@ import { router } from 'expo-router';
 import { memo, useCallback, useMemo, useState, type ReactNode } from 'react';
 import { FlatList, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
-import { RecipeCard } from '@/components/recipe-card';
-import { RecipeImage } from '@/components/recipe-image';
-import { Button, Chip, EmptyState, IconButton, PressableScale, SectionHeader, T } from '@/components/ui';
+import { RecipeCard, TILE_STEP } from '@/components/recipe-card';
+import { Button, Chip, EmptyState, IconButton, ScreenHeader, SectionHeader, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
+import { dayNumber } from '@/lib/day';
 import { normalizeText } from '@/lib/normalize';
 import { useCatalog } from '@/store/catalog';
 import type { Recipe, RecipeCategory } from '@/types';
@@ -16,24 +16,22 @@ import type { Recipe, RecipeCategory } from '@/types';
 const CATEGORY_ORDER: RecipeCategory[] = ['main', 'soup', 'salad', 'breakfast', 'side', 'snack', 'bread', 'dessert', 'drink'];
 const ALL = '__all__';
 
+/** Everything on the browse page is one list, so rows further down are built only when you scroll to them. */
+type BrowseItem =
+  | { kind: 'day'; key: string; recipe: Recipe }
+  | { kind: 'row'; key: string; title: string; recipes: Recipe[] }
+  | { kind: 'cuisines'; key: string }
+  | { kind: 'recipe'; key: string; recipe: Recipe };
+
+// One shared collator: localeCompare sets up a new one for every pair, which is slow on Android.
+const collator = new Intl.Collator('sr');
+const sortByTitle = (list: Recipe[], loc: (x: Recipe['title']) => string) => [...list].sort((a, b) => collator.compare(loc(a.title), loc(b.title)));
+
 function openRecipe(id: string) {
   router.push({ pathname: '/recipe/[id]', params: { id } });
 }
 
-/** Stable small hash of a string (for the deterministic "dish of the day"). */
-function hash(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-function todayKey(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-}
+const tileLayout = (_: unknown, index: number) => ({ length: TILE_STEP, offset: TILE_STEP * index, index });
 
 const TileRow = memo(function TileRow({ title, recipes }: { title: string; recipes: Recipe[] }) {
   if (!recipes.length) return null;
@@ -48,6 +46,7 @@ const TileRow = memo(function TileRow({ title, recipes }: { title: string; recip
         showsHorizontalScrollIndicator={false}
         initialNumToRender={3}
         windowSize={3}
+        getItemLayout={tileLayout}
       />
     </View>
   );
@@ -76,7 +75,7 @@ export default function DiscoverScreen() {
       const wordStart = pos === 0 || key[pos - 1] === ' ';
       hits.push({ r, rank: pos === 0 ? 0 : wordStart ? 1 : 2 });
     }
-    hits.sort((a, b) => a.rank - b.rank || loc(a.r.title).localeCompare(loc(b.r.title)));
+    hits.sort((a, b) => a.rank - b.rank || collator.compare(loc(a.r.title), loc(b.r.title)));
     return hits.map((h) => h.r);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, index]);
@@ -85,9 +84,9 @@ export default function DiscoverScreen() {
     const catalogOnly = recipes.filter((r) => r.source !== 'user');
     const pool = catalogOnly.length ? catalogOnly : recipes;
     const sortedById = [...pool].sort((a, b) => (a.id < b.id ? -1 : 1));
-    const dayPick = sortedById.length ? sortedById[hash(todayKey()) % sortedById.length] : null;
+    const dayPick = sortedById.length ? sortedById[(dayNumber() * 7919) % sortedById.length] : null;
 
-    const newest = [...recipes].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 10);
+    const newest = [...recipes].sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0)).slice(0, 10);
     const domestic = recipes.filter((r) => r.source === 'domace');
     const byCategory = CATEGORY_ORDER.map((cat) => ({
       cat,
@@ -102,16 +101,26 @@ export default function DiscoverScreen() {
 
   const cuisineList = useMemo(() => {
     const list = cuisine === ALL ? recipes : recipes.filter((r) => r.cuisine === cuisine);
-    return [...list].sort((a, b) => loc(a.title).localeCompare(loc(b.title)));
+    return sortByTitle(list, loc);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recipes, cuisine]);
+
+  const browse = useMemo(() => {
+    const items: BrowseItem[] = [];
+    const row = (key: string, title: string, list: Recipe[]) => list.length && items.push({ kind: 'row', key, title, recipes: list });
+    if (sections.dayPick) items.push({ kind: 'day', key: '#day', recipe: sections.dayPick });
+    row('#newest', t('discover.newest'), sections.newest);
+    row('#domestic', t('discover.domestic'), sections.domestic);
+    for (const { cat, items: list } of sections.byCategory) row(`#${cat}`, t(`category.${cat}`), list);
+    items.push({ kind: 'cuisines', key: '#cuisines' });
+    for (const recipe of cuisineList) items.push({ kind: 'recipe', key: recipe.id, recipe });
+    return items;
+  }, [sections, cuisineList, t]);
 
   const surprise = useCallback(() => {
     if (!recipes.length) return;
     openRecipe(recipes[Math.floor(Math.random() * recipes.length)].id);
   }, [recipes]);
-
-  const cuisineLabel = (k: string) => t(`cuisine.${k}`, { defaultValue: k.charAt(0).toUpperCase() + k.slice(1) });
 
   const searchBar = (
     <View style={[styles.search, { backgroundColor: c.backgroundElement }]}>
@@ -157,128 +166,77 @@ export default function DiscoverScreen() {
     body = (
       <FlatList
         key="browse"
-        data={cuisineList}
-        keyExtractor={(r) => r.id}
-        renderItem={({ item }) => <RecipeCard recipe={item} />}
-        ListHeaderComponent={
-          <BrowseHeaderView
-            sections={sections}
-            cuisine={cuisine}
-            setCuisine={setCuisine}
-            surprise={surprise}
-            cuisineLabel={cuisineLabel}
-          />
-        }
+        data={browse}
+        keyExtractor={(x) => x.key}
+        renderItem={({ item }) => {
+          switch (item.kind) {
+            case 'day':
+              return (
+                <View>
+                  <SectionHeader title={t('discover.dishOfTheDay')} />
+                  <RecipeCard recipe={item.recipe} variant="hero" />
+                </View>
+              );
+            case 'row':
+              return <TileRow title={item.title} recipes={item.recipes} />;
+            case 'cuisines':
+              return <Cuisines keys={sections.cuisines} value={cuisine} onChange={setCuisine} />;
+            case 'recipe':
+              return <RecipeCard recipe={item.recipe} />;
+          }
+        }}
         contentContainerStyle={styles.listContent}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
-        initialNumToRender={6}
-        windowSize={7}
+        initialNumToRender={3}
+        maxToRenderPerBatch={4}
+        windowSize={5}
       />
     );
   }
 
   return (
     <View style={[styles.flex, { backgroundColor: c.background }]}>
+      <ScreenHeader
+        title={t('tabs.discover')}
+        action={<Button title={t('discover.surpriseMe')} icon="shuffle" variant="secondary" onPress={surprise} style={styles.surprise} />}
+      />
       <View style={styles.pad}>{searchBar}</View>
       {body}
     </View>
   );
 }
 
-function BrowseHeaderView({
-  sections,
-  cuisine,
-  setCuisine,
-  surprise,
-  cuisineLabel,
-}: {
-  sections: {
-    dayPick: Recipe | null;
-    newest: Recipe[];
-    domestic: Recipe[];
-    byCategory: { cat: RecipeCategory; items: Recipe[] }[];
-    cuisines: string[];
-  };
-  cuisine: string;
-  setCuisine: (c: string) => void;
-  surprise: () => void;
-  cuisineLabel: (k: string) => string;
-}) {
-  const c = useTheme();
-  const { t, loc } = useLang();
-  const { dayPick } = sections;
+function Cuisines({ keys, value, onChange }: { keys: string[]; value: string; onChange: (k: string) => void }) {
+  const { t } = useLang();
+  const label = (k: string) => t(`cuisine.${k}`, { defaultValue: k.charAt(0).toUpperCase() + k.slice(1) });
   return (
-    <View>
-      {dayPick ? (
-        <>
-          <SectionHeader title={t('discover.dishOfTheDay')} />
-          <PressableScale
-            onPress={() => openRecipe(dayPick.id)}
-            accessibilityRole="button"
-            accessibilityLabel={`${t('discover.dishOfTheDay')}: ${loc(dayPick.title)}`}
-            style={[styles.hero, { backgroundColor: c.card, borderColor: c.border }]}>
-            <RecipeImage uri={dayPick.imageUrl} category={dayPick.category} />
-            {/* Title on a dark scrim over the photo: reads as a featured dish, not one more card. */}
-            <View style={styles.heroScrim}>
-              <T variant="subtitle" color="#FFFFFF" numberOfLines={2}>
-                {loc(dayPick.title)}
-              </T>
-              <View style={styles.meta}>
-                <Ionicons name="time-outline" size={14} color="rgba(255,255,255,0.85)" />
-                <T variant="small" color="rgba(255,255,255,0.85)">
-                  {t('minutes', { count: dayPick.timeMin })} · {t(`difficulty.${dayPick.difficulty}`)} · {cuisineLabel(dayPick.cuisine)}
-                </T>
-              </View>
-            </View>
-          </PressableScale>
-        </>
-      ) : null}
-
-      <Button title={t('discover.surpriseMe')} icon="shuffle" variant="secondary" onPress={surprise} style={{ marginTop: Spacing.three }} />
-
-      <TileRow title={t('discover.newest')} recipes={sections.newest} />
-      <TileRow title={t('discover.domestic')} recipes={sections.domestic} />
-      {sections.byCategory.map(({ cat, items }) => (
-        <TileRow key={cat} title={t(`category.${cat}`)} recipes={items} />
-      ))}
-
+    <View style={styles.cuisines}>
       <SectionHeader title={t('discover.byCuisine')} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-        <Chip label={t('discover.allCuisines')} selected={cuisine === ALL} onPress={() => setCuisine(ALL)} />
-        {sections.cuisines.map((k) => (
-          <Chip key={k} label={cuisineLabel(k)} selected={cuisine === k} onPress={() => setCuisine(k)} />
+        <Chip label={t('discover.allCuisines')} selected={value === ALL} onPress={() => onChange(ALL)} />
+        {keys.map((k) => (
+          <Chip key={k} label={label(k)} selected={value === k} onPress={() => onChange(k)} />
         ))}
       </ScrollView>
-      <View style={{ height: Spacing.three }} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  pad: { paddingHorizontal: Spacing.three, paddingTop: Spacing.three, paddingBottom: Spacing.two },
-  listContent: { padding: Spacing.three, paddingBottom: Spacing.six },
+  pad: { paddingHorizontal: Spacing.three, paddingBottom: Spacing.two },
+  surprise: { minHeight: 40, paddingVertical: 6, paddingHorizontal: 14, borderRadius: 14 },
+  listContent: { paddingHorizontal: Spacing.three, paddingBottom: Spacing.six },
   search: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
     paddingHorizontal: Spacing.three,
     borderRadius: Radius.md,
-    minHeight: 46,
+    minHeight: 52,
   },
   searchInput: { flex: 1, fontSize: 16, paddingVertical: 10 },
-  hero: { height: 260, borderRadius: Radius.lg, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  heroScrim: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    padding: Spacing.three,
-    paddingTop: Spacing.four,
-    gap: Spacing.one,
-    backgroundColor: 'rgba(0,0,0,0.55)',
-  },
-  meta: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one, flexWrap: 'wrap' },
   chips: { gap: Spacing.two, paddingRight: Spacing.three },
+  cuisines: { paddingBottom: Spacing.three },
 });

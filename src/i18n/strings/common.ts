@@ -3,7 +3,7 @@ export const common = {
   sr: {
     appName: 'Šta da jedem?',
     card: { canMake: 'Možeš odmah', missing: 'Fali', withSubstitute: 'uz zamenu', addFavorite: 'Dodaj u omiljene', removeFavorite: 'Ukloni iz omiljenih' },
-    tabs: { pantry: 'Namirnice', discover: 'Otkrij', favorites: 'Omiljeno', shopping: 'Kupovina' },
+    tabs: { home: 'Početna', discover: 'Otkrij', favorites: 'Sačuvano', shopping: 'Kupovina' },
     actions: {
       save: 'Sačuvaj',
       cancel: 'Otkaži',
@@ -99,7 +99,7 @@ export const common = {
   en: {
     appName: 'What to eat?',
     card: { canMake: 'Ready to cook', missing: 'Missing', withSubstitute: 'with a swap', addFavorite: 'Add to favorites', removeFavorite: 'Remove from favorites' },
-    tabs: { pantry: 'Pantry', discover: 'Discover', favorites: 'Favorites', shopping: 'Shopping' },
+    tabs: { home: 'Home', discover: 'Discover', favorites: 'Saved', shopping: 'Shopping' },
     actions: {
       save: 'Save',
       cancel: 'Cancel',

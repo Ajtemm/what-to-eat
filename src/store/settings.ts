@@ -5,18 +5,22 @@ import type { RecipeFilters } from '@/lib/matching';
 import type { Lang } from '@/types';
 import { persistStorage } from './storage';
 
+export type ThemeMode = 'system' | 'light' | 'dark';
+
 interface SettingsState {
   lang: Lang;
+  theme: ThemeMode;
   /** Salt, pepper, oil, water are assumed to be at home. */
   assumeStaples: boolean;
-  /** Also show recipes missing 1–2 ingredients. */
-  showMissing: boolean;
   filters: RecipeFilters;
+  /** How many ingredients a dish on Home may lack. null = any number. */
+  maxMissing: number | null;
   setLang: (lang: Lang) => void;
+  setTheme: (theme: ThemeMode) => void;
   setAssumeStaples: (v: boolean) => void;
-  setShowMissing: (v: boolean) => void;
   setFilters: (f: RecipeFilters) => void;
   resetFilters: () => void;
+  setMaxMissing: (n: number | null) => void;
 }
 
 export const useSettings = create<SettingsState>()(
@@ -24,14 +28,16 @@ export const useSettings = create<SettingsState>()(
     (set) => ({
       // Serbian by default; English can be chosen in Settings.
       lang: 'sr',
+      theme: 'system',
       assumeStaples: true,
-      showMissing: true,
       filters: {},
+      maxMissing: null,
       setLang: (lang) => set({ lang }),
+      setTheme: (theme) => set({ theme }),
       setAssumeStaples: (assumeStaples) => set({ assumeStaples }),
-      setShowMissing: (showMissing) => set({ showMissing }),
       setFilters: (filters) => set({ filters }),
       resetFilters: () => set({ filters: {} }),
+      setMaxMissing: (maxMissing) => set({ maxMissing }),
     }),
     { name: 'settings', storage: persistStorage },
   ),

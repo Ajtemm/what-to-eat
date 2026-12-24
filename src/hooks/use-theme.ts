@@ -1,7 +1,15 @@
+import { useColorScheme } from 'react-native';
+
 import { Colors, type ThemeColors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useSettings } from '@/store/settings';
+
+/** The theme chosen in Settings, or the phone's own when set to "system". */
+export function useIsDark(): boolean {
+  const system = useColorScheme();
+  const mode = useSettings((s) => s.theme);
+  return mode === 'system' ? system === 'dark' : mode === 'dark';
+}
 
 export function useTheme(): ThemeColors {
-  const scheme = useColorScheme();
-  return Colors[scheme === 'dark' ? 'dark' : 'light'];
+  return Colors[useIsDark() ? 'dark' : 'light'];
 }

@@ -1,44 +1,42 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Image } from 'expo-image';
+import { router, useLocalSearchParams } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { RecipeImage } from '@/components/recipe-image';
-import { Button, Chip, EmptyState, HeartIcon, SectionHeader, T, type IconName } from '@/components/ui';
-import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { IngredientList } from '@/components/ingredient-list';
+import { MissingBar } from '@/components/missing-bar';
+import { GALLERY_HEIGHT, RecipeGallery } from '@/components/recipe-gallery';
+import { Button, Chip, EmptyState, HeartIcon, PressableScale, SectionHeader, T } from '@/components/ui';
+import { Fonts, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { useRecipeStatus } from '@/hooks/use-recipe-status';
+import { useIsDark, useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
-import { matchRecipe, type SubstitutedItem } from '@/lib/matching';
+import { confirmAction } from '@/lib/confirm';
+import { openVideo, searchVideo, videoThumb } from '@/lib/video';
 import { useCatalog } from '@/store/catalog';
 import { useFavorites, useIsFavorite } from '@/store/favorites';
-import { usePantry } from '@/store/pantry';
-import { useSettings } from '@/store/settings';
-import { useShopping } from '@/store/shopping';
 import { useUserRecipes } from '@/store/userRecipes';
 import type { Recipe } from '@/types';
 
-type Status = 'have' | 'substitute' | 'missing' | 'staple' | 'optional';
+const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
 export default function RecipeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { recipeById } = useCatalog();
-  const recipe = id ? recipeById.get(id) : undefined;
-  if (!recipe) return <NotFound />;
-  return <RecipeDetail recipe={recipe} />;
-}
-
-function NotFound() {
-  const c = useTheme();
   const { t } = useLang();
+  const c = useTheme();
+  const recipe = id ? recipeById.get(id) : undefined;
+  if (recipe) return <RecipeDetail recipe={recipe} />;
   return (
-    <View style={[styles.flex, { backgroundColor: c.background }]}>
-      <Stack.Screen options={{ title: '' }} />
+    <View style={[styles.flex, styles.center, { backgroundColor: c.background }]}>
       <EmptyState
         icon="help-circle-outline"
         title={t('recipe.notFound')}
         text={t('recipe.notFoundText')}
-        action={<Button title={t('recipe.goBack')} variant="secondary" onPress={() => router.back()} />}
+        action={<Button title={t('recipe.goBack')} variant="secondary" onPress={goBack} />}
       />
     </View>
   );
@@ -48,115 +46,99 @@ function RecipeDetail({ recipe }: { recipe: Recipe }) {
   const c = useTheme();
   const { t, loc, locList } = useLang();
   const insets = useSafeAreaInsets();
-  const { ingredientById, staples, substitutions } = useCatalog();
-  const pantry = usePantry((s) => s.ids);
-  const assumeStaples = useSettings((s) => s.assumeStaples);
+  const { toBuy } = useRecipeStatus(recipe);
   const fav = useIsFavorite(recipe.id);
-  const [added, setAdded] = useState(false);
-
-  const { statusOf, subOf, toBuy } = useMemo(() => {
-    const pantrySet = new Set(pantry);
-    const match = matchRecipe(
-      recipe,
-      { pantry, staples, substitutions, assumeStaples, maxMissing: Infinity },
-      pantrySet,
-    );
-    const subs = new Map<string, SubstitutedItem>(match?.substituted.map((s) => [s.ingredientId, s]) ?? []);
-    const isStapleAssumed = (iid: string) => assumeStaples && staples.has(iid);
-    // When nothing from the pantry is used, matchRecipe returns null: everything required is missing.
-    const buy =
-      match?.toBuy ??
-      recipe.ingredients
-        .filter((i) => !i.optional && !pantrySet.has(i.ingredientId) && !isStapleAssumed(i.ingredientId))
-        .map((i) => i.ingredientId);
-    const buySet = new Set(buy);
-
-    const status = (iid: string, optional?: boolean): Status => {
-      if (pantrySet.has(iid)) return 'have';
-      if (isStapleAssumed(iid)) return 'staple';
-      if (optional) return 'optional';
-      if (subs.has(iid)) return 'substitute';
-      return buySet.has(iid) ? 'missing' : 'have';
-    };
-    return { statusOf: status, subOf: (iid: string) => subs.get(iid), toBuy: buy };
-  }, [recipe, pantry, staples, substitutions, assumeStaples]);
-
+  const dark = useIsDark();
+  const [servings, setServings] = useState(recipe.servings);
+  // Once the photo has scrolled away, a solid bar keeps the buttons and the clock readable.
+  const [pastPhoto, setPastPhoto] = useState(false);
+  const barHeight = insets.top + 60;
   const steps = locList(recipe.steps);
-  const nameOf = (iid: string) => loc(ingredientById.get(iid)?.name) || iid;
+  const title = loc(recipe.title);
 
-  const addToShopping = () => {
-    useShopping.getState().addIngredients(toBuy, recipe.id);
-    setAdded(true);
-  };
+  const confirmDelete = () =>
+    confirmAction({
+      title: t('recipe.deleteTitle'),
+      message: t('recipe.deleteMessage', { title }),
+      cancel: t('actions.cancel'),
+      confirm: t('actions.delete'),
+      onConfirm: () => {
+        useUserRecipes.getState().remove(recipe.id);
+        goBack();
+      },
+    });
 
-  const confirmDelete = () => {
-    const doDelete = () => {
-      useUserRecipes.getState().remove(recipe.id);
-      router.back();
-    };
-    const title = t('recipe.deleteTitle');
-    const message = t('recipe.deleteMessage', { title: loc(recipe.title) });
-    if (Platform.OS === 'web') {
-      if (window.confirm(`${title}\n\n${message}`)) doDelete();
-      return;
-    }
-    Alert.alert(title, message, [
-      { text: t('actions.cancel'), style: 'cancel' },
-      { text: t('actions.delete'), style: 'destructive', onPress: doDelete },
-    ]);
-  };
-
-  const meta: { icon: IconName; label: string }[] = [
-    { icon: 'time-outline', label: t('minutes', { count: recipe.timeMin }) },
-    { icon: 'speedometer-outline', label: t(`difficulty.${recipe.difficulty}`) },
-    { icon: 'people-outline', label: t('servings', { count: recipe.servings }) },
-    { icon: 'globe-outline', label: t(`cuisine.${recipe.cuisine}`, { defaultValue: recipe.cuisine }) },
-    { icon: 'restaurant-outline', label: t(`category.${recipe.category}`) },
+  const facts = [
+    { value: t('minutes', { count: recipe.timeMin }), label: t('recipe.total') },
+    { value: t(`difficulty.${recipe.difficulty}`), label: t('recipe.difficultyWord') },
+    { value: String(servings), label: t('recipe.servingsWord', { count: servings }) },
   ];
 
   return (
     <View style={[styles.flex, { backgroundColor: c.background }]}>
-      <Stack.Screen
-        options={{
-          title: '',
-          headerRight: () => (
-            <Pressable
-              onPress={() => useFavorites.getState().toggle(recipe.id)}
-              accessibilityRole="button"
-              accessibilityLabel={fav ? t('card.removeFavorite') : t('card.addFavorite')}
-              hitSlop={10}
-              style={styles.headerHeart}>
-              <HeartIcon fav={fav} size={22} color={fav ? c.primary : c.text} />
-            </Pressable>
-          ),
-        }}
-      />
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + Spacing.five }}>
-        <View style={styles.hero}>
-          <RecipeImage uri={recipe.imageUrl} category={recipe.category} />
-        </View>
+      <StatusBar style={pastPhoto && !dark ? 'dark' : 'light'} />
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: Spacing.four }}
+        scrollEventThrottle={32}
+        onScroll={(e) => {
+          const past = e.nativeEvent.contentOffset.y > GALLERY_HEIGHT - barHeight;
+          if (past !== pastPhoto) setPastPhoto(past);
+        }}>
+        <RecipeGallery recipe={recipe} />
 
         <View style={styles.body}>
-          <T variant="title">{loc(recipe.title)}</T>
-          {recipe.imageCredit ? (
-            <T variant="caption">{t('recipe.imageCredit', { credit: recipe.imageCredit })}</T>
-          ) : null}
+          <Text accessibilityRole="header" style={[styles.title, { color: c.text }]}>
+            {title}
+          </Text>
 
-          <View style={styles.meta}>
-            {meta.map((m) => (
-              <View key={m.icon} style={styles.metaItem}>
-                <Ionicons name={m.icon} size={15} color={c.textSecondary} />
-                <T variant="small">{m.label}</T>
+          <View style={styles.facts}>
+            {facts.map((f) => (
+              <View key={f.label} style={styles.flex} accessible accessibilityLabel={`${f.value} ${f.label}`}>
+                <Text style={[styles.factValue, { color: c.text }]}>{f.value}</Text>
+                <T variant="small">{f.label}</T>
               </View>
             ))}
           </View>
 
-          {recipe.tags.length > 0 ? (
-            <View style={styles.chips}>
-              {recipe.tags.map((tag) => (
-                <Chip key={tag} small label={t(`tag.${tag}`)} />
-              ))}
+          {toBuy.length ? (
+            <MissingBar ids={toBuy} recipeId={recipe.id} />
+          ) : (
+            <View style={[styles.haveAll, { backgroundColor: c.successSoft }]}>
+              <Ionicons name="checkmark-circle" size={22} color={c.success} />
+              <T color={c.success} style={styles.bold}>
+                {t('recipe.haveAll')}
+              </T>
             </View>
+          )}
+
+          {/* With process photos the video is already the last small picture on top. */}
+          {recipe.video && recipe.gallery?.length ? null : <VideoRow recipe={recipe} />}
+
+          <SectionHeader
+            title={t('recipe.ingredients')}
+            action={<Servings value={servings} onChange={setServings} />}
+          />
+          <IngredientList recipe={recipe} factor={servings / recipe.servings} />
+
+          <SectionHeader title={t('recipe.steps')} />
+          {steps.length === 0 ? <T variant="small">{t('recipe.noSteps')}</T> : null}
+          {steps.map((step, i) => (
+            <View key={i} style={styles.step} accessible accessibilityLabel={`${t('recipe.stepNumber', { n: i + 1 })}. ${step}`}>
+              <Text style={[styles.stepNum, { color: c.success }]}>{i + 1}</Text>
+              <T style={styles.flex}>{step}</T>
+            </View>
+          ))}
+
+          <View style={styles.tags}>
+            <Chip small label={t(`category.${recipe.category}`)} />
+            <Chip small label={t(`cuisine.${recipe.cuisine}`, { defaultValue: recipe.cuisine })} />
+            {recipe.tags.map((tag) => (
+              <Chip key={tag} small label={t(`tag.${tag}`)} />
+            ))}
+          </View>
+          {recipe.imageCredit ? <T variant="caption">{recipe.imageCredit}</T> : null}
+          {recipe.gallery?.length && recipe.video ? (
+            <T variant="caption">{t('recipe.galleryCredit', { channel: recipe.video.channel })}</T>
           ) : null}
 
           {recipe.source === 'user' ? (
@@ -165,131 +147,137 @@ function RecipeDetail({ recipe }: { recipe: Recipe }) {
                 title={t('actions.edit')}
                 icon="create-outline"
                 variant="secondary"
-                style={styles.flex}
+                style={styles.flexButton}
                 onPress={() => router.push({ pathname: '/my-recipe/edit', params: { id: recipe.id } })}
               />
-              <Button
-                title={t('actions.delete')}
-                icon="trash-outline"
-                variant="danger"
-                style={styles.flex}
-                onPress={confirmDelete}
-              />
+              <Button title={t('actions.delete')} icon="trash-outline" variant="danger" style={styles.flexButton} onPress={confirmDelete} />
             </View>
           ) : null}
-
-          <SectionHeader title={t('recipe.ingredients')} />
-          <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
-            {recipe.ingredients.map((ing, idx) => {
-              const status = statusOf(ing.ingredientId, ing.optional);
-              const sub = status === 'substitute' ? subOf(ing.ingredientId) : undefined;
-              return (
-                <View
-                  key={`${ing.ingredientId}-${idx}`}
-                  style={[
-                    styles.ingRow,
-                    idx > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
-                  ]}>
-                  <StatusIcon status={status} />
-                  <View style={styles.flex}>
-                    <T color={status === 'missing' ? c.warning : undefined}>
-                      {nameOf(ing.ingredientId)}
-                      {ing.optional ? <T variant="caption">{`  (${t('recipe.optional')})`}</T> : null}
-                    </T>
-                    {sub ? (
-                      <T variant="caption">
-                        {t('recipe.substitute', { name: nameOf(sub.substituteId) })}
-                        {loc(sub.note) ? ` — ${loc(sub.note)}` : ''}
-                      </T>
-                    ) : null}
-                  </View>
-                  <T variant="small" style={styles.amount}>
-                    {loc(ing.amount)}
-                  </T>
-                </View>
-              );
-            })}
-          </View>
-
-          {toBuy.length > 0 ? (
-            <Button
-              title={added ? t('recipe.added') : t('recipe.addToShopping', { count: toBuy.length })}
-              icon={added ? 'checkmark' : 'cart-outline'}
-              variant="secondary"
-              disabled={added}
-              onPress={addToShopping}
-              style={styles.shopButton}
-            />
-          ) : null}
-
-          <SectionHeader title={t('recipe.steps')} />
-          {steps.length === 0 ? (
-            <T variant="small">{t('recipe.noSteps')}</T>
-          ) : (
-            steps.map((step, i) => (
-              <View key={i} style={styles.step} accessibilityLabel={`${t('recipe.stepNumber', { n: i + 1 })}. ${step}`}>
-                <View style={[styles.stepNum, { backgroundColor: c.primarySoft }]}>
-                  <T variant="small" color={c.primaryStrong} style={styles.bold}>
-                    {i + 1}
-                  </T>
-                </View>
-                <T style={styles.flex}>{step}</T>
-              </View>
-            ))
-          )}
         </View>
       </ScrollView>
+
+      {pastPhoto ? (
+        <View style={[styles.bar, { height: barHeight, paddingTop: insets.top, backgroundColor: c.background, borderBottomColor: c.border }]}>
+          <Text numberOfLines={1} style={[styles.barTitle, { color: c.text }]}>
+            {title}
+          </Text>
+        </View>
+      ) : null}
+      <RoundButton icon="arrow-back" label={t('recipe.goBack')} onPress={goBack} style={{ top: insets.top + 8, left: 16 }} />
+      <Pressable
+        onPress={() => useFavorites.getState().toggle(recipe.id)}
+        accessibilityRole="button"
+        accessibilityLabel={fav ? t('card.removeFavorite') : t('card.addFavorite')}
+        hitSlop={8}
+        style={[styles.round, { top: insets.top + 8, right: 16, backgroundColor: c.background }]}>
+        <HeartIcon fav={fav} size={22} color={fav ? c.primary : c.text} />
+      </Pressable>
+
+      {steps.length ? (
+        <View style={[styles.footer, { backgroundColor: c.background, borderTopColor: c.border, paddingBottom: insets.bottom + Spacing.three }]}>
+          <Button
+            title={t('recipe.cook')}
+            icon="play"
+            onPress={() => router.push({ pathname: '/cook/[id]', params: { id: recipe.id, servings: String(servings) } })}
+            style={styles.cookButton}
+          />
+        </View>
+      ) : null}
     </View>
   );
 }
 
-function StatusIcon({ status }: { status: Status }) {
+function RoundButton({ icon, label, onPress, style }: { icon: 'arrow-back'; label: string; onPress: () => void; style: object }) {
+  const c = useTheme();
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={8} style={[styles.round, { backgroundColor: c.background }, style]}>
+      <Ionicons name={icon} size={22} color={c.text} />
+    </Pressable>
+  );
+}
+
+/** The video of this dish, or a YouTube search when we don't have one. */
+function VideoRow({ recipe }: { recipe: Recipe }) {
+  const c = useTheme();
+  const { t, loc } = useLang();
+  const { video } = recipe;
+  const title = video ? t('recipe.watchVideo') : t('recipe.findVideo');
+  const text = video ? video.channel : t('recipe.findVideoHint');
+  return (
+    <PressableScale
+      onPress={() =>
+        video ? openVideo(video, c.background) : searchVideo(t('recipe.videoQuery', { title: loc(recipe.title) }), c.background)
+      }
+      accessibilityRole="link"
+      accessibilityLabel={`${title}. ${text}`}
+      style={[styles.videoRow, { backgroundColor: c.backgroundElement }]}>
+      <View style={[styles.videoThumb, { backgroundColor: c.backgroundSelected }]}>
+        {video ? <Image source={{ uri: videoThumb(video) }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
+        <View style={[styles.play, { backgroundColor: c.primary }]}>
+          <Ionicons name={video ? 'play' : 'search'} size={16} color={c.primaryText} style={video ? styles.playIcon : undefined} />
+        </View>
+      </View>
+      <View style={styles.flex}>
+        <T style={styles.bold}>{title}</T>
+        <T variant="small" numberOfLines={1}>
+          {text}
+        </T>
+      </View>
+    </PressableScale>
+  );
+}
+
+function Servings({ value, onChange }: { value: number; onChange: (n: number) => void }) {
   const c = useTheme();
   const { t } = useLang();
-  const spec: Record<Status, { icon: IconName; color: string; label: string }> = {
-    have: { icon: 'checkmark-circle', color: c.success, label: t('recipe.have') },
-    substitute: { icon: 'swap-horizontal', color: c.primary, label: t('card.withSubstitute') },
-    missing: { icon: 'cart-outline', color: c.warning, label: t('recipe.missing') },
-    staple: { icon: 'ellipse', color: c.textSecondary, label: t('recipe.staple') },
-    optional: { icon: 'ellipse-outline', color: c.textSecondary, label: t('recipe.optional') },
+  const button = (icon: 'remove' | 'add', next: number, label: string) => {
+    const disabled = next < 1 || next > 24;
+    return (
+      <Pressable
+        onPress={() => onChange(next)}
+        disabled={disabled}
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        accessibilityState={{ disabled }}
+        hitSlop={4}
+        style={({ pressed }) => [styles.stepperButton, { backgroundColor: c.background, opacity: disabled ? 0.4 : pressed ? 0.6 : 1 }]}>
+        <Ionicons name={icon} size={20} color={c.text} />
+      </Pressable>
+    );
   };
-  const s = spec[status];
-  const small = status === 'staple' || status === 'optional';
   return (
-    <View style={styles.statusIcon} accessible accessibilityLabel={s.label}>
-      <Ionicons name={s.icon} size={small ? 10 : 20} color={s.color} />
+    <View style={[styles.stepper, { backgroundColor: c.backgroundElement }]}>
+      {button('remove', value - 1, t('recipe.fewer'))}
+      <T style={styles.stepperText}>{t('servings', { count: value })}</T>
+      {button('add', value + 1, t('recipe.moreServings'))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  bold: { fontWeight: '700' },
-  hero: { width: '100%', height: 260 },
-  body: {
-    padding: Spacing.three,
-    gap: Spacing.two,
-    width: '100%',
-    maxWidth: MaxContentWidth,
-    alignSelf: 'center',
-  },
-  meta: { flexDirection: 'row', flexWrap: 'wrap', columnGap: Spacing.three, rowGap: Spacing.one },
-  metaItem: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.one },
-  userActions: { flexDirection: 'row', gap: Spacing.two, marginTop: Spacing.two },
-  card: { borderRadius: Radius.md, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  ingRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: 10,
-  },
-  headerHeart: { padding: Spacing.one },
-  statusIcon: { width: 22, alignItems: 'center' },
-  // Long amounts ("1 kašičica kajenskog bibera") wrap here instead of squeezing the ingredient name.
-  amount: { maxWidth: '40%', textAlign: 'right' },
-  shopButton: { marginTop: Spacing.two },
-  step: { flexDirection: 'row', gap: Spacing.three, marginBottom: Spacing.three },
-  stepNum: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  center: { justifyContent: 'center' },
+  bold: { fontWeight: '600' },
+  body: { padding: Spacing.three, gap: Spacing.two, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
+  title: { fontFamily: Fonts.display, fontSize: 29, lineHeight: 32, letterSpacing: -0.6 },
+  facts: { flexDirection: 'row', gap: Spacing.two, marginVertical: Spacing.one },
+  factValue: { fontFamily: Fonts.display, fontSize: 20, lineHeight: 26 },
+  haveAll: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, borderRadius: Radius.md, paddingHorizontal: 14, minHeight: 52 },
+  videoRow: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: Radius.md, padding: 6 },
+  videoThumb: { width: 84, height: 52, borderRadius: 12, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  play: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  playIcon: { marginLeft: 2 },
+  step: { flexDirection: 'row', gap: 14, marginBottom: Spacing.three },
+  stepNum: { width: 22, fontFamily: Fonts.display, fontSize: 21, lineHeight: 25 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: Spacing.two },
+  userActions: { flexDirection: 'row', gap: Spacing.two, marginTop: Spacing.three },
+  flexButton: { minWidth: 140 },
+  round: { position: 'absolute', width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  bar: { position: 'absolute', top: 0, left: 0, right: 0, justifyContent: 'center', paddingHorizontal: 70, borderBottomWidth: StyleSheet.hairlineWidth },
+  barTitle: { fontFamily: Fonts.displayMedium, fontSize: 18, textAlign: 'center' },
+  footer: { paddingHorizontal: Spacing.three, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth },
+  cookButton: { minHeight: 56, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
+  stepper: { flexDirection: 'row', alignItems: 'center', borderRadius: 14, padding: 4 },
+  stepperButton: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  stepperText: { minWidth: 86, textAlign: 'center', fontSize: 15, fontWeight: '600' },
 });

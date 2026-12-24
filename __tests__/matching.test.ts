@@ -49,6 +49,12 @@ describe('matchRecipes', () => {
     expect(r[0].coverage).toBe(1);
   });
 
+  it('has no limit with Infinity: everything that uses the pantry, fewest missing first', () => {
+    const big = recipe('big', ['egg', 'a', 'b', 'c', 'd', 'e', 'f']);
+    const r = matchRecipes([big, recipe('small', ['egg', 'a']), recipe('other', ['a', 'b'])], { ...base, pantry: ['egg'], maxMissing: Infinity });
+    expect(r.map((m) => [m.recipe.id, m.toBuy.length])).toEqual([['small', 1], ['big', 6]]);
+  });
+
   it('includes recipes missing up to maxMissing ingredients, listing what to buy', () => {
     const r = matchRecipes(all, { ...base, pantry: ['egg', 'flour'], maxMissing: 2 });
     const ids = r.map((m) => m.recipe.id);

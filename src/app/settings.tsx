@@ -22,8 +22,8 @@ export default function SettingsScreen() {
   const setLang = useSettings((s) => s.setLang);
   const assumeStaples = useSettings((s) => s.assumeStaples);
   const setAssumeStaples = useSettings((s) => s.setAssumeStaples);
-  const showMissing = useSettings((s) => s.showMissing);
-  const setShowMissing = useSettings((s) => s.setShowMissing);
+  const theme = useSettings((s) => s.theme);
+  const setTheme = useSettings((s) => s.setTheme);
   const { recipes } = useCatalog();
   const syncing = useCatalogStore((s) => s.syncing);
   const lastSync = useCatalogStore((s) => s.lastSync);
@@ -56,7 +56,7 @@ export default function SettingsScreen() {
         value={value}
         onValueChange={onChange}
         accessibilityLabel={label}
-        trackColor={{ true: c.primary, false: c.backgroundSelected }}
+        trackColor={{ true: c.success, false: c.backgroundSelected }}
         thumbColor="#FFFFFF"
       />
     </View>
@@ -65,6 +65,19 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.flex, { backgroundColor: c.background }]}>
       <ScrollView contentContainerStyle={styles.content}>
+        <SectionHeader title={t('settings.theme')} />
+        <Segmented
+          options={[
+            { key: 'system', label: t('settings.themeSystem') },
+            { key: 'light', label: t('settings.themeLight') },
+            { key: 'dark', label: t('settings.themeDark') },
+          ]}
+          value={theme}
+          onChange={setTheme}
+          role="radiogroup"
+          label={t('settings.theme')}
+        />
+
         <SectionHeader title={t('settings.language')} />
         <Segmented
           options={LANGS}
@@ -76,7 +89,6 @@ export default function SettingsScreen() {
 
         <SectionHeader title={t('settings.preferences')} />
         {toggleRow(t('settings.assumeStaples'), assumeStaples, setAssumeStaples)}
-        {toggleRow(t('settings.showMissing'), showMissing, setShowMissing)}
 
         <SectionHeader title={t('settings.recipes')} />
         <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
@@ -111,6 +123,7 @@ export default function SettingsScreen() {
           <T variant="subtitle">{t('appName')}</T>
           <T variant="small">{t('settings.creditsMealdb')}</T>
           <T variant="small">{t('settings.creditsWikimedia')}</T>
+          <T variant="small">{t('settings.creditsVideo')}</T>
         </View>
       </ScrollView>
     </SafeAreaView>

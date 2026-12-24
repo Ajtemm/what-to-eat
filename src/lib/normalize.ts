@@ -11,9 +11,12 @@ export function normalizeText(input: string): string {
     .trim();
 }
 
-/** All searchable terms of an ingredient, normalized. Both languages are always searched. */
-function termsOf(ing: Ingredient): string[] {
-  return [ing.name.sr, ing.name.en, ...ing.synonyms.sr, ...ing.synonyms.en].map(normalizeText);
+/** Best rank over names and synonyms, in both languages. A name beats a synonym that matches equally well. */
+function rankIngredient(ing: Ingredient, q: string): number | null {
+  const byName = rank([ing.name.sr, ing.name.en].map(normalizeText), q);
+  const bySynonym = rank([...ing.synonyms.sr, ...ing.synonyms.en].map(normalizeText), q);
+  if (byName === null) return bySynonym === null ? null : bySynonym + 0.5;
+  return bySynonym === null ? byName : Math.min(byName, bySynonym + 0.5);
 }
 
 /**
@@ -38,7 +41,7 @@ export function searchIngredients(query: string, catalog: Ingredient[], limit = 
   if (!q) return [];
   const hits: { ing: Ingredient; r: number; len: number }[] = [];
   for (const ing of catalog) {
-    const r = rank(termsOf(ing), q);
+    const r = rankIngredient(ing, q);
     if (r !== null) hits.push({ ing, r, len: ing.name.sr.length });
   }
   hits.sort((a, b) => a.r - b.r || a.len - b.len);
