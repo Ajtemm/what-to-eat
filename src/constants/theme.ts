@@ -16,6 +16,8 @@ export const Colors = {
     primary: '#C93F17',
     primaryText: '#FFFFFF',
     primarySoft: '#FBE7DF',
+    /** Text and icons on `primarySoft`. */
+    primaryOnSoft: '#B23411',
     success: '#1E6B47',
     successText: '#FFFFFF',
     successSoft: '#DCEFE4',
@@ -45,6 +47,7 @@ export const Colors = {
     primary: '#FFBE4D',
     primaryText: '#2A1A00',
     primarySoft: '#21392F',
+    primaryOnSoft: '#FFBE4D',
     success: '#86DBAB',
     successText: '#0B2418',
     successSoft: '#1D4030',

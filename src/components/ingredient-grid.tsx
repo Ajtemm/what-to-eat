@@ -6,6 +6,7 @@ import { IngredientImage } from '@/components/ingredient-image';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
+import { capitalize } from '@/lib/text';
 import type { Ingredient } from '@/types';
 
 const GAP = 10;
@@ -42,7 +43,7 @@ const Tile = memo(function Tile({ ingredient, width, on, onToggle }: { ingredien
         <IngredientImage id={ingredient.id} category={ingredient.category} size={PHOTO} />
       </View>
       <Text numberOfLines={2} style={[styles.name, { color: on ? c.successText : c.text }]}>
-        {name.charAt(0).toUpperCase() + name.slice(1)}
+        {capitalize(name)}
       </Text>
       {on ? (
         <View style={[styles.tick, { backgroundColor: c.successText }]}>

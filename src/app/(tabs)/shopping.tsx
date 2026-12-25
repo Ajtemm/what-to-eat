@@ -4,17 +4,24 @@ import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { IngredientTile } from '@/components/ingredient-image';
-import { Button, EmptyState, IconButton, PressableScale, ScreenHeader, T } from '@/components/ui';
+import { Button, EmptyState, IconButton, PressableScale, ScreenHeader, SectionHeader, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
+import { findIngredient, normalizeText } from '@/lib/normalize';
+import { capitalize, splitTitle } from '@/lib/text';
 import { useCatalog } from '@/store/catalog';
 import { useShopping, type ShoppingItem } from '@/store/shopping';
+import { useSnackbar } from '@/store/snackbar';
+
+/** Stands for the "Bought" heading in the list. */
+const BOUGHT = '#bought' as const;
 
 export default function ShoppingScreen() {
   const c = useTheme();
   const { t, loc } = useLang();
-  const { ingredientById, recipeById } = useCatalog();
+  const { ingredients, ingredientById, recipeById } = useCatalog();
+  const say = useSnackbar((s) => s.show);
   const items = useShopping((s) => s.items);
   const addText = useShopping((s) => s.addText);
   const toggle = useShopping((s) => s.toggle);
@@ -23,20 +30,46 @@ export default function ShoppingScreen() {
   const moveCheckedToPantry = useShopping((s) => s.moveCheckedToPantry);
   const [text, setText] = useState('');
 
-  // Unchecked first, bought at the bottom; stable within each group.
-  const sorted = useMemo(() => [...items.filter((i) => !i.checked), ...items.filter((i) => i.checked)], [items]);
-  const anyChecked = items.some((i) => i.checked);
+  // What is left to buy first, then a heading and what is bought; stable within each group.
+  const bought = useMemo(() => items.filter((i) => i.checked), [items]);
+  const rows = useMemo<(ShoppingItem | typeof BOUGHT)[]>(
+    () => [...items.filter((i) => !i.checked), ...(bought.length ? [BOUGHT, ...bought] : [])],
+    [items, bought],
+  );
+  // Only things the app knows as ingredients can go to the fridge.
+  const forFridge = bought.some((i) => i.ingredientId);
 
   const nameOf = (i: ShoppingItem) =>
-    (i.ingredientId ? loc(ingredientById.get(i.ingredientId)?.name) : '') || i.text || i.ingredientId || '';
+    capitalize(i.text || (i.ingredientId ? loc(ingredientById.get(i.ingredientId)?.name) || i.ingredientId : ''));
 
   const submit = () => {
     if (!text.trim()) return;
-    addText(text);
+    const same = items.find((i) => !i.checked && normalizeText(nameOf(i)) === normalizeText(text));
+    if (same) say(t('shopping.already', { name: nameOf(same) }));
+    else addText(text, findIngredient(text, ingredients)?.id);
     setText('');
   };
 
-  const renderItem = ({ item }: { item: ShoppingItem }) => {
+  const renderItem = ({ item }: { item: ShoppingItem | typeof BOUGHT }) => {
+    if (item === BOUGHT) {
+      return (
+        <SectionHeader
+          title={`${t('shopping.bought')} (${bought.length})`}
+          action={
+            <Pressable
+              onPress={() => say(t('shopping.cleared', { count: bought.length }), clearChecked())}
+              hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
+              accessibilityRole="button"
+              accessibilityLabel={t('shopping.clearBought')}
+              style={({ pressed }) => [styles.clear, { opacity: pressed ? 0.6 : 1 }]}>
+              <T color={c.primary} style={styles.clearText}>
+                {t('actions.delete')}
+              </T>
+            </Pressable>
+          }
+        />
+      );
+    }
     const name = nameOf(item);
     const recipe = item.recipeId ? recipeById.get(item.recipeId) : undefined;
     return (
@@ -69,7 +102,7 @@ export default function ShoppingScreen() {
             </T>
             {recipe ? (
               <T variant="caption" numberOfLines={1}>
-                {t('shopping.forRecipe', { title: loc(recipe.title) })}
+                {t('shopping.forRecipe', { title: splitTitle(loc(recipe.title)).name })}
               </T>
             ) : null}
           </View>
@@ -79,7 +112,7 @@ export default function ShoppingScreen() {
           size={20}
           color={c.textSecondary}
           label={t('shopping.removeLabel', { name })}
-          onPress={() => remove(item.id)}
+          onPress={() => say(t('shopping.removed', { name }), remove(item.id))}
         />
       </View>
     );
@@ -112,11 +145,12 @@ export default function ShoppingScreen() {
       </View>
 
       <FlatList
-        data={sorted}
-        keyExtractor={(i) => i.id}
+        style={styles.flex}
+        data={rows}
+        keyExtractor={(i) => (i === BOUGHT ? i : i.id)}
         renderItem={renderItem}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.listContent, !sorted.length && styles.grow]}
+        contentContainerStyle={[styles.listContent, !rows.length && styles.grow]}
         ListEmptyComponent={
           <EmptyState
             icon="cart-outline"
@@ -133,15 +167,12 @@ export default function ShoppingScreen() {
             }
           />
         }
-        ListFooterComponent={
-          anyChecked ? (
-            <View style={styles.actions}>
-              <Button title={t('shopping.moveToPantry')} icon="basket-outline" onPress={moveCheckedToPantry} />
-              <Button title={t('shopping.clearBought')} icon="trash-outline" variant="ghost" onPress={clearChecked} />
-            </View>
-          ) : undefined
-        }
       />
+      {forFridge ? (
+        <View style={[styles.footer, { borderTopColor: c.border }]}>
+          <Button title={t('shopping.moveToPantry')} icon="basket-outline" onPress={() => say(t('shopping.moved', { count: bought.filter((i) => i.ingredientId).length }), moveCheckedToPantry())} />
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -162,5 +193,7 @@ const styles = StyleSheet.create({
   rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 46 },
   rowText: { flex: 1 },
   struck: { textDecorationLine: 'line-through' },
-  actions: { gap: Spacing.two, marginTop: Spacing.four },
+  clear: { minHeight: 32, justifyContent: 'center' },
+  clearText: { fontSize: 15, fontWeight: '700' },
+  footer: { paddingHorizontal: Spacing.three, paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth },
 });

@@ -12,6 +12,7 @@ import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useIsDark, useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
 import type { MatchResult } from '@/lib/matching';
+import { splitTitle } from '@/lib/text';
 import { useCatalog } from '@/store/catalog';
 import { useFavorites, useIsFavorite } from '@/store/favorites';
 
@@ -99,7 +100,7 @@ function Slide({ match, width, height, load, showStatus }: { match: MatchResult;
   const { recipe, toBuy, substituted } = match;
   const title = loc(recipe.title);
   // "Rapi pita (akadska pita od krompira…)": the explanation can wait for the recipe itself.
-  const name = title.split(/ \(| – /)[0];
+  const { name } = splitTitle(title);
   const names = toBuy.map((id) => loc(ingredientById.get(id)?.name) || id);
   const status = names.length === 1 ? t('missing.one', { name: names[0] }) : names.length ? t(names.length > 2 ? 'missing.several' : 'missing.many', { n: names.length, names: names.join(', ') }) : substituted.length ? t('home.withSwap') : t('home.haveAll');
   const facts = `${t('minutes', { count: recipe.timeMin })}, ${t(`difficulty.${recipe.difficulty}`).toLowerCase()}`;

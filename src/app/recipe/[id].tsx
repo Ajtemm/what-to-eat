@@ -17,6 +17,7 @@ import { useLang } from '@/i18n';
 import { confirmAction } from '@/lib/confirm';
 import { openVideo, searchVideo, videoThumb } from '@/lib/video';
 import { useCatalog } from '@/store/catalog';
+import { useCooking } from '@/store/cooking';
 import { useFavorites, useIsFavorite } from '@/store/favorites';
 import { useUserRecipes } from '@/store/userRecipes';
 import type { Recipe } from '@/types';
@@ -49,7 +50,8 @@ function RecipeDetail({ recipe }: { recipe: Recipe }) {
   const { toBuy } = useRecipeStatus(recipe);
   const fav = useIsFavorite(recipe.id);
   const dark = useIsDark();
-  const [servings, setServings] = useState(recipe.servings);
+  const [servings, setServings] = useState(() => useCooking.getState().progress[recipe.id]?.servings ?? recipe.servings);
+  const stoppedAt = useCooking((s) => s.progress[recipe.id]?.step ?? 0);
   // Once the photo has scrolled away, a solid bar keeps the buttons and the clock readable.
   const [pastPhoto, setPastPhoto] = useState(false);
   const barHeight = insets.top + 60;
@@ -176,7 +178,7 @@ function RecipeDetail({ recipe }: { recipe: Recipe }) {
       {steps.length ? (
         <View style={[styles.footer, { backgroundColor: c.background, borderTopColor: c.border, paddingBottom: insets.bottom + Spacing.three }]}>
           <Button
-            title={t('recipe.cook')}
+            title={stoppedAt ? t('recipe.resume', { n: stoppedAt + 1 }) : t('recipe.cook')}
             icon="play"
             onPress={() => router.push({ pathname: '/cook/[id]', params: { id: recipe.id, servings: String(servings) } })}
             style={styles.cookButton}

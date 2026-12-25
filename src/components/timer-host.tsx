@@ -2,16 +2,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, StyleSheet, Text, Vibration, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { KeepAwake } from '@/components/keep-awake';
 import { Button, T } from '@/components/ui';
 import { Fonts, Radius, Spacing } from '@/constants/theme';
+import { useFloatBottom } from '@/hooks/use-float-bottom';
 import { useNow } from '@/hooks/use-now';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
 import { formatClock, secondsLeft } from '@/lib/step-timers';
 import { useCatalog } from '@/store/catalog';
+import { useSnackbar } from '@/store/snackbar';
 import { useTimers, type CookTimer } from '@/store/timers';
 
 /**
@@ -27,7 +28,8 @@ export function TimerHost() {
 function ActiveTimers({ timers }: { timers: CookTimer[] }) {
   const c = useTheme();
   const { t, loc } = useLang();
-  const insets = useSafeAreaInsets();
+  const bottom = useFloatBottom();
+  const message = useSnackbar((s) => Boolean(s.current));
   const path = usePathname();
   const { recipeById } = useCatalog();
   const now = useNow(true);
@@ -62,7 +64,7 @@ function ActiveTimers({ timers }: { timers: CookTimer[] }) {
           onPress={() => router.push({ pathname: '/cook/[id]', params: { id: next.recipeId, step: String(next.step), servings: String(next.servings) } })}
           accessibilityRole="button"
           accessibilityLabel={`${label(next)}, ${formatClock(secondsLeft(next, now))}`}
-          style={[styles.pill, { bottom: insets.bottom + 96, backgroundColor: c.success }]}>
+          style={[styles.pill, { bottom: bottom + (message ? 64 : 0), backgroundColor: c.success }]}>
           <Ionicons name="timer-outline" size={20} color={c.successText} />
           <Text style={[styles.pillText, { color: c.successText }]}>{formatClock(secondsLeft(next, now))}</Text>
         </Pressable>

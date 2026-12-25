@@ -44,7 +44,7 @@ export default function FavoritesScreen() {
           key="fav"
           data={favorites}
           keyExtractor={(r) => r.id}
-          renderItem={({ item }) => <RecipeCard recipe={item} />}
+          renderItem={({ item }) => <RecipeCard recipe={item} undoRemove />}
           contentContainerStyle={[styles.listContent, !favorites.length && styles.grow]}
           ListEmptyComponent={
             <EmptyState

@@ -62,6 +62,8 @@ export function DishesView() {
   const column = (Math.min(width, MaxContentWidth) - 2 * Spacing.three - COLUMN_GAP) / 2;
   const photoEnd = heroHeight(height) - HERO_OVERLAP - insets.top;
 
+  /** Filters are the likely reason for an empty list, so then the way out is to reset them. */
+  const filteredOut = active > 0 && !(tab === 'almost' && lacking.length);
   const count = (n: number) => (n ? ` ${n}` : '');
 
   return (
@@ -145,15 +147,17 @@ export function DishesView() {
         ListEmptyComponent={
           <EmptyState
             icon="restaurant-outline"
-            title={tab === 'now' ? t('home.noneNow') : lacking.length ? t('home.noneAlmost') : t('home.noneOther')}
-            text={tab === 'now' ? t('home.noneNowText') : t('home.noneAlmostText')}
+            title={filteredOut ? t('home.noneFiltered') : tab === 'now' ? t('home.noneNow') : lacking.length ? t('home.noneAlmost') : t('home.noneOther')}
+            text={filteredOut ? t('home.noneFilteredText') : tab === 'now' ? t('home.noneNowText') : t('home.noneAlmostText')}
             action={
               <View style={styles.emptyActions}>
-                <Button title={t('home.addIngredients')} onPress={() => setPicking(true)} />
+                {filteredOut ? (
+                  <Button title={t('home.resetFilters')} onPress={() => useSettings.getState().resetFilters()} />
+                ) : (
+                  <Button title={t('home.addIngredients')} onPress={() => setPicking(true)} />
+                )}
                 {tab === 'almost' && lacking.length ? (
                   <Button title={t('home.showAny')} variant="secondary" onPress={() => setMaxMissing(null)} />
-                ) : active ? (
-                  <Button title={t('home.resetFilters')} variant="secondary" onPress={() => useSettings.getState().resetFilters()} />
                 ) : tab === 'now' && lacking.length ? (
                   <Button title={t('home.seeAlmost')} variant="secondary" onPress={() => setChosen('almost')} />
                 ) : null}

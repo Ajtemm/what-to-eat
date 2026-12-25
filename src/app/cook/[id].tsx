@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { IngredientTile } from '@/components/ingredient-image';
@@ -16,8 +16,10 @@ import { useNow } from '@/hooks/use-now';
 import { useRecipeStatus } from '@/hooks/use-recipe-status';
 import { useIsDark, useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
+import { capitalize } from '@/lib/text';
 import { findStepTimers, formatClock, secondsLeft } from '@/lib/step-timers';
 import { useCatalog } from '@/store/catalog';
+import { useCooking } from '@/store/cooking';
 import { usePantry } from '@/store/pantry';
 import { timerId, useTimers } from '@/store/timers';
 import type { Recipe } from '@/types';
@@ -39,7 +41,7 @@ export default function CookScreen() {
     );
   }
   const servings = Number(params.servings) || recipe.servings;
-  return <Cooking key={`${recipe.id}:${params.step ?? ''}`} recipe={recipe} servings={servings} firstStep={Number(params.step) || 0} />;
+  return <Cooking key={`${recipe.id}:${params.step ?? ''}`} recipe={recipe} servings={servings} firstStep={params.step ? Number(params.step) || 0 : undefined} />;
 }
 
 /** Process photos spread over the steps; the finished dish belongs to the last one. */
@@ -49,15 +51,25 @@ function photoFor(recipe: Recipe, step: number, total: number): string | null {
   return g[Math.min(g.length - 1, Math.floor((step * g.length) / Math.max(1, total - 1)))];
 }
 
-function Cooking({ recipe, servings, firstStep }: { recipe: Recipe; servings: number; firstStep: number }) {
+function Cooking({ recipe, servings, firstStep }: { recipe: Recipe; servings: number; firstStep?: number }) {
   const c = useTheme();
   const { t, loc, locList } = useLang();
   const insets = useSafeAreaInsets();
   const steps = locList(recipe.steps);
-  const [step, setStep] = useState(Math.min(firstStep, Math.max(0, steps.length - 1)));
+  // Opened again after closing by accident, it goes on from the same step.
+  const [step, setStepState] = useState(() =>
+    Math.min(firstStep ?? useCooking.getState().progress[recipe.id]?.step ?? 0, Math.max(0, steps.length - 1)),
+  );
+  const setStep = (n: number) => {
+    setStepState(n);
+    useCooking.getState().save(recipe.id, n, servings);
+  };
   const [listOpen, setListOpen] = useState(false);
   const [photoOpen, setPhotoOpen] = useState(false);
   const [finished, setFinished] = useState(false);
+  const { height } = useWindowDimensions();
+  // A tall phone has room for a bigger photo; on a small one the text comes first.
+  const photoHeight = height < 700 ? 150 : Math.round(Math.min(340, height * 0.32));
 
   if (finished) return <Finished recipe={recipe} />;
 
@@ -67,6 +79,7 @@ function Cooking({ recipe, servings, firstStep }: { recipe: Recipe; servings: nu
   const next = () => {
     if (!last) return setStep(step + 1);
     useTimers.getState().stopRecipe(recipe.id);
+    useCooking.getState().finish(recipe.id);
     setFinished(true);
   };
 
@@ -89,13 +102,15 @@ function Cooking({ recipe, servings, firstStep }: { recipe: Recipe; servings: nu
           ))}
         </View>
 
+        <OtherTimers recipeId={recipe.id} step={step} onStep={setStep} />
+
         <ScrollView key={step} contentContainerStyle={styles.stepBody} showsVerticalScrollIndicator={false}>
           <Pressable
             disabled={!photo}
             onPress={() => setPhotoOpen(true)}
             accessibilityRole="imagebutton"
             accessibilityLabel={photo ? t('recipe.enlarge') : undefined}>
-            <RecipeImage uri={photo} category={recipe.category} style={styles.photo} />
+            <RecipeImage uri={photo} category={recipe.category} style={[styles.photo, { height: photoHeight }]} />
           </Pressable>
           <Text style={[styles.count, { color: c.cookTextSoft }]}>{t('cook.stepOf', { n: step + 1, total: steps.length })}</Text>
           <Text style={[styles.stepText, { color: c.cookText }]}>{text}</Text>
@@ -177,13 +192,51 @@ function StepTimers({ recipeId, step, text, servings }: { recipeId: string; step
               accessibilityLabel={timer ? t('cook.stopTimer') : t('cook.startTimerLabel', { time })}
               style={({ pressed }) => [styles.timerButton, { backgroundColor: timer ? 'transparent' : c.cookAction, borderColor: timer ? c.cookTextSoft : c.cookAction, opacity: pressed ? 0.7 : 1 }]}>
               <Text style={[styles.timerButtonText, { color: timer ? c.cookText : c.cookActionText }]}>
-                {timer ? t('cook.stopTimer') : t('cook.startTimer', { time })}
+                {timer ? t('cook.stopTimer') : t('cook.startTimer')}
               </Text>
             </Pressable>
           </View>
         );
       })}
       {anyHere ? <Text style={[styles.note, { color: c.cookTextSoft }]}>{t('cook.timerNote')}</Text> : null}
+    </View>
+  );
+}
+
+/** Timers of other steps keep running while you read this one, so they stay in sight. Tap to go to that step. */
+function OtherTimers({ recipeId, step, onStep }: { recipeId: string; step: number; onStep: (step: number) => void }) {
+  const c = useTheme();
+  const { t, loc } = useLang();
+  const { recipeById } = useCatalog();
+  const timers = useTimers((s) => s.timers);
+  const others = timers.filter((x) => x.recipeId !== recipeId || x.step !== step).sort((a, b) => a.endsAt - b.endsAt);
+  const now = useNow(others.length > 0);
+  if (!others.length) return null;
+  return (
+    <View style={styles.others}>
+      {others.map((x) => {
+        const here = x.recipeId === recipeId;
+        const title = loc(recipeById.get(x.recipeId)?.title);
+        const time = formatClock(secondsLeft(x, now));
+        return (
+          <Pressable
+            key={x.id}
+            onPress={() =>
+              here
+                ? onStep(x.step)
+                : router.push({ pathname: '/cook/[id]', params: { id: x.recipeId, step: String(x.step), servings: String(x.servings) } })
+            }
+            accessibilityRole="button"
+            accessibilityLabel={t('cook.goToTimer', { title, n: x.step + 1, time })}
+            style={({ pressed }) => [styles.other, { backgroundColor: c.cookRaised, opacity: pressed ? 0.7 : 1 }]}>
+            <Ionicons name="timer-outline" size={18} color={c.cookText} />
+            <Text numberOfLines={1} style={[styles.otherText, { color: c.cookTextSoft }]}>
+              {here ? t('cook.stepShort', { n: x.step + 1 }) : title}
+            </Text>
+            <Text style={[styles.otherClock, { color: c.cookText }]}>{time}</Text>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
@@ -231,7 +284,7 @@ function Finished({ recipe }: { recipe: Recipe }) {
                   style={[styles.usedRow, { borderBottomColor: c.border }]}>
                   <IngredientTile id={id} ingredient={ing} style={{ opacity: on ? 0.45 : 1 }} />
                   <T style={[styles.flex, on && styles.struck]} color={on ? c.textSecondary : c.text}>
-                    {name.charAt(0).toUpperCase() + name.slice(1)}
+                    {capitalize(name)}
                   </T>
                   <Ionicons name={on ? 'checkbox' : 'square-outline'} size={26} color={on ? c.success : c.textSecondary} />
                 </Pressable>
@@ -264,9 +317,13 @@ const styles = StyleSheet.create({
   progress: { flexDirection: 'row', gap: 6, marginTop: Spacing.three, marginBottom: Spacing.three },
   bar: { flex: 1, height: 5, borderRadius: 3 },
   stepBody: { paddingBottom: Spacing.three },
-  photo: { height: 210, borderRadius: Radius.lg },
+  photo: { borderRadius: Radius.lg },
   count: { fontSize: 15, marginTop: 20, marginBottom: 6, fontWeight: '600' },
   stepText: { fontFamily: Fonts.displayMedium, fontSize: 26, lineHeight: 34, letterSpacing: -0.3 },
+  others: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two, marginBottom: Spacing.three },
+  other: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, maxWidth: '100%', borderRadius: 14, paddingHorizontal: 14 },
+  otherText: { flexShrink: 1, fontSize: 15, fontWeight: '600' },
+  otherClock: { fontFamily: Fonts.displayMedium, fontSize: 17, fontVariant: ['tabular-nums'] },
   timers: { gap: Spacing.two, marginTop: Spacing.four },
   timer: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 20, paddingLeft: Spacing.three, paddingRight: Spacing.two, paddingVertical: Spacing.two },
   clock: { flex: 1, fontFamily: Fonts.display, fontSize: 28, fontVariant: ['tabular-nums'] },

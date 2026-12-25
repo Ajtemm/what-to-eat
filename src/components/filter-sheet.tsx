@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -6,7 +6,9 @@ import { Button, Chip, IconButton, T } from '@/components/ui';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
-import type { RecipeFilters } from '@/lib/matching';
+import { applyFilters, matchRecipes, type RecipeFilters } from '@/lib/matching';
+import { useCatalog } from '@/store/catalog';
+import { usePantry } from '@/store/pantry';
 import { useSettings } from '@/store/settings';
 import type { RecipeCategory, RecipeSource, RecipeTag } from '@/types';
 
@@ -38,6 +40,16 @@ export function FilterSheet({ visible, onClose }: { visible: boolean; onClose: (
     if (visible) setDraft(filters);
   }
 
+  // The same dishes Home would show in its two lists, so nobody has to close the sheet to find out it's none.
+  const { recipes, staples, substitutions } = useCatalog();
+  const pantry = usePantry((s) => s.ids);
+  const assumeStaples = useSettings((s) => s.assumeStaples);
+  const maxMissing = useSettings((s) => s.maxMissing) ?? Infinity;
+  const count = useMemo(
+    () => (visible ? matchRecipes(applyFilters(recipes, draft), { pantry, staples, substitutions, assumeStaples, maxMissing }).length : 0),
+    [visible, recipes, draft, pantry, staples, substitutions, assumeStaples, maxMissing],
+  );
+
   const apply = () => {
     setFilters(draft);
     onClose();
@@ -57,7 +69,6 @@ export function FilterSheet({ visible, onClose }: { visible: boolean; onClose: (
           accessibilityLabel={t('actions.close')}
         />
         <View style={[styles.sheet, { backgroundColor: c.background, paddingBottom: insets.bottom + Spacing.three }]}>
-          <View style={[styles.grabber, { backgroundColor: c.border }]} />
           <View style={styles.header}>
             <T variant="subtitle">{t('filters.title')}</T>
             <IconButton icon="close" label={t('actions.close')} onPress={onClose} />
@@ -122,7 +133,7 @@ export function FilterSheet({ visible, onClose }: { visible: boolean; onClose: (
 
           <View style={styles.footer}>
             <Button title={t('filters.reset')} variant="secondary" onPress={reset} style={styles.flex} />
-            <Button title={t('filters.apply')} onPress={apply} style={styles.flex} />
+            <Button title={t('filters.apply', { count })} onPress={apply} style={styles.apply} />
           </View>
         </View>
       </View>
@@ -151,9 +162,8 @@ const styles = StyleSheet.create({
     maxHeight: '88%',
     borderTopLeftRadius: Radius.lg,
     borderTopRightRadius: Radius.lg,
-    paddingTop: Spacing.two,
+    paddingTop: Spacing.three,
   },
-  grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, marginBottom: Spacing.two },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -166,4 +176,5 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two, marginTop: Spacing.one },
   footer: { flexDirection: 'row', gap: Spacing.two, paddingHorizontal: Spacing.three, paddingTop: Spacing.two },
   flex: { flex: 1 },
+  apply: { flex: 2, paddingHorizontal: Spacing.two },
 });

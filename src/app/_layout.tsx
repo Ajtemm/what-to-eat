@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Appearance, Platform, View } from 'react-native';
 
+import { SnackbarHost } from '@/components/snackbar-host';
 import { TimerHost } from '@/components/timer-host';
 import { Fonts } from '@/constants/theme';
 import { useHydrated } from '@/hooks/use-hydrated';
@@ -62,11 +63,13 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="recipe/[id]" options={{ headerShown: false }} />
           <Stack.Screen name="ingredients" options={{ title: t('home.allTitle'), animation: 'slide_from_right' }} />
+          <Stack.Screen name="browse/[group]" options={{ title: '' }} />
           <Stack.Screen name="cook/[id]" options={{ headerShown: false, animation: 'slide_from_bottom' }} />
           <Stack.Screen name="my-recipe/edit" options={{ presentation: 'modal', title: t('myRecipe.title') }} />
           <Stack.Screen name="settings" options={{ title: t('actions.settings') }} />
         </Stack>
         <TimerHost />
+        <SnackbarHost />
       </View>
     </ThemeProvider>
   );

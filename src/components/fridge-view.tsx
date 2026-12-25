@@ -1,15 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, TextInput, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { BackHandler, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AssumedNote, useAssumed } from '@/components/assumed-note';
 import { HERO_OVERLAP, HeroStatusBar, HomeHero, welcomeHeight } from '@/components/home-hero';
 import { IngredientGrid } from '@/components/ingredient-grid';
 import { IngredientTile } from '@/components/ingredient-image';
+import { SearchField } from '@/components/search-field';
 import { ShowDishesButton } from '@/components/show-dishes-button';
 import { IconButton, ScreenHeader, T } from '@/components/ui';
-import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
 import { confirmAction } from '@/lib/confirm';
@@ -17,6 +19,7 @@ import { dayNumber, mealAt } from '@/lib/day';
 import { applyFilters } from '@/lib/matching';
 import { searchIngredients } from '@/lib/normalize';
 import { suggestIdeas } from '@/lib/suggestions';
+import { capitalize } from '@/lib/text';
 import { useCatalog } from '@/store/catalog';
 import { toggleIngredient, useHome } from '@/store/home';
 import { usePantry } from '@/store/pantry';
@@ -69,6 +72,21 @@ export function FridgeView() {
     [ingredients, assumeStaples],
   );
   const suggestions = useMemo(() => searchIngredients(query, visible, 12), [query, visible]);
+  const assumed = useAssumed(query);
+
+  // This view isn't a page of its own, so the phone's back button would close the app instead of going to the dishes.
+  const canLeave = pantry.length > 0;
+  useFocusEffect(
+    useCallback(() => {
+      if (!canLeave) return;
+      const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+        setPicking(false);
+        return true;
+      });
+      return () => sub.remove();
+    }, [canLeave, setPicking]),
+  );
+
   const pick = (id: string) => {
     if (!selected.has(id)) toggleIngredient(id);
     setQuery('');
@@ -122,35 +140,26 @@ export function FridgeView() {
               {t('home.fridgeTitle')}
             </T>
           ) : null}
-          <View style={[styles.search, { backgroundColor: c.backgroundElement }]}>
-            <Ionicons name="search" size={20} color={c.textSecondary} />
-            <TextInput
-              value={query}
-              onChangeText={setQuery}
-              onFocus={() => {
-                setTyping(true);
-                // Lift the field above the keyboard, once the page has grown.
-                if (hero) setTimeout(() => scroll.current?.scrollTo({ y: photoEnd + 1, animated: true }), 50);
-              }}
-              onBlur={() => setTyping(false)}
-              placeholder={t('home.searchPlaceholder')}
-              placeholderTextColor={c.textSecondary}
-              style={[styles.input, { color: c.text }]}
-              autoCorrect={false}
-              autoCapitalize="none"
-              returnKeyType="done"
-              submitBehavior="submit"
-              onSubmitEditing={() => suggestions[0] && pick(suggestions[0].id)}
-              accessibilityLabel={t('home.searchPlaceholder')}
-            />
-            {query ? (
-              <IconButton icon="close-circle" size={20} color={c.textSecondary} label={t('home.clearSearch')} onPress={() => setQuery('')} />
-            ) : null}
-          </View>
+          <SearchField
+            value={query}
+            onChangeText={setQuery}
+            placeholder={t('home.searchPlaceholder')}
+            onFocus={() => {
+              setTyping(true);
+              // Lift the field above the keyboard, once the page has grown.
+              if (hero) setTimeout(() => scroll.current?.scrollTo({ y: photoEnd + 1, animated: true }), 50);
+            }}
+            onBlur={() => setTyping(false)}
+            autoCapitalize="none"
+            returnKeyType="done"
+            submitBehavior="submit"
+            onSubmitEditing={() => suggestions[0] && pick(suggestions[0].id)}
+          />
 
           {query.trim() ? (
             suggestions.length ? (
               <View>
+                <AssumedNote names={assumed} />
                 {suggestions.map((ing) => {
                   const has = selected.has(ing.id);
                   return (
@@ -160,13 +169,15 @@ export function FridgeView() {
                       accessibilityRole="button"
                       style={({ pressed }) => [styles.suggestion, { borderBottomColor: c.border, opacity: pressed ? 0.6 : 1 }]}>
                       <IngredientTile id={ing.id} ingredient={ing} />
-                      <T style={styles.flex}>{loc(ing.name)}</T>
+                      <T style={styles.flex}>{capitalize(loc(ing.name))}</T>
                       {has ? <T variant="small" color={c.success}>{t('home.have')}</T> : null}
                       <Ionicons name={has ? 'checkmark-circle' : 'add-circle'} size={26} color={has ? c.success : c.primary} />
                     </Pressable>
                   );
                 })}
               </View>
+            ) : assumed ? (
+              <AssumedNote names={assumed} />
             ) : (
               <T style={styles.none}>{t('home.noSuggestions', { query: query.trim() })}</T>
             )
@@ -205,8 +216,6 @@ const styles = StyleSheet.create({
   },
   sheet: { marginTop: -HERO_OVERLAP, paddingTop: 20, borderTopLeftRadius: HERO_OVERLAP, borderTopRightRadius: HERO_OVERLAP },
   question: { fontSize: 26, lineHeight: 30 },
-  search: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, paddingHorizontal: Spacing.three, borderRadius: Radius.md, minHeight: 52 },
-  input: { flex: 1, fontSize: 16, paddingVertical: 12 },
   suggestion: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: Spacing.two, borderBottomWidth: StyleSheet.hairlineWidth },
   none: { textAlign: 'center', paddingVertical: Spacing.four },
   link: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 40 },

@@ -14,6 +14,7 @@ export const common = {
       done: 'Gotovo',
       retry: 'Pokušaj ponovo',
       close: 'Zatvori',
+      undo: 'Poništi',
       settings: 'Podešavanja',
     },
     category: {
@@ -110,6 +111,7 @@ export const common = {
       done: 'Done',
       retry: 'Try again',
       close: 'Close',
+      undo: 'Undo',
       settings: 'Settings',
     },
     category: {

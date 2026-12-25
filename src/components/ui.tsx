@@ -158,10 +158,11 @@ export function Chip({
   return (
     <PressableScale
       onPress={onPress}
+      hitSlop={4}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ selected }}
-      style={[styles.chip, small && styles.chipSmall, { backgroundColor: bg }]}>
+      style={[styles.chip, styles.chipTap, small && styles.chipSmall, { backgroundColor: bg }]}>
       {content}
     </PressableScale>
   );
@@ -201,7 +202,9 @@ export function Button({
       ? c.primaryText
       : variant === 'danger'
         ? c.danger
-        : c.primary;
+        : variant === 'secondary'
+          ? c.primaryOnSoft
+          : c.primary;
   return (
     <PressableScale
       onPress={onPress}
@@ -286,6 +289,7 @@ export function Segmented<K extends string>({
           <Pressable
             key={o.key}
             onPress={() => onChange(o.key)}
+            hitSlop={{ top: 4, bottom: 4 }}
             accessibilityRole={role === 'tablist' ? 'tab' : 'radio'}
             accessibilityLabel={o.label}
             accessibilityState={role === 'tablist' ? { selected: active } : { checked: active }}
@@ -349,6 +353,8 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: Radius.pill,
   },
+  // With the hit slop, 48 points to tap.
+  chipTap: { minHeight: 40, minWidth: 36, justifyContent: 'center' },
   chipSmall: { paddingHorizontal: 8, paddingVertical: 3 },
   chipText: { fontSize: 14, fontWeight: '600' },
   chipTextSmall: { fontSize: 12, fontWeight: '600' },

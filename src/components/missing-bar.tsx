@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { PressableScale, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
+import { useAddToList } from '@/hooks/use-add-to-list';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
 import { useCatalog } from '@/store/catalog';
@@ -13,6 +14,7 @@ export function MissingBar({ ids, recipeId }: { ids: string[]; recipeId: string 
   const c = useTheme();
   const { t, loc } = useLang();
   const { ingredientById } = useCatalog();
+  const addToList = useAddToList();
   const onList = useShopping((s) => ids.every((id) => s.items.some((i) => !i.checked && i.ingredientId === id)));
   const names = ids.map((id) => loc(ingredientById.get(id)?.name) || id);
   const text =
@@ -28,7 +30,7 @@ export function MissingBar({ ids, recipeId }: { ids: string[]; recipeId: string 
       </T>
       <PressableScale
         disabled={onList}
-        onPress={() => useShopping.getState().addIngredients(ids, recipeId)}
+        onPress={() => addToList(ids, recipeId)}
         accessibilityRole="button"
         accessibilityLabel={onList ? t('missing.onList') : t('missing.toListLabel', { names: names.join(', ') })}
         accessibilityState={{ disabled: onList }}

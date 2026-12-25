@@ -1,16 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Directory, File, Paths } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
-import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
+import { useMemo, useRef, useState } from 'react';
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   StyleSheet,
   TextInput,
   View,
+  type ScrollViewInstance,
   type TextInputProps,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -20,8 +20,12 @@ import { Button, Chip, EmptyState, IconButton, T } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
+import { confirmAction } from '@/lib/confirm';
 import { searchIngredients } from '@/lib/normalize';
+import { putBack, takeOut } from '@/lib/removed';
+import { capitalize } from '@/lib/text';
 import { useCatalog } from '@/store/catalog';
+import { useSnackbar } from '@/store/snackbar';
 import { useUserRecipes, type UserRecipeInput } from '@/store/userRecipes';
 import type { RecipeCategory, RecipeTag } from '@/types';
 
@@ -79,10 +83,35 @@ export default function EditMyRecipeScreen() {
   });
   const [ingQuery, setIngQuery] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const scroll = useRef<ScrollViewInstance>(null);
+  const fieldY = useRef({ title: 0, ingredients: 0, steps: 0 });
   const [photoError, setPhotoError] = useState<string | null>(null);
   const [busyPhoto, setBusyPhoto] = useState(false);
 
   const isEdit = Boolean(id);
+
+  const content = JSON.stringify([title, imageUrl, category, timeMin, difficulty, servings, tags, items, steps]);
+  const [original] = useState(content);
+  const [leaving, setLeaving] = useState(false);
+  // Cancel, the arrow on top and the phone's back button all ask first when something would be lost.
+  const allowLeaving = usePreventRemove(!leaving && content !== original, ({ repeat }) =>
+    confirmAction({
+      title: t('myRecipe.discardTitle'),
+      message: t('myRecipe.discardText'),
+      cancel: t('myRecipe.discardStay'),
+      confirm: t('myRecipe.discardLeave'),
+      onConfirm: () => {
+        if (imageUrl !== existing?.imageUrl) deletePhoto(imageUrl);
+        setLeaving(true);
+        repeat();
+      },
+    }),
+  );
+  const leave = (go: () => void) => {
+    setLeaving(true);
+    allowLeaving();
+    go();
+  };
 
   const suggestions = useMemo(() => {
     if (!ingQuery.trim()) return [];
@@ -140,7 +169,12 @@ export default function EditMyRecipeScreen() {
 
   const save = () => {
     setSubmitted(true);
-    if (!valid) return;
+    if (!valid) {
+      // Bring the first field with a problem into view; the message under it says what to do.
+      const first = errors.title ? 'title' : errors.ingredients ? 'ingredients' : 'steps';
+      scroll.current?.scrollTo({ y: Math.max(0, fieldY.current[first] - Spacing.two), animated: true });
+      return;
+    }
     const name = title.trim();
     const input: UserRecipeInput = {
       title: { sr: name, en: name },
@@ -163,28 +197,43 @@ export default function EditMyRecipeScreen() {
     } else {
       add(input);
     }
-    router.back();
+    leave(() => router.back());
   };
 
   const doDelete = () => {
     if (!existing) return;
     deletePhoto(existing.imageUrl);
     if (imageUrl !== existing.imageUrl) deletePhoto(imageUrl);
+    // Back past the page of the recipe that no longer exists.
+    leave(() => (router.canDismiss() ? router.dismissAll() : router.replace('/')));
     removeRecipe(existing.id);
-    router.back();
   };
 
   const confirmDelete = () => {
     const name = title.trim() || loc(existing?.title);
-    const msg = t('myRecipe.deleteConfirmText', { title: name });
-    if (Platform.OS === 'web') {
-      if (window.confirm(`${t('myRecipe.deleteConfirmTitle')}\n${msg}`)) doDelete();
-      return;
-    }
-    Alert.alert(t('myRecipe.deleteConfirmTitle'), msg, [
-      { text: t('actions.cancel'), style: 'cancel' },
-      { text: t('actions.delete'), style: 'destructive', onPress: doDelete },
-    ]);
+    confirmAction({
+      title: t('myRecipe.deleteConfirmTitle'),
+      message: t('myRecipe.deleteConfirmText', { title: name }),
+      cancel: t('actions.cancel'),
+      confirm: t('actions.delete'),
+      onConfirm: doDelete,
+    });
+  };
+
+  const removeIngredient = (item: FormIngredient, name: string) => {
+    const { rest, removed } = takeOut(items, (x) => x === item);
+    setItems(rest);
+    useSnackbar.getState().show(t('myRecipe.ingredientRemoved', { name }), () => setItems((now) => putBack(now, removed)));
+  };
+
+  const removeStep = (idx: number) => {
+    const text = steps[idx];
+    setSteps((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== idx) : ['']));
+    if (!text.trim()) return;
+    useSnackbar.getState().show(t('myRecipe.stepRemoved', { n: idx + 1 }), () =>
+      // The only step leaves an empty field behind: the text goes back into it.
+      setSteps((now) => (now.length === 1 && !now[0].trim() ? [text] : [...now.slice(0, idx), text, ...now.slice(idx)])),
+    );
   };
 
   const inputStyle = [styles.input, { backgroundColor: c.backgroundElement, color: c.text }];
@@ -204,9 +253,9 @@ export default function EditMyRecipeScreen() {
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}>
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <ScrollView ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           {/* Title */}
-          <Label text={t('myRecipe.titleLabel')} />
+          <Label text={t('myRecipe.titleLabel')} onY={(y) => (fieldY.current.title = y)} />
           {field({
             value: title,
             onChangeText: setTitle,
@@ -260,7 +309,7 @@ export default function EditMyRecipeScreen() {
 
           {/* Time / servings */}
           <View style={styles.twoCols}>
-            <View style={styles.flex}>
+            <View style={styles.col}>
               <Label text={t('myRecipe.time')} />
               {field({
                 value: timeMin,
@@ -270,7 +319,7 @@ export default function EditMyRecipeScreen() {
                 accessibilityLabel: t('myRecipe.time'),
               })}
             </View>
-            <View style={styles.flex}>
+            <View style={styles.col}>
               <Label text={t('myRecipe.servingsLabel')} />
               {field({
                 value: servings,
@@ -305,9 +354,9 @@ export default function EditMyRecipeScreen() {
           </View>
 
           {/* Ingredients */}
-          <Label text={t('myRecipe.ingredients')} />
+          <Label text={t('myRecipe.ingredients')} onY={(y) => (fieldY.current.ingredients = y)} />
           {items.map((it, idx) => {
-            const name = loc(ingredientById.get(it.ingredientId)?.name) || it.ingredientId;
+            const name = capitalize(loc(ingredientById.get(it.ingredientId)?.name) || it.ingredientId);
             return (
               <View key={it.ingredientId} style={[styles.ingRow, { borderColor: c.border, backgroundColor: c.card }]}>
                 <T style={styles.ingName} numberOfLines={2}>
@@ -326,7 +375,7 @@ export default function EditMyRecipeScreen() {
                   size={20}
                   color={c.textSecondary}
                   label={t('myRecipe.removeIngredient', { name })}
-                  onPress={() => setItems((prev) => prev.filter((_, i) => i !== idx))}
+                  onPress={() => removeIngredient(it, name)}
                 />
               </View>
             );
@@ -347,7 +396,7 @@ export default function EditMyRecipeScreen() {
             suggestions.length ? (
               <View style={styles.chips}>
                 {suggestions.map((ing) => (
-                  <Chip key={ing.id} icon="add" label={loc(ing.name)} onPress={() => addIngredient(ing.id)} />
+                  <Chip key={ing.id} icon="add" label={capitalize(loc(ing.name))} onPress={() => addIngredient(ing.id)} />
                 ))}
               </View>
             ) : (
@@ -357,7 +406,7 @@ export default function EditMyRecipeScreen() {
           {errorText(errors.ingredients)}
 
           {/* Steps */}
-          <Label text={t('myRecipe.steps')} />
+          <Label text={t('myRecipe.steps')} onY={(y) => (fieldY.current.steps = y)} />
           {steps.map((s, idx) => (
             <View key={idx} style={styles.stepRow}>
               <View style={[styles.stepNum, { backgroundColor: c.primarySoft }]}>
@@ -379,7 +428,7 @@ export default function EditMyRecipeScreen() {
                 size={20}
                 color={c.textSecondary}
                 label={t('myRecipe.removeStep', { n: idx + 1 })}
-                onPress={() => setSteps((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== idx) : ['']))}
+                onPress={() => removeStep(idx)}
               />
             </View>
           ))}
@@ -403,7 +452,6 @@ export default function EditMyRecipeScreen() {
             title={t('actions.save')}
             icon="checkmark"
             onPress={save}
-            disabled={submitted && !valid}
             style={styles.flex}
           />
         </View>
@@ -412,11 +460,13 @@ export default function EditMyRecipeScreen() {
   );
 }
 
-function Label({ text }: { text: string }) {
+function Label({ text, onY }: { text: string; onY?: (y: number) => void }) {
   return (
-    <T variant="small" style={styles.label}>
-      {text}
-    </T>
+    <View onLayout={onY ? (e) => onY(e.nativeEvent.layout.y) : undefined}>
+      <T variant="small" style={styles.label}>
+        {text}
+      </T>
+    </View>
   );
 }
 
@@ -428,6 +478,7 @@ const styles = StyleSheet.create({
   photo: { width: '100%', height: 200, borderRadius: Radius.md, overflow: 'hidden' },
   rowWrap: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  col: { flex: 1, gap: Spacing.two },
   twoCols: { flexDirection: 'row', gap: Spacing.three },
   ingRow: {
     flexDirection: 'row',

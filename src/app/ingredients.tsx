@@ -4,12 +4,15 @@ import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-nat
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AssumedNote, useAssumed } from '@/components/assumed-note';
 import { IngredientGrid } from '@/components/ingredient-grid';
+import { SearchField } from '@/components/search-field';
 import { ShowDishesButton } from '@/components/show-dishes-button';
-import { Chip } from '@/components/ui';
+import { Chip, T } from '@/components/ui';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
+import { searchIngredients } from '@/lib/normalize';
 import { useCatalog } from '@/store/catalog';
 import { toggleIngredient, useHome } from '@/store/home';
 import { usePantry } from '@/store/pantry';
@@ -37,6 +40,7 @@ export default function IngredientsScreen() {
   // Nothing fades until a group is chosen: on opening, the slide is the only movement.
   const [chosen, setChosen] = useState<IngredientCategory | null>(null);
   const [settled, setSettled] = useState<IngredientCategory | null>(null);
+  const [query, setQuery] = useState('');
   const navigation = useNavigation();
 
   const selected = new Set(pantry);
@@ -58,6 +62,11 @@ export default function IngredientsScreen() {
   const label = (i: Ingredient) => i.name[lang] || i.name.sr;
   const items = visible.filter((i) => i.category === category).sort((a, b) => label(a).localeCompare(label(b), lang));
 
+  const searching = Boolean(query.trim());
+  const found = searching ? searchIngredients(query, visible, 30) : [];
+
+  const assumed = useAssumed(query);
+
   const choose = (k: IngredientCategory) => {
     setChosen(k);
     list.current?.scrollTo({ y: 0, animated: false });
@@ -70,15 +79,38 @@ export default function IngredientsScreen() {
 
   return (
     <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.flex, { backgroundColor: c.background }]}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bar} contentContainerStyle={styles.categories}>
-        {categories.map((k) => (
-          <Chip key={k} label={t(`ingCategory.${k}`)} selected={k === category} onPress={() => choose(k)} />
-        ))}
-      </ScrollView>
-      <ScrollView ref={list} style={styles.flex} contentContainerStyle={styles.content}>
-        <Animated.View key={category} entering={chosen ? FadeIn.duration(FADE_MS) : undefined}>
-          <IngredientGrid items={settled === category ? items : items.slice(0, FIRST)} selected={selected} onToggle={toggleIngredient} />
-        </Animated.View>
+      <View style={styles.search}>
+        <SearchField value={query} onChangeText={setQuery} placeholder={t('home.searchPlaceholder')} autoCapitalize="none" />
+      </View>
+      {searching ? null : (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bar} contentContainerStyle={styles.categories}>
+          {categories.map((k) => (
+            <Chip key={k} label={t(`ingCategory.${k}`)} selected={k === category} onPress={() => choose(k)} />
+          ))}
+        </ScrollView>
+      )}
+      <ScrollView
+        ref={list}
+        style={styles.flex}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag">
+        {searching ? (
+          found.length ? (
+            <>
+              <AssumedNote names={assumed} />
+              <IngredientGrid items={found} selected={selected} onToggle={toggleIngredient} />
+            </>
+          ) : assumed ? (
+            <AssumedNote names={assumed} />
+          ) : (
+            <T style={styles.none}>{t('home.noSuggestions', { query: query.trim() })}</T>
+          )
+        ) : (
+          <Animated.View key={category} entering={chosen ? FadeIn.duration(FADE_MS) : undefined}>
+            <IngredientGrid items={settled === category ? items : items.slice(0, FIRST)} selected={selected} onToggle={toggleIngredient} />
+          </Animated.View>
+        )}
       </ScrollView>
       {pantry.length ? <ShowDishesButton onPress={showDishes} /> : <View style={styles.end} />}
     </SafeAreaView>
@@ -87,8 +119,10 @@ export default function IngredientsScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  search: { paddingHorizontal: Spacing.three, paddingTop: Spacing.one, paddingBottom: 12, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
+  none: { textAlign: 'center', paddingVertical: Spacing.four },
   bar: { flexGrow: 0 },
-  categories: { gap: Spacing.two, paddingHorizontal: Spacing.three, paddingTop: Spacing.one, paddingBottom: Spacing.three },
+  categories: { gap: Spacing.two, paddingHorizontal: Spacing.three, paddingBottom: Spacing.three },
   content: { paddingHorizontal: Spacing.three, paddingBottom: Spacing.three, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
   end: { height: Spacing.two },
 });

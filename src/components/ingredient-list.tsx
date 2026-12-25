@@ -7,10 +7,9 @@ import { useRecipeStatus } from '@/hooks/use-recipe-status';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang } from '@/i18n';
 import { scaleAmount } from '@/lib/amounts';
+import { capitalize } from '@/lib/text';
 import { useCatalog } from '@/store/catalog';
 import type { Recipe } from '@/types';
-
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Ingredients with photos and amounts for the chosen number of servings. */
 export function IngredientList({ recipe, factor }: { recipe: Recipe; factor: number }) {
